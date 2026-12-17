@@ -1,66 +1,62 @@
-import { useState } from 'react'
-import Button from './components/Button'
+import { useEffect, useRef, useState } from 'react'
 import Card from './components/Card'
-import Input from './components/Input'
-import Logo from './components/Logo'
+import Header from './components/Header'
+import Sidebar from './components/Sidebar'
 
-function App() {
-  const [email, setEmail] = useState('')
-  const [error, setError] = useState('')
-  const [message, setMessage] = useState('')
+export default function App() {
+  const [selected, setSelected] = useState('Meu painel')
+  const menu = useRef(null)
 
-  function showExample(value) {
-    setEmail(value)
-    setError('')
-    setMessage('')
+  function closeMenu() {
+    menu.current.close()
   }
 
-  function validate(event) {
-    event.preventDefault()
-    const field = event.currentTarget.elements.email
-    if (!field.validity.valid) {
-      setError('Informe um e-mail válido, como ana@example.com.')
-      field.focus()
-      return
-    }
-    setMessage('Formato válido. Nenhum dado foi enviado.')
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 64rem)')
+    desktop.addEventListener('change', closeMenu)
+    return () => desktop.removeEventListener('change', closeMenu)
+  }, [])
+
+  function selectItem(label) {
+    setSelected(label)
+    closeMenu()
   }
 
   return (
-    <main lang="pt-BR" className="grid min-h-screen place-items-center bg-midnight px-4 py-12 text-pure-white">
-      <div className="w-full min-w-0 max-w-2xl">
-        <Logo />
-        <h1 className="mt-6 mb-8 text-4xl font-bold tracking-tight sm:text-5xl">
-          Componentes da interface
-        </h1>
-        <Card>
-          <h2 className="text-2xl font-semibold text-lavender">Teste de formulário</h2>
-          <form noValidate onSubmit={validate} className="mt-6 space-y-6">
-            <Input
-              name="email"
-              type="email"
-              label="E-mail de demonstração (obrigatório)"
-              hint="Use apenas dados fictícios."
-              placeholder="ana@example.com"
-              autoComplete="off"
-              required
-              value={email}
-              onChange={event => showExample(event.target.value)}
-              error={error}
-            />
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button type="submit">Validar e-mail</Button>
-              <Button variant="secondary" onClick={() => showExample('ana@example.com')}>
-                Usar exemplo
-              </Button>
-              <Button variant="outline" onClick={() => showExample('')}>Limpar</Button>
-            </div>
-            <p role="status" className="text-cyan-life empty:hidden">{message}</p>
-          </form>
-        </Card>
+    <div lang="pt-BR" className="flex min-h-dvh flex-col bg-midnight text-pure-white">
+      <Header onOpen={() => menu.current.showModal()} />
+      <div className="flex flex-1">
+        <aside className="hidden w-72 shrink-0 border-r border-lavender/15 bg-deep-blue lg:block">
+          <Sidebar selected={selected} onSelect={setSelected} />
+        </aside>
+        <dialog ref={menu} aria-label="Menu lateral"
+          className="m-0 h-dvh max-h-none w-72 max-w-full bg-deep-blue text-pure-white backdrop:bg-midnight/80">
+          <Sidebar selected={selected} onSelect={selectItem} onClose={closeMenu} />
+        </dialog>
+        <main className="min-w-0 flex-1 p-5 sm:p-10 xl:p-14">
+          <h1 aria-live="polite" className="mb-7 text-3xl font-bold tracking-tight sm:text-4xl">
+            {selected}
+          </h1>
+          <Card className="relative isolate overflow-hidden bg-linear-to-br from-deep-blue to-vital-violet/15">
+            <svg aria-hidden="true" viewBox="0 0 440 240" fill="none"
+              className="absolute inset-y-0 right-0 -z-10 h-full w-1/2 opacity-15 xl:opacity-70"
+              preserveAspectRatio="none">
+              {Array.from({ length: 16 }, (_, i) => (
+                <path key={i} stroke={i < 8 ? 'var(--color-cyan-life)' : 'var(--color-lavender)'}
+                  d={`M0 ${200 + i * 4} C160 ${190 - i * 13} 240 ${-80 + i * 24} 460 ${100 - i * 6}`} />
+              ))}
+            </svg>
+            <p className="text-xs font-semibold tracking-widest text-cyan-life uppercase">Demonstração</p>
+            <h2 className="my-4 text-3xl font-bold sm:text-4xl">
+              Tecnologia que conecta.<br />
+              <span className="text-lavender">Saúde que acolhe.</span>
+            </h2>
+            <p className="max-w-sm text-pure-white/80">
+              Selecione uma opção do menu para visualizar o título da seção.
+            </p>
+          </Card>
+        </main>
       </div>
-    </main>
+    </div>
   )
 }
-
-export default App
