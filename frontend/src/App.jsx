@@ -126,7 +126,7 @@ function Layout({ route, theme, toggleTheme }) {
             {route.portal ? (
               <div className="mx-auto max-w-6xl">
                 {portal.message && <p role="status" className="mb-4 rounded-xl bg-brand/10 p-4 font-medium">{portal.message}</p>}
-                <Page {...portal} />
+                <Page key={hash} {...portal} serviceId={route.serviceId} />
               </div>
             ) : (
               <Card className="relative isolate overflow-hidden bg-linear-to-br from-surface to-vital-violet/15">

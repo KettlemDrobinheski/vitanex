@@ -51,3 +51,37 @@ test('PostgreSQL e catálogos de leitura', { skip: !process.env.TEST_DATABASE_UR
     assert.deepEqual(await request(200, 'GET', table + '/' + rows[0].id), rows[0])
   }
 })
+
+test('municípios por UF, sem envio de informações do usuário', async t => {
+  const original = global.fetch
+  let calls = 0
+  t.mock.method(global, 'fetch', async (url, options) => {
+    if (url.startsWith('http://127.0.0.1:')) return original(url, options)
+    assert.equal(url, 'https://servicodados.ibge.gov.br/api/v1/localidades/estados/SC/municipios')
+    assert.ok(options.signal instanceof AbortSignal)
+    assert.equal(options.headers, undefined)
+    calls++
+    if (calls === 1) return Response.json([{ id: 2, nome: 'B', extra: true }, { id: 1, nome: 'A' }])
+    if (calls === 2) return new Response('', { status: 502 })
+    if (calls === 3) return Response.json([{}])
+    throw new DOMException('Timeout', 'TimeoutError')
+  })
+  await request(400, 'GET', 'municipios/XX')
+  await request(405, 'POST', 'municipios/SC', {})
+  assert.deepEqual(await request(200, 'GET', 'municipios/SC?busca=local'), [{ id: 1, nome: 'A' }, { id: 2, nome: 'B' }])
+  for (let i = 0; i < 3; i++) await request(503, 'GET', 'municipios/SC')
+  assert.equal(calls, 4)
+})
+
+test('serviços e estoque por unidade fictícia', { skip: !process.env.TEST_DATABASE_URL }, async () => {
+  process.env.DATABASE_URL = process.env.TEST_DATABASE_URL
+  const units = await request(200, 'GET', 'unidades')
+  for (const type of ['UBS', 'CAPS', 'UPA', 'Hospital']) {
+    const unit = units.find(u => u.tipo === type)
+    assert.ok(unit.municipio && unit.servicos.some(s => s.especialidade && s.tipo))
+  }
+  const meds = await request(200, 'GET', 'medicamentos')
+  const places = meds.flatMap(m => m.locais)
+  assert.deepEqual(new Set(places.map(p => p.situacao)), new Set(['Disponível', 'Estoque baixo', 'Indisponível']))
+  assert.ok(places.every(p => units.some(u => u.nome === p.unidade && u.municipio === p.municipio)))
+})

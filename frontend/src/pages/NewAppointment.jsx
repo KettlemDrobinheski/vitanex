@@ -68,10 +68,11 @@ function Calendar({ service, pending, change }) {
   )
 }
 
-export default function NewAppointment({ data, pending, change }) {
-  const [type, setType] = useState('')
-  const [name, setName] = useState('')
-  const [unit, setUnit] = useState(null)
+export default function NewAppointment({ data, pending, change, serviceId }) {
+  const initial = data.servicos.find(service => service.id === serviceId)
+  const [type, setType] = useState(initial?.tipo ?? '')
+  const [name, setName] = useState(initial?.especialidade ?? '')
+  const [unit, setUnit] = useState(initial?.id ?? null)
   const options = data.servicos.filter(s => s.tipo === type)
   const names = [...new Set(options.map(s => s.especialidade))]
   const units = options.filter(s => s.especialidade === name)

@@ -93,6 +93,9 @@ export function getCurrentRoute() {
     return { hash, area: 'access', mode: hash.slice(2), Page: Access,
       label: hash === '#/login' ? 'Entrar' : 'Criar conta demonstrativa' }
   }
+  const booking = /^#\/novo-agendamento\/([1-9]\d*)$/.exec(hash)
+  if (booking) return { hash, area: 'citizen', label: 'Novo agendamento', Page: NewAppointment,
+    portal: true, serviceId: Number(booking[1]) }
   const citizenPage = routes.find(route => route.hash === hash)
   if (citizenPage) return { ...citizenPage, area: 'citizen' }
   return { hash, area: 'home', label: 'Tecnologia que conecta. Saúde que acolhe.', Page: Landing }

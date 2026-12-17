@@ -1,3 +1,4 @@
+const municipalities = require('./services/municipalities')
 const getPool = require('./database/pool')
 const { resources, readCatalog, fail, id } = require('./routes/resources')
 
@@ -78,6 +79,12 @@ module.exports = async function handler(req, res) {
     if (method === 'GET' && path === '/api/health') {
       await getPool().query('SELECT 1')
       return send(200, { database: 'online' })
+    }
+
+    if (path.startsWith('/api/municipios/')) {
+      res.setHeader('Allow', 'GET, OPTIONS')
+      if (method !== 'GET') fail(405)
+      return send(200, await municipalities(path.slice('/api/municipios/'.length)))
     }
 
     if (paths.has(path)) {

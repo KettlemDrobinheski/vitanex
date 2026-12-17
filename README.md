@@ -20,6 +20,17 @@ A conta tem sessão de oito horas, e o visitante tem acesso por 30 minutos. O vi
 - Novo agendamento de consulta ou exame, com vagas registradas no banco e encaminhamento fictício quando exigido.
 - Filas pessoais com posição, histórico e reaproveitamento de vagas canceladas.
 
+- Busca de unidades fictícias por nome, município, especialidade e tipo, com acesso à agenda existente.
+- Consulta de medicamentos por nome e situação do estoque fictício por unidade.
+
+### Unidades e medicamentos
+
+Em **Unidades de saúde**, use **Ver agenda e fila** para abrir o agendamento com o serviço selecionado. A sessão e as exigências de encaminhamento continuam validadas no servidor. O catálogo não oferece atendimento de emergência.
+
+A consulta opcional de [municípios por UF do IBGE](https://servicodados.ibge.gov.br/api/v1/localidades#api-Municipios-estadosUFMunicipiosGet) fica separada das cidades fictícias. O Node.js envia somente a UF validada. A busca por nome ocorre no navegador. Em caso de falha ou demora superior a 4,5 segundos, a API retorna 503 para essa consulta e os catálogos locais continuam disponíveis.
+
+Em **Medicamentos**, o PostgreSQL classifica cada registro de estoque. Zero indica indisponível, de 1 a 5 indica estoque baixo e a partir de 6 indica disponível. Ausência de registro significa falta de informação. Todos os dados de estoque são fictícios e independentes do SUS.
+
 ### Roteiro de demonstração
 
 Em **Novo agendamento**, escolha Clínica geral na UBS Aurora ou Radiologia no Hospital Demo. Selecione a data e o horário de Brasília e confirme. A agenda inicial cobre quatro semanas a partir da migração. Na UPA Estrela, sem horários iniciais, escolha **Entrar na fila**.
@@ -43,7 +54,6 @@ A ordem de entrada é demonstrativa. Não representa regulação clínica, previ
 
 ## Funcionalidades previstas
 
-- Unidades de saúde e medicamentos.
 - Saúde mental.
 - Diversidade e inclusão.
 - Indicadores públicos e transparência para a população.
@@ -52,7 +62,7 @@ A ordem de entrada é demonstrativa. Não representa regulação clínica, previ
 
 O desenvolvimento segue o ROADMAP.md e o AGENTS.md. Somente a responsável pelo projeto altera o roadmap.
 
-Em um clone novo, restaure as dependências aprovadas com `npm ci --prefix frontend` e `npm ci --prefix backend`. Use Node.js 22.23 ou compatível e PostgreSQL. Em um banco demonstrativo vazio chamado `vitanex`, aplique os scripts de `database/` na ordem 01, 02, 03, 04 e 05. Antes do terceiro script, o proprietário deve provisionar o usuário local `vitanex_app` sem privilégios administrativos, com conexão ao banco, uso do schema public e leitura das tabelas necessárias. Em bases existentes, aplique somente os scripts pendentes em ordem. Após o 04, execute database/05-filas.sql uma única vez com PostgreSQL 15 ou superior. Os perfis antigos permanecem sem login.
+Em um clone novo, restaure as dependências aprovadas com `npm ci --prefix frontend` e `npm ci --prefix backend`. Use Node.js 22.23 ou compatível e PostgreSQL. Em um banco demonstrativo vazio chamado `vitanex`, aplique os scripts de `database/` na ordem 01, 02, 03, 04, 05 e 06. Antes do terceiro script, o proprietário deve provisionar o usuário local `vitanex_app` sem privilégios administrativos, com conexão ao banco, uso do schema public e leitura das tabelas necessárias. Em bases existentes, aplique somente os scripts pendentes em ordem. Após o 04, execute database/05-filas.sql uma única vez com PostgreSQL 15 ou superior. Aplique depois database/06-unidades-medicamentos.sql para incluir o exemplo de estoque baixo no Hospital Demo. Os perfis antigos permanecem sem login.
 
 Copie `backend/.env.example` para `backend/.env` somente se o arquivo local não existir. Preencha DATABASE_URL localmente. Configure PORT e CORS_ORIGINS conforme o ambiente. Não compartilhe o arquivo. A interface dispensa token técnico. Se a API estiver em outra origem, configure apenas a URL pública em VITE_API_URL, sem barra final.
 
@@ -64,6 +74,9 @@ Os recursos unidades, especialidades, servicos, medicamentos, estoque e conteudo
 
 | Método | Rota | Resultado |
 |---|---|---|
+| GET | `/api/unidades` | Unidades com especialidades e serviços |
+| GET | `/api/medicamentos` | Medicamentos e disponibilidade por unidade |
+| GET | `/api/municipios/:uf` | Municípios do IBGE por sigla em maiúsculas |
 | POST | `/api/cadastro` | Cria conta e sessão com nome, usuario, municipio, senha e confirmacao |
 | POST | `/api/login` | Abre sessão com usuario e senha |
 | POST | `/api/demonstracao` | Cria visitante e agenda individuais |
