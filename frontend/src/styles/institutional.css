@@ -1,0 +1,224 @@
+.site-header, .landing, .site-footer {
+  width: min(90%, 1200px);
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.site-header, .site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-header {
+  min-height: 5.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.site-header a, .site-footer a, .more, .primary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.site-header a:hover, .site-footer a:hover, .more:hover { color: var(--brand); }
+
+.site-access, .primary-link {
+  border-radius: 2rem;
+  padding: .75rem 1.3rem;
+}
+
+.site-access {
+  color: var(--brand);
+  border: 1px solid color-mix(in srgb, var(--brand) 55%, transparent);
+}
+
+.site-access:hover { background: color-mix(in srgb, var(--brand) 8%, transparent); }
+
+.primary-link {
+  background: var(--brand);
+  color: var(--canvas);
+  min-height: 3.25rem;
+  justify-content: center;
+}
+
+.primary-link:hover { background: var(--ink); }
+.primary-link span, .arrow { font-size: 1.4rem; line-height: 1; }
+
+:where(.site-header, .landing, .site-footer, main) a:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 4px;
+}
+
+.intro {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.12fr 1fr;
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  color: var(--brand);
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 2px;
+  background: currentColor;
+}
+
+.landing :is(h1, h2, h3) {
+  font-weight: 700;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  line-height: 1.08;
+}
+
+.intro h1 {
+  margin-block: 1.4rem;
+  font-size: clamp(2.4rem, 5vw, 4.3rem);
+}
+
+.intro h1 span {
+  display: block;
+  color: var(--brand);
+  background: linear-gradient(100deg, var(--brand) 20%, var(--highlight) 85%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: .08em;
+}
+
+.landing p:not(.eyebrow), .site-footer p, .profile {
+  color: color-mix(in srgb, var(--ink) 80%, var(--canvas));
+  line-height: 1.65;
+}
+
+.intro-copy {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  max-width: 32rem;
+  margin-bottom: 2rem;
+}
+
+.heart-art {
+  width: 100%;
+  background:
+    radial-gradient(ellipse at 65% 48%, color-mix(in srgb, var(--color-vital-violet) 17%, transparent), transparent 55%),
+    radial-gradient(ellipse at 40% 50%, color-mix(in srgb, var(--brand) 13%, transparent), transparent 60%);
+}
+
+.landing section[id] {
+  border-top: 1px solid color-mix(in srgb, var(--highlight) 20%, transparent);
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.landing h2 {
+  margin: 1rem 0 1.75rem;
+  font-size: clamp(2rem, 3.3vw, 3rem);
+}
+
+.landing h3 { font-size: 1.4rem; margin-bottom: .8rem; }
+.challenges, .bento, .profiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.challenges { gap: 2rem; }
+.challenges article { border-left: 2px solid var(--highlight); padding-left: 1.25rem; }
+.bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+.bento article, .profile {
+  border-radius: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--highlight) 22%, transparent);
+  background: color-mix(in srgb, var(--surface) 87%, transparent);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.bento article { grid-column: span 2; }
+.bento article > span {
+  display: block;
+  font: 600 1.1rem var(--font-heading);
+  color: var(--brand);
+  margin-bottom: 1.5rem;
+}
+
+.bento .feature {
+  grid-column: span 4;
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at right bottom, color-mix(in srgb, var(--brand) 14%, transparent), transparent 65%),
+    linear-gradient(120deg, var(--surface), color-mix(in srgb, var(--color-vital-violet) 12%, var(--surface)));
+}
+
+.bento .feature h3 { font-size: clamp(2rem, 3.6vw, 3.5rem); margin-block: 1.5rem; }
+.feature p { max-width: 32rem; }
+.bento article:nth-last-child(-n+2) :is(h3, span) { color: var(--highlight); }
+
+#perfis {
+  background: radial-gradient(ellipse at center bottom, color-mix(in srgb, var(--highlight) 14%, transparent), transparent 68%);
+}
+
+#perfis h2 { margin-bottom: .8rem; }
+.profiles { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2rem; }
+.profile { display: flex; align-items: center; gap: 1.25rem; backdrop-filter: blur(12px); }
+.profile svg, .arrow { color: var(--brand); flex: none; }
+.profile:last-child :is(svg, .arrow) { color: var(--highlight); }
+.profile strong { display: block; color: var(--ink); font: 700 1.5rem var(--font-heading); }
+.arrow { margin-left: auto; }
+.profile:hover { border-color: var(--brand); }
+
+.site-footer {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  padding-block: 2rem;
+  font-size: .875rem;
+}
+
+@media (max-width: 56rem) {
+  .intro { grid-template-columns: 1fr; }
+  .intro h1 { font-size: clamp(2.3rem, 8vw, 4rem); }
+  .heart-art { max-width: 26rem; margin: 1.5rem auto 0; }
+  .challenges, .profiles { grid-template-columns: 1fr; }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento article { grid-column: auto; }
+  .bento .feature, .bento article:nth-child(4) { grid-column: 1 / -1; }
+  .site-footer { flex-direction: column; align-items: start; }
+}
+
+@media (max-width: 38rem) {
+  .site-header { min-height: 4.5rem; gap: .25rem; flex-wrap: wrap; }
+  .site-access { font-size: .875rem; padding: .5rem .75rem; gap: .25rem; }
+  .site-header > div:last-child { gap: .5rem; }
+  .bento { grid-template-columns: 1fr; }
+  .profile { gap: .75rem; font-size: .9rem; }
+  .profile strong { font-size: 1.2rem; }
+  .intro .primary-link { width: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse-line { stroke-dasharray: 900; animation: trace 1.6s ease-out; }
+  .heart-lines { animation: emerge .85s ease-out; }
+  .profile, .primary-link, .arrow { transition: transform .2s, background-color .2s, border-color .2s; }
+  .profile:hover, .primary-link:hover { transform: translateY(-3px); }
+  .profile:hover .arrow { transform: translate(2px, -2px); }
+}
+
+@keyframes trace { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
+@keyframes emerge { from { opacity: 0; transform: translateY(10px); } }
+
+@media (forced-colors: active) {
+  .intro h1 span { -webkit-text-fill-color: currentColor; }
+}

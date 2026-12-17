@@ -36,7 +36,7 @@ export default function App() {
   const menu = useRef(null)
 
   function closeMenu() {
-    menu.current.close()
+    menu.current?.close()
   }
 
   useEffect(() => {
@@ -59,35 +59,62 @@ export default function App() {
     document.title = `${label} | VITANEX`
   }, [label])
 
+  const citizen = route.area === 'citizen'
+  const home = route.area === 'home'
+
+  useLayoutEffect(() => {
+    const section = document.getElementById(hash.slice(1))
+    if (home && section?.matches('.landing section')) {
+      section.focus({ preventScroll: true })
+      section.scrollIntoView()
+    } else {
+      window.scrollTo(0, 0)
+      if (hash && (!citizen || document.activeElement === document.body)) {
+        document.querySelector('main')?.focus({ preventScroll: true })
+      }
+    }
+  }, [hash, home, citizen])
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    document.querySelector('main')?.animate(
+      [{ opacity: 0.8, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 220, easing: 'ease-out' },
+    )
+  }, [route.area])
+
   return (
     <div lang="pt-BR" className="flex min-h-dvh flex-col bg-canvas text-ink">
-      <Header theme={theme} onToggleTheme={toggleTheme} onOpen={() => menu.current.showModal()} />
-      <div className="flex flex-1">
-        <aside className="hidden w-72 shrink-0 border-r border-highlight/15 bg-surface lg:block">
-          <Sidebar selected={hash} />
-        </aside>
-        <dialog ref={menu} aria-label="Menu lateral"
-          className="m-0 h-dvh max-h-none w-72 max-w-full bg-surface text-ink backdrop:bg-midnight/80">
-          <Sidebar selected={hash} onClose={closeMenu} />
-        </dialog>
-        <main className="min-w-0 flex-1 p-5 sm:p-10 xl:p-14">
-          <h1 aria-live="polite" className="mb-7 text-3xl font-bold tracking-tight sm:text-4xl">
-            {label}
-          </h1>
-          <Card className="relative isolate overflow-hidden bg-linear-to-br from-surface to-vital-violet/15">
-            <svg aria-hidden="true" viewBox="0 0 440 240" fill="none"
-              className="absolute inset-y-0 right-0 -z-10 h-full w-1/2 opacity-15 xl:opacity-70"
-              preserveAspectRatio="none">
-              {Array.from({ length: 16 }, (_, i) => (
-                <path key={i} stroke={i < 8 ? 'var(--brand)' : 'var(--highlight)'}
-                  d={`M0 ${200 + i * 4} C160 ${190 - i * 13} 240 ${-80 + i * 24} 460 ${100 - i * 6}`} />
-              ))}
-            </svg>
-            <p className="text-xs font-semibold tracking-widest text-brand uppercase">Demonstração</p>
-            <Page />
-          </Card>
-        </main>
-      </div>
+      <Header theme={theme} onToggleTheme={toggleTheme} home={home}
+        onOpen={citizen ? () => menu.current.showModal() : undefined} />
+      {citizen ? (
+        <div className="flex flex-1">
+          <aside className="hidden w-72 shrink-0 border-r border-highlight/15 bg-surface lg:block">
+            <Sidebar selected={hash} />
+          </aside>
+          <dialog ref={menu} aria-label="Menu lateral"
+            className="m-0 h-dvh max-h-none w-72 max-w-full bg-surface text-ink backdrop:bg-midnight/80">
+            <Sidebar selected={hash} onClose={closeMenu} />
+          </dialog>
+          <main tabIndex={-1} className="min-w-0 flex-1 p-5 sm:p-10 xl:p-14">
+            <h1 aria-live="polite" className="mb-7 text-3xl font-bold tracking-tight sm:text-4xl">
+              {label}
+            </h1>
+            <Card className="relative isolate overflow-hidden bg-linear-to-br from-surface to-vital-violet/15">
+              <svg aria-hidden="true" viewBox="0 0 440 240" fill="none"
+                className="absolute inset-y-0 right-0 -z-10 h-full w-1/2 opacity-15 xl:opacity-70"
+                preserveAspectRatio="none">
+                {Array.from({ length: 16 }, (_, i) => (
+                  <path key={i} stroke={i < 8 ? 'var(--brand)' : 'var(--highlight)'}
+                    d={`M0 ${200 + i * 4} C160 ${190 - i * 13} 240 ${-80 + i * 24} 460 ${100 - i * 6}`} />
+                ))}
+              </svg>
+              <p className="text-xs font-semibold tracking-widest text-brand uppercase">Demonstração</p>
+              <Page />
+            </Card>
+          </main>
+        </div>
+      ) : <Page />}
     </div>
   )
 }

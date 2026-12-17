@@ -1,3 +1,5 @@
+import Landing from './pages/Landing'
+import Admin from './pages/Admin'
 import Dashboard from './pages/Dashboard'
 import Appointments from './pages/Appointments'
 import WaitingQueue from './pages/WaitingQueue'
@@ -64,5 +66,11 @@ export const groups = [
 const routes = groups.flatMap(group => group.items)
 
 export function getCurrentRoute() {
-  return routes.find(route => route.hash === window.location.hash) ?? routes[0]
+  const hash = window.location.hash
+  const citizenPage = routes.find(route => route.hash === hash)
+  if (citizenPage) return { ...citizenPage, area: 'citizen' }
+  if (hash === '#/administrador') {
+    return { hash, area: 'admin', label: 'Painel administrativo', Page: Admin }
+  }
+  return { hash, area: 'home', label: 'Tecnologia que conecta. Saúde que acolhe.', Page: Landing }
 }

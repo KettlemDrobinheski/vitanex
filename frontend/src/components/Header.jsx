@@ -9,17 +9,29 @@ function Icon({ path }) {
   )
 }
 
-export default function Header({ onOpen, theme, onToggleTheme }) {
+export default function Header({ onOpen, home, theme, onToggleTheme }) {
   return (
-    <header className="flex min-h-20 flex-wrap gap-y-2 items-center justify-between border-b border-highlight/15 bg-surface px-2 sm:px-6 lg:pl-8">
-      <div className="flex items-center gap-1 max-[360px]:gap-0 max-sm:[&>span]:text-xl max-[360px]:[&>span]:text-lg">
-        <button type="button" aria-label="Abrir menu" aria-haspopup="dialog"
+    <header className={onOpen
+      ? 'flex min-h-20 flex-wrap gap-y-2 items-center justify-between border-b border-highlight/15 bg-surface px-2 sm:px-6 lg:pl-8'
+      : 'site-header'}>
+
+      <div className="flex items-center gap-1 max-[360px]:gap-0 max-sm:[&_a>span]:text-xl max-[360px]:[&_a>span]:text-lg">
+        {onOpen && <button type="button" aria-label="Abrir menu" aria-haspopup="dialog"
           onClick={onOpen}
           className="grid size-11 cursor-pointer place-items-center rounded-xl hover:bg-highlight/10 focus-visible:outline-brand lg:hidden">
           <Icon path="M3 6h18M3 12h18M3 18h18" />
-        </button>
-        <Logo />
+        </button>}
+        <a href="#inicio" aria-label="VITANEX — Página inicial" className="inline-flex min-h-11 items-center">
+          <Logo />
+        </a>
       </div>
+      {home && (
+        <nav aria-label="Institucional" className="hidden gap-9 text-sm font-medium md:flex">
+          <a href="#desafios">Desafios</a>
+          <a href="#solucao">Nossa solução</a>
+          <a href="#perfis">Perfis</a>
+        </nav>
+      )}
       <div className="flex items-center gap-0 min-[360px]:gap-2 sm:gap-5 max-lg:[&>button]:min-h-11 max-lg:[&>button]:min-w-11">
         <button type="button" role="switch" aria-label="Modo escuro"
           aria-checked={theme === 'dark'} onClick={onToggleTheme}
@@ -31,13 +43,15 @@ export default function Header({ onOpen, theme, onToggleTheme }) {
             <Icon path="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
           </span>
         </button>
-        <button disabled aria-label="Notificações (em breve)" className="grid place-items-center p-1">
+        {onOpen && <button disabled aria-label="Notificações (em breve)" className="grid place-items-center p-1">
           <Icon path="M5 10a7 7 0 0 1 14 0c0 4 2 5 2 7H3c0-2 2-3 2-7ZM10 20q2 3 4 0" />
-        </button>
-        <button disabled aria-label="Perfil demonstrativo (em breve)"
-          className="rounded-full border border-brand/40 bg-brand/10 p-2 text-brand">
+        </button>}
+        {onOpen ? <a href="#perfis" aria-label="Trocar perfil demonstrativo"
+          className="grid size-11 place-items-center rounded-full border border-brand/40 bg-brand/10 text-brand">
           <Icon path="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 6 0 0 1 16 0" />
-        </button>
+        </a> : (
+          <a className="site-access" href="#perfis">{home ? 'Acessar' : 'Perfis'} <span aria-hidden="true">↗</span></a>
+        )}
       </div>
     </header>
   )
