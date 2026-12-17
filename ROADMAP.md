@@ -45,9 +45,9 @@
 - [x] Landing page institucional.
 - [x] Apresentação do problema.
 - [x] Apresentação da solução.
-- [ ] Remoção do perfil administrativo.
-- [ ] Implementação do acesso direto à plataforma.
-- [ ] Validação da navegação entre a página inicial e o portal do cidadão.
+- [x] Remoção do perfil administrativo.
+- [x] Implementação do acesso direto à plataforma.
+- [x] Validação da navegação entre a página inicial e o portal do cidadão.
 
 ## Etapa 05 — Portal do cidadão
 
@@ -55,9 +55,15 @@
 - [x] Resumo dos atendimentos.
 - [x] Consultas e exames.
 - [x] Interface do histórico de agendamentos.
-- [ ] Confirmação de presença.
-- [ ] Cancelamento de consultas.
-- [ ] Notificações internas.
+- [x] Confirmação de presença.
+- [x] Cancelamento de consultas.
+- [x] Notificações internas.
+- [x] Cadastro demonstrativo do cidadão.
+- [x] Login e autenticação.
+- [x] Gerenciamento de sessão.
+- [x] Edição do perfil pessoal.
+- [x] Isolamento dos registros por cidadão.
+- [x] Encerramento de sessão.
 
 ## Etapa 06 — Acompanhamento de filas e reaproveitamento de consultas
 
@@ -68,6 +74,14 @@
 - [ ] Reaproveitamento automatizado e demonstrativo de vagas.
 - [ ] Validação das regras de reaproveitamento pelo back-end.
 - [ ] Indicadores de acompanhamento das filas.
+- [ ] Solicitação de consultas pelo cidadão.
+- [ ] Solicitação de exames pelo cidadão.
+- [ ] Seleção da unidade de saúde.
+- [ ] Consulta de datas e horários disponíveis.
+- [ ] Validação de encaminhamentos quando exigidos.
+- [ ] Agendamento online demonstrativo.
+- [ ] Entrada na fila quando não houver vagas.
+- [ ] Prevenção de agendamentos duplicados.
 
 ## Etapa 07 — Unidades de saúde e medicamentos
 

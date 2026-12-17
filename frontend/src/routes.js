@@ -1,3 +1,4 @@
+import NewAppointment from './pages/NewAppointment'
 import Access from './pages/Access'
 import Profile from './pages/Profile'
 import Landing from './pages/Landing'
@@ -32,6 +33,7 @@ export const groups = [
         hash: '#/filas-de-espera',
         label: 'Filas de espera',
         Page: WaitingQueue,
+        portal: true,
         path: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
       },
       {
@@ -80,6 +82,7 @@ export const groups = [
 ]
 
 const routes = [
+  { hash: '#/novo-agendamento', label: 'Novo agendamento', Page: NewAppointment, portal: true },
   ...groups.flatMap(group => group.items),
   { hash: '#/notificacoes', label: 'Notificações', Page: Notifications, portal: true },
 ]

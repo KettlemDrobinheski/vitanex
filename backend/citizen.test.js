@@ -114,7 +114,9 @@ test('portal demonstrativo, transições e notificações', { skip: !process.env
     for (let i = 0; i < 5; i++) await account('login', { usuario: b.usuario, senha: fresh }, 401)
     await account('login', { usuario: b.usuario, senha: fresh }, 429)
     await account('demonstracao', {})
+    const guestSession = cookie
     const guest = await request(200)
+    cookie = ''
     await account('demonstracao', {})
     const initial = await request(200)
     assert.ok(initial.temporario && guest.temporario)
@@ -147,6 +149,67 @@ test('portal demonstrativo, transições e notificações', { skip: !process.env
     assert.equal(notice.lida, false)
     await request(200, '/notificacoes/' + notice.id + '/ler', {})
     assert.equal((await request(200)).notificacoes[0].lida, true)
+
+    const initialSession = cookie
+    const own = result.filas[0]
+    assert.equal(own.posicao, 2)
+    await request(404, '/filas/' + guest.filas[0].id + '/simular/2', {})
+    const simulate = '/filas/' + own.id + '/simular/'
+    await request(409, simulate + 1, {})
+    await request(200, simulate + 2, {})
+    await request(409, simulate + 2, {})
+    assert.equal((await request(200)).filas[0].posicao, 1)
+    await request(200, simulate + 1, {})
+    const moved = await request(200)
+    assert.ok(moved.filas[0].reaproveitada)
+    assert.equal(moved.filas[0].eventos.length, 5)
+    assert.ok(moved.agendamentos.some(a => a.id === moved.filas[0].agendamento && a.futuro))
+    assert.ok(moved.notificacoes.some(n => n.mensagem.includes('reaproveitada')))
+    await request(409, simulate + 1, {})
+
+    const [clinic,,unit,exam] = moved.servicos
+    assert.ok(exam.exige && exam.autorizado)
+    const slot = clinic.vagas[0]
+    const booking = '/servicos/1/vagas/' + slot.id
+    await request(409, '/servicos/1/fila', {})
+    await request(409, '/servicos/4/vagas/' + slot.id, {})
+    await request(400, booking, { perfil_id: 1 })
+    await request(200, booking, {})
+    await request(409, booking, {})
+    await request(409, '/servicos/1/vagas/' + clinic.vagas[1].id, {})
+    const freeExam = exam.vagas.find(v => v.inicio !== slot.inicio)
+    await request(200, '/servicos/4/vagas/' + freeExam.id, {})
+    assert.equal(unit.vagas.length, 0)
+    await request(200, '/servicos/3/fila', {})
+    await request(409, '/servicos/3/fila', {})
+    const waiting = (await request(200)).filas.find(f => f.unidade === unit.unidade)
+    assert.ok(waiting.posicao > 0)
+    cookie = guestSession
+    await request(409, booking, {})
+    assert.equal((await request(200)).filas[0].posicao, 2)
+
+    // Monta uma espera para testar a liberação sem esgotar a agenda compartilhada.
+    const { rows: [person] } = await client.query('SELECT id FROM perfis WHERE usuario=$1', [guest.usuario])
+    await client.query('INSERT INTO filas(perfil_id,servico_id) VALUES ($1,1)', [person.id])
+    const next = guest.agendamentos.find(a => a.tipo === 'consulta' && a.futuro)
+    await request(200, '/agendamentos/' + next.id + '/cancelar', {})
+    assert.equal((await request(200)).filas.find(f => !f.individual).status, 'aguardando')
+    const { rows: [other] } = await client.query('SELECT id FROM perfis WHERE usuario=$1', [initial.usuario])
+    const { rows: [original] } = await client.query('SELECT id FROM agendamentos WHERE perfil_id=$1 AND vaga_id=$2', [other.id,slot.id])
+    const { schedule, reuse, requestService } = require('./src/services/scheduling')
+    await assert.rejects(schedule(c => requestService(c, 1, 4, freeExam.id)), { status: 403 })
+    await assert.rejects(schedule(async c => {
+      await c.query("UPDATE agendamentos SET status='cancelado' WHERE id=$1", [original.id])
+      await reuse(c, original.id)
+      throw Error('rollback')
+    }), /rollback/)
+    assert.equal((await request(200)).filas.find(f => !f.individual).status, 'aguardando')
+    cookie = initialSession
+    await request(200, '/agendamentos/' + original.id + '/cancelar', {})
+    cookie = guestSession
+    const awarded = await request(200)
+    assert.ok(awarded.filas.find(f => !f.individual).reaproveitada)
+    assert.ok(awarded.agendamentos.some(a => a.inicio === slot.inicio && a.futuro))
   } finally {
     await client.query('ROLLBACK')
     client.release()

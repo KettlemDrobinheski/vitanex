@@ -14,6 +14,7 @@ export default function Dashboard({ data, change, pending }) {
       <section className="rounded-3xl border border-brand/20 bg-linear-to-br from-brand/10 via-surface to-vital-violet/15 p-5 sm:p-8">
         <p className="text-xs font-semibold tracking-widest text-brand uppercase">Perfil demonstrativo</p>
         <h2 className="mt-2 text-3xl font-bold tracking-tight">Olá, {data.nome}!</h2>
+        <a href="#/novo-agendamento" className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-brand px-4 font-semibold text-canvas hover:bg-ink">+ Novo agendamento</a>
         <dl className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-4">
           {indicators.map(([label, value]) => (
             <div key={label} className="flex flex-col-reverse justify-end rounded-2xl bg-canvas/65 p-3 sm:p-5">

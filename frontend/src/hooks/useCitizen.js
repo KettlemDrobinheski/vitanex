@@ -22,6 +22,7 @@ export default function useCitizen(active) {
       try {
         const result = await api('/cidadao', 'GET', undefined, controller.signal)
         // Uma API antiga sem sessão não deve exibir o perfil compartilhado.
+        if (!Array.isArray(result.filas) || !Array.isArray(result.servicos)) throw new Error()
         if (!result.usuario || !Number.isFinite(Date.parse(result.expira_em))) throw new Error()
         if (current) {
           setData(result)
@@ -57,6 +58,14 @@ export default function useCitizen(active) {
     }
   }, [active, data])
 
+  useEffect(() => {
+    if (!active || pending || !data) return
+    const timer = setInterval(() => {
+      if (!document.hidden) refresh()
+    }, 30000)
+    return () => clearInterval(timer)
+  }, [active, pending, data])
+
   async function change(path, success) {
     if (pending) return
     setPending(true)
@@ -64,6 +73,8 @@ export default function useCitizen(active) {
     try {
       await api('/cidadao' + path, 'PATCH', {})
       setMessage(success)
+      refresh()
+      return true
     } catch (err) {
       if (err.status === 401) return window.location.replace('#/login')
       setMessage(err.status === 409 ? 'A situação mudou ou o horário passou. Confira a lista atualizada.'

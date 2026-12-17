@@ -97,6 +97,6 @@ module.exports = async function handler(req, res) {
     return send(200, await readCatalog(table, item))
   } catch (error) {
     const status = errorStatus(error)
-    send(status, { error: error.code === '23505' ? 'Nome de usuário indisponível.' : messages[status] })
+    send(status, { error: error.constraint === 'perfis_usuario_key' ? 'Nome de usuário indisponível.' : messages[status] })
   }
 }

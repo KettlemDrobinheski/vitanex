@@ -17,6 +17,16 @@ A conta tem sessão de oito horas, e o visitante tem acesso por 30 minutos. O vi
 - Histórico de atendimentos e cancelamentos, do mais recente ao mais antigo.
 - Confirmação de presença em horários futuros agendados e cancelamento de horários futuros agendados ou confirmados.
 - Notificações de confirmação e cancelamento com indicação de leitura.
+- Novo agendamento de consulta ou exame, com vagas registradas no banco e encaminhamento fictício quando exigido.
+- Filas pessoais com posição, histórico e reaproveitamento de vagas canceladas.
+
+### Roteiro de demonstração
+
+Em **Novo agendamento**, escolha Clínica geral na UBS Aurora ou Radiologia no Hospital Demo. Selecione a data e o horário de Brasília e confirme. A agenda inicial cobre quatro semanas a partir da migração. Na UPA Estrela, sem horários iniciais, escolha **Entrar na fila**.
+
+Em **Filas de espera**, a fila de Psicologia começa com uma pessoa fictícia à frente. Use **Simular vaga cancelada** duas vezes. A primeira vaga avança sua posição. A segunda gera o agendamento e a notificação. Essa fila é exclusiva da conta. O cenário pode ser repetido com outro visitante.
+
+A ordem de entrada é demonstrativa. Não representa regulação clínica, previsão de atendimento ou integração com o SUS.
 
 ## Tecnologias
 
@@ -33,8 +43,6 @@ A conta tem sessão de oito horas, e o visitante tem acesso por 30 minutos. O vi
 
 ## Funcionalidades previstas
 
-- Acompanhamento de filas de espera.
-- Reaproveitamento automatizado e demonstrativo de vagas canceladas.
 - Unidades de saúde e medicamentos.
 - Saúde mental.
 - Diversidade e inclusão.
@@ -44,7 +52,7 @@ A conta tem sessão de oito horas, e o visitante tem acesso por 30 minutos. O vi
 
 O desenvolvimento segue o ROADMAP.md e o AGENTS.md. Somente a responsável pelo projeto altera o roadmap.
 
-Em um clone novo, restaure as dependências aprovadas com `npm ci --prefix frontend` e `npm ci --prefix backend`. Use Node.js 22.23 ou compatível e PostgreSQL. Em um banco demonstrativo vazio chamado `vitanex`, aplique os scripts de `database/` na ordem 01, 02, 03 e 04. Antes do terceiro script, o proprietário deve provisionar o usuário local `vitanex_app` sem privilégios administrativos, com conexão ao banco, uso do schema public e leitura das tabelas necessárias. Em uma base que já recebeu o script 03, aplique apenas database/04-autenticacao.sql, uma única vez. Os perfis antigos permanecem sem login.
+Em um clone novo, restaure as dependências aprovadas com `npm ci --prefix frontend` e `npm ci --prefix backend`. Use Node.js 22.23 ou compatível e PostgreSQL. Em um banco demonstrativo vazio chamado `vitanex`, aplique os scripts de `database/` na ordem 01, 02, 03, 04 e 05. Antes do terceiro script, o proprietário deve provisionar o usuário local `vitanex_app` sem privilégios administrativos, com conexão ao banco, uso do schema public e leitura das tabelas necessárias. Em bases existentes, aplique somente os scripts pendentes em ordem. Após o 04, execute database/05-filas.sql uma única vez com PostgreSQL 15 ou superior. Os perfis antigos permanecem sem login.
 
 Copie `backend/.env.example` para `backend/.env` somente se o arquivo local não existir. Preencha DATABASE_URL localmente. Configure PORT e CORS_ORIGINS conforme o ambiente. Não compartilhe o arquivo. A interface dispensa token técnico. Se a API estiver em outra origem, configure apenas a URL pública em VITE_API_URL, sem barra final.
 
@@ -52,7 +60,7 @@ Na raiz, execute `npm run dev` e abra http://localhost:5173. O endpoint http://1
 
 ### API atual
 
-Este contrato substitui as instruções antigas de escrita dos catálogos no guia do back-end. Os recursos unidades, especialidades, servicos, medicamentos, estoque e conteudos aceitam somente GET na coleção e por ID. Consultas genéricas aos registros de todos os perfis estão desativadas.
+Os recursos unidades, especialidades, servicos, medicamentos, estoque e conteudos aceitam somente GET na coleção e por ID. Consultas genéricas aos registros de todos os perfis estão desativadas.
 
 | Método | Rota | Resultado |
 |---|---|---|
@@ -62,12 +70,15 @@ Este contrato substitui as instruções antigas de escrita dos catálogos no gui
 | POST | `/api/sair` | Revoga a sessão corrente |
 | PATCH | `/api/perfil` | Edita nome, usuario e municipio |
 | PATCH | `/api/perfil/senha` | Recebe atual, senha e confirmacao e renova a sessão |
-| GET | `/api/cidadao` | Nome, agenda, histórico e notificações do cidadão fictício |
+| GET | `/api/cidadao` | Nome, agenda, histórico, notificações, serviços, horários e filas do cidadão fictício |
+| PATCH | `/api/cidadao/servicos/:id/vagas/:vaga` | Reserva o horário elegível |
+| PATCH | `/api/cidadao/servicos/:id/fila` | Solicita entrada quando não há horários livres |
+| PATCH | `/api/cidadao/filas/:id/simular/:posicao` | Simula um cancelamento no cenário individual |
 | PATCH | `/api/cidadao/agendamentos/:id/confirmar` | Confirma a presença e cria uma notificação |
 | PATCH | `/api/cidadao/agendamentos/:id/cancelar` | Cancela e mantém o registro no histórico |
 | PATCH | `/api/cidadao/notificacoes/:id/ler` | Marca uma notificação como lida |
 
-Envie JSON com Content-Type application/json. Use `{}` nas ações de demonstração, saída, agendamento e leitura de notificação. Inclua o cookie de sessão nas requisições privadas. A API determina a identidade no servidor, rejeita parâmetros de perfil com 400 e retorna 404 para registros de terceiros ou inexistentes. Uma transição de agendamento inválida retorna 409. Sem sessão válida as rotas privadas retornam 401. Após cinco tentativas de login sem sucesso para o mesmo usuário, novas tentativas recebem 429 até o fim da janela de dez minutos.
+Envie JSON com Content-Type application/json. Use `{}` nas ações de demonstração, saída, agendamento, fila e leitura de notificação. Inclua o cookie de sessão nas requisições privadas. A API determina a identidade no servidor, rejeita parâmetros de perfil com 400 e retorna 404 para registros de terceiros ou inexistentes. Uma transição de agendamento inválida retorna 409. Sem sessão válida as rotas privadas retornam 401. Após cinco tentativas de login sem sucesso para o mesmo usuário, novas tentativas recebem 429 até o fim da janela de dez minutos.
 
 ## Aviso
 

@@ -24,6 +24,7 @@ export default function Appointments({ data, change, pending }) {
 
   return (
     <div className="space-y-6">
+      <a href="#/novo-agendamento" className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-brand px-4 font-semibold text-canvas hover:bg-ink">+ Novo agendamento</a>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Período">
         {['Próximos', 'Histórico'].map((label, i) => (
           <button key={label} type="button" aria-pressed={history === Boolean(i)}

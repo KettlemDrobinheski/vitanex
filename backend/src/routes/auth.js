@@ -26,20 +26,7 @@ function password(value, confirmation = value) {
   return value
 }
 
-async function transaction(work) {
-  const client = await getPool().connect()
-  try {
-    await client.query('BEGIN')
-    const result = await work(client)
-    await client.query('COMMIT')
-    return result
-  } catch (error) {
-    await client.query('ROLLBACK')
-    throw error
-  } finally {
-    client.release()
-  }
-}
+const transaction = require('../database/transaction')
 
 async function createAccount(req, data, temporary) {
   fields(data, temporary ? [] : ['nome', 'usuario', 'municipio', 'senha', 'confirmacao'])
@@ -63,6 +50,7 @@ async function createAccount(req, data, temporary) {
              ($1, 1, 'consulta', now() - interval '2 weeks', 'realizado')
     `, [profile.id])
     await client.query("INSERT INTO notificacoes (perfil_id, mensagem) VALUES ($1, 'Sua agenda demonstrativa está disponível.')", [profile.id])
+    await client.query('SELECT iniciar_filas($1)', [profile.id])
     return issue(client, req, profile)
   })
 }
