@@ -1,10 +1,12 @@
 # VITANEX — Regras de desenvolvimento
 
+O público-alvo exclusivo é a população brasileira. A plataforma oferece acesso, orientação, acompanhamento e transparência na saúde pública. É proibido implementar painéis administrativos ou sistemas de gestão hospitalar.
+
 ## 1. Planejamento
 
 - Respeitar rigorosamente as 12 etapas definidas no ROADMAP.md.
 - Não acrescentar, remover, renomear ou reorganizar etapas sem autorização.
-- Não ampliar o escopo do projeto.
+- É proibido adicionar funcionalidades fora do roadmap sem autorização explícita.
 - Trabalhar uma tarefa por vez.
 - Aguardar aprovação antes de avançar para a próxima etapa.
 
@@ -20,7 +22,7 @@
 - SQL.
 - Git e GitHub.
 
-Não adicionar tecnologias ou dependências sem autorização.
+Nenhuma tecnologia ou dependência adicional poderá ser introduzida sem autorização explícita.
 
 Consumir APIs externas exclusivamente pelo Node.js.
 
@@ -30,20 +32,21 @@ Consumir APIs externas exclusivamente pelo Node.js.
 - Utilizar componentes reutilizáveis.
 - Explicar as implementações de forma simples e objetiva.
 - Revisar e testar cada tarefa antes da aprovação.
-- Atualizar o ROADMAP.md somente após a validação das tarefas.
+- Somente a responsável pelo projeto atualiza manualmente o ROADMAP.md. O agente nunca deve modificar esse arquivo.
 
 ## 4. Git e GitHub
 
 - Realizar commits em inglês.
 - Fornecer os comandos completos de git add, git commit e git push.
 - Todos os commits aprovados deverão ser enviados ao GitHub.
-- A execução dos comandos será exclusivamente manual pela desenvolvedora.
+- Todos os comandos `git add`, `git commit` e `git push` serão executados manualmente pela responsável pelo projeto.
 - Nunca executar commits ou pushes automaticamente.
 - Verificar o git status após cada push.
 
 ## 5. Segurança e privacidade
 
-- Utilizar exclusivamente dados pessoais e clínicos fictícios.
+- Todos os registros pessoais e clínicos deverão ser fictícios.
+- A plataforma não possui vínculo oficial com o SUS e não substitui profissionais de saúde.
 - Não expor credenciais ou informações confidenciais.
 - Não realizar diagnósticos ou prescrições médicas.
 - Respeitar a acessibilidade, diversidade e inclusão.
@@ -51,7 +54,7 @@ Consumir APIs externas exclusivamente pelo Node.js.
 ## 6. Prazo e entrega
 
 - Início: 17/12/2026.
-- Entrega: 21/12/2026, às 23h59.
+- O prazo final de entrega é 21/12/2026, às 23h59.
 - Hospedagem obrigatória: HostGator.
 - Priorizar a entrega funcional dentro do prazo estabelecido.
 

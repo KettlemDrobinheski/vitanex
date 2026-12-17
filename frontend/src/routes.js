@@ -1,5 +1,5 @@
 import Landing from './pages/Landing'
-import Admin from './pages/Admin'
+import Notifications from './pages/Notifications'
 import Dashboard from './pages/Dashboard'
 import Appointments from './pages/Appointments'
 import WaitingQueue from './pages/WaitingQueue'
@@ -16,12 +16,14 @@ export const groups = [
         hash: '#/meu-painel',
         label: 'Meu painel',
         Page: Dashboard,
+        portal: true,
         path: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
       },
       {
         hash: '#/consultas-e-exames',
         label: 'Consultas e exames',
         Page: Appointments,
+        portal: true,
         path: 'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4',
       },
       {
@@ -63,14 +65,14 @@ export const groups = [
   },
 ]
 
-const routes = groups.flatMap(group => group.items)
+const routes = [
+  ...groups.flatMap(group => group.items),
+  { hash: '#/notificacoes', label: 'Notificações', Page: Notifications, portal: true },
+]
 
 export function getCurrentRoute() {
   const hash = window.location.hash
   const citizenPage = routes.find(route => route.hash === hash)
   if (citizenPage) return { ...citizenPage, area: 'citizen' }
-  if (hash === '#/administrador') {
-    return { hash, area: 'admin', label: 'Painel administrativo', Page: Admin }
-  }
   return { hash, area: 'home', label: 'Tecnologia que conecta. Saúde que acolhe.', Page: Landing }
 }

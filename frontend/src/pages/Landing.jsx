@@ -16,24 +16,6 @@ const pillars = [
   ['Diversidade e inclusão', 'Conhecer direitos e caminhos para um atendimento acessível, sem discriminação.'],
 ]
 
-function Profile({ admin = false }) {
-  return (
-    <a className="profile" href={admin ? '#/administrador' : '#/meu-painel'}>
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none"
-        stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
-        <path d={admin
-          ? 'M12 2 3 6v6q1 6 9 10 8-4 9-10V6ZM8 12l3 3 5-6'
-          : 'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21a9 7 0 0 1 18 0Z'} />
-      </svg>
-      <span>
-        <strong>{admin ? 'Administrador' : 'Cidadão'}</strong>
-        {admin ? 'Conheça o ambiente de gestão.' : 'Explore o portal do cidadão.'}
-      </span>
-      <span aria-hidden="true" className="arrow">↗</span>
-    </a>
-  )
-}
-
 export default function Landing() {
   return (
     <>
@@ -44,7 +26,7 @@ export default function Landing() {
             <h1>Tecnologia que conecta. <span>Saúde que acolhe.</span></h1>
             <p className="intro-copy">O VITANEX aproxima quem precisa de cuidado dos serviços de saúde, da busca por uma unidade ao acompanhamento da fila de espera.</p>
             <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
-              <a className="primary-link" href="#perfis">Explorar demonstração <span aria-hidden="true">→</span></a>
+              <a className="primary-link" href="#/meu-painel">Acessar plataforma <span aria-hidden="true">→</span></a>
               <a href="#solucao" className="more">Como funciona <span aria-hidden="true">↓</span></a>
             </div>
           </div>
@@ -80,11 +62,11 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="perfis" tabIndex={-1}>
+        <section id="acesso" tabIndex={-1}>
           <p className="eyebrow">Demonstração</p>
-          <h2>Escolha um perfil</h2>
-          <p>Os dois perfis são fictícios. A escolha serve apenas para explorar a interface.</p>
-          <div className="profiles"><Profile /><Profile admin /></div>
+          <h2>Conheça o portal do cidadão</h2>
+          <p>Explore a agenda, o histórico e as notificações com dados fictícios, sem cadastro.</p>
+          <a className="primary-link mt-6" href="#/meu-painel">Acessar plataforma <span aria-hidden="true">→</span></a>
         </section>
       </main>
       <footer className="site-footer">

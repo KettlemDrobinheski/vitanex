@@ -1,4 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import useCitizen from './hooks/useCitizen'
+import Button from './components/Button'
 import Card from './components/Card'
 import Header from './components/Header'
 import Sidebar from './components/Sidebar'
@@ -60,6 +62,8 @@ export default function App() {
   }, [label])
 
   const citizen = route.area === 'citizen'
+  const portal = useCitizen(citizen)
+  const unread = portal.data?.notificacoes.filter(item => !item.lida).length ?? 0
   const home = route.area === 'home'
 
   useLayoutEffect(() => {
@@ -85,7 +89,7 @@ export default function App() {
 
   return (
     <div lang="pt-BR" className="flex min-h-dvh flex-col bg-canvas text-ink">
-      <Header theme={theme} onToggleTheme={toggleTheme} home={home}
+      <Header unread={unread} theme={theme} onToggleTheme={toggleTheme} home={home}
         onOpen={citizen ? () => menu.current.showModal() : undefined} />
       {citizen ? (
         <div className="flex flex-1">
@@ -100,18 +104,32 @@ export default function App() {
             <h1 aria-live="polite" className="mb-7 text-3xl font-bold tracking-tight sm:text-4xl">
               {label}
             </h1>
-            <Card className="relative isolate overflow-hidden bg-linear-to-br from-surface to-vital-violet/15">
-              <svg aria-hidden="true" viewBox="0 0 440 240" fill="none"
-                className="absolute inset-y-0 right-0 -z-10 h-full w-1/2 opacity-15 xl:opacity-70"
-                preserveAspectRatio="none">
-                {Array.from({ length: 16 }, (_, i) => (
-                  <path key={i} stroke={i < 8 ? 'var(--brand)' : 'var(--highlight)'}
-                    d={`M0 ${200 + i * 4} C160 ${190 - i * 13} 240 ${-80 + i * 24} 460 ${100 - i * 6}`} />
-                ))}
-              </svg>
-              <p className="text-xs font-semibold tracking-widest text-brand uppercase">Demonstração</p>
-              <Page />
-            </Card>
+            {route.portal ? (
+              <div className="mx-auto max-w-6xl">
+                {portal.message && <p role="status" className="mb-4 rounded-xl bg-brand/10 p-4 font-medium">{portal.message}</p>}
+                {portal.error ? (
+                  <Card>
+                    <p role="alert" className="mb-4">Não foi possível carregar seus atendimentos e notificações.</p>
+                    <Button onClick={portal.refresh}>Tentar novamente</Button>
+                  </Card>
+                ) : portal.data ? (
+                  <Page {...portal} />
+                ) : <p role="status">Carregando seus dados…</p>}
+              </div>
+            ) : (
+              <Card className="relative isolate overflow-hidden bg-linear-to-br from-surface to-vital-violet/15">
+                <svg aria-hidden="true" viewBox="0 0 440 240" fill="none"
+                  className="absolute inset-y-0 right-0 -z-10 h-full w-1/2 opacity-15 xl:opacity-70"
+                  preserveAspectRatio="none">
+                  {Array.from({ length: 16 }, (_, i) => (
+                    <path key={i} stroke={i < 8 ? 'var(--brand)' : 'var(--highlight)'}
+                      d={`M0 ${200 + i * 4} C160 ${190 - i * 13} 240 ${-80 + i * 24} 460 ${100 - i * 6}`} />
+                  ))}
+                </svg>
+                <p className="text-xs font-semibold tracking-widest text-brand uppercase">Demonstração</p>
+                <Page />
+              </Card>
+            )}
           </main>
         </div>
       ) : <Page />}

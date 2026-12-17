@@ -1,29 +1,34 @@
-# VITANEX — Roadmap Oficial
+# VITANEX — Roadmap de desenvolvimento
 
-**Início:** 17/12/2026
+**Objetivo:** desenvolver uma plataforma digital de acesso, orientação, acompanhamento e transparência da saúde pública brasileira, exclusivamente voltada à população.
 
-**Prazo de entrega:** 21/12/2026, às 23h59.
+**Prazo de entrega:** 21/12/2026 — 23h59.
 
 ## Etapa 01 — Fundação do projeto
 
-- [x] Criação do repositório público no GitHub.
+- [x] Criação do repositório GitHub.
 - [x] Configuração do ambiente de desenvolvimento.
-- [x] Instalação do React, Vite e Tailwind CSS.
-- [x] Configuração inicial do Node.js.
-- [x] Organização das pastas.
-- [x] Criação do `README.md`, `ROADMAP.md` e `AGENTS.md`.
-- [ ] Verificação da hospedagem HostGator.
+- [x] Configuração do React, Vite e Tailwind CSS.
+- [x] Configuração do Node.js.
+- [x] Organização da estrutura de pastas.
+- [x] Criação do README.md.
+- [x] Criação do ROADMAP.md.
+- [x] Criação do AGENTS.md.
+- [x] Verificação da hospedagem.
 
 ## Etapa 02 — Identidade visual e arquitetura da interface
 
-- [x] Criação da logo Vitanex.
+- [x] Definição da identidade visual.
+- [x] Criação da logo oficial.
 - [x] Definição da paleta de cores.
-- [x] Tipografia.
-- [x] Componentes reutilizáveis.
-- [x] Menu lateral e cabeçalho.
-- [x] Navegação entre páginas.
+- [x] Definição da tipografia.
+- [x] Criação de componentes reutilizáveis.
+- [x] Desenvolvimento do menu lateral.
+- [x] Desenvolvimento do cabeçalho.
+- [x] Estrutura de navegação.
 - [x] Responsividade.
 - [x] Modo claro e escuro.
+- [ ] Integração da logo oficial na plataforma.
 
 ## Etapa 03 — Banco de dados e API REST
 
@@ -35,125 +40,117 @@
 - [x] Criação das rotas.
 - [x] Validação de dados e tratamento de erros.
 
-## Etapa 04 — Página inicial e perfis demonstrativos
+## Etapa 04 — Página inicial e acesso demonstrativo do cidadão
 
-- [ ] Landing page institucional.
-- [ ] Apresentação do problema.
-- [ ] Apresentação da solução.
-- [ ] Seleção do perfil demonstrativo.
-- [ ] Acesso ao portal do cidadão.
-- [ ] Acesso ao painel administrativo.
+- [x] Landing page institucional.
+- [x] Apresentação do problema.
+- [x] Apresentação da solução.
+- [ ] Remoção do perfil administrativo.
+- [ ] Implementação do acesso direto à plataforma.
+- [ ] Validação da navegação entre a página inicial e o portal do cidadão.
 
 ## Etapa 05 — Portal do cidadão
 
-- [ ] Dashboard pessoal.
-- [ ] Resumo dos atendimentos.
-- [ ] Consultas e exames.
-- [ ] Histórico de agendamentos.
+- [x] Dashboard pessoal.
+- [x] Resumo dos atendimentos.
+- [x] Consultas e exames.
+- [x] Interface do histórico de agendamentos.
 - [ ] Confirmação de presença.
 - [ ] Cancelamento de consultas.
 - [ ] Notificações internas.
 
-## Etapa 06 — Gestão de filas e reaproveitamento de consultas
+## Etapa 06 — Acompanhamento de filas e reaproveitamento de consultas
 
 - [ ] Acompanhamento de encaminhamentos.
-- [ ] Visualização da posição na fila simulada.
+- [ ] Visualização da posição na fila.
 - [ ] Histórico de movimentações.
 - [ ] Identificação de vagas canceladas.
-- [ ] Reaproveitamento de vagas.
-- [ ] Validação administrativa.
-- [ ] Atualização dos indicadores.
+- [ ] Reaproveitamento automatizado e demonstrativo de vagas.
+- [ ] Validação das regras de reaproveitamento pelo back-end.
+- [ ] Indicadores de acompanhamento das filas.
 
 ## Etapa 07 — Unidades de saúde e medicamentos
 
-- [ ] Busca por unidades de saúde fictícias.
+- [ ] Listagem de unidades de saúde fictícias.
 - [ ] Filtros por município e especialidade.
-- [ ] Informações sobre UBS, CAPS, UPA e hospitais.
+- [ ] Consulta de UBS.
+- [ ] Consulta de CAPS.
+- [ ] Consulta de UPA.
+- [ ] Consulta de hospitais.
 - [ ] Consulta de medicamentos.
-- [ ] Indicadores de disponibilidade fictícia.
-- [ ] Consumo de API externa pelo Node.js.
+- [ ] Disponibilidade demonstrativa de medicamentos.
+- [ ] Integração com API externa por meio do Node.js.
 
 ## Etapa 08 — Saúde mental
 
-- [ ] Interface exclusiva de acolhimento.
-- [ ] Orientação sobre atendimento psicológico e psiquiátrico.
-- [ ] Informações sobre a rede de atenção psicossocial.
-- [ ] Jornada de atendimento.
-- [ ] Biblioteca educativa.
+- [ ] Interface acolhedora.
+- [ ] Orientações sobre acompanhamento psicológico.
+- [ ] Informações sobre a Rede de Atenção Psicossocial (RAPS).
+- [ ] Jornada de acesso aos serviços de saúde mental.
+- [ ] Biblioteca de conteúdos informativos.
 - [ ] Diário emocional demonstrativo.
-- [ ] Calendário emocional fictício.
+- [ ] Calendário emocional demonstrativo.
 - [ ] Canais oficiais de apoio.
 
 ## Etapa 09 — Diversidade e inclusão
 
-- [ ] Página exclusiva de diversidade.
-- [ ] População LGBTQIA+.
-- [ ] Diversidade racial.
-- [ ] Pessoas com deficiência.
+- [ ] Saúde da população LGBTQIA+.
+- [ ] Equidade racial na saúde.
+- [ ] Saúde das pessoas com deficiência.
 - [ ] Neurodiversidade.
 - [ ] Saúde da mulher.
-- [ ] Saúde da pessoa idosa.
-- [ ] Povos indígenas.
-- [ ] Vulnerabilidade social.
-- [ ] Direitos e acolhimento no SUS.
-- [ ] Orientação contra discriminação.
+- [ ] Saúde da população idosa.
+- [ ] Saúde dos povos indígenas.
+- [ ] Saúde de populações em situação de vulnerabilidade.
+- [ ] Orientações sobre direitos e discriminação.
 
-## Etapa 10 — Painel administrativo e indicadores
+## Etapa 10 — Indicadores e transparência para a população
 
-- [ ] Dashboard gerencial.
-- [ ] Gestão de consultas.
-- [ ] Gestão de filas.
-- [ ] Gerenciamento de vagas.
-- [ ] Indicadores de cancelamento.
-- [ ] Indicadores de reaproveitamento.
+- [ ] Painel de indicadores públicos demonstrativos.
+- [ ] Indicadores de consultas e exames.
+- [ ] Indicadores de filas de espera.
+- [ ] Indicadores de vagas disponíveis.
+- [ ] Indicadores de cancelamentos.
+- [ ] Indicadores de reaproveitamento de consultas.
 - [ ] Gráficos utilizando CSS, SVG e JavaScript.
-- [ ] Simulador de impacto social.
+- [ ] Simulador demonstrativo de reaproveitamento de vagas.
 
 ## Etapa 11 — Testes, segurança e acessibilidade
 
-- [ ] Testes das funcionalidades.
+- [ ] Testes funcionais.
+- [ ] Testes de integração.
+- [ ] Testes das rotas da API.
 - [ ] Validação das regras de negócio.
-- [ ] Testes das APIs.
-- [ ] Tratamento de erros.
-- [ ] Revisão da responsividade.
-- [ ] Navegação por teclado.
-- [ ] Contraste e legibilidade.
 - [ ] Revisão de segurança.
-- [ ] Verificação de dados exclusivamente fictícios.
+- [ ] Isolamento das permissões do banco de dados.
+- [ ] Proteção das credenciais.
+- [ ] Testes de responsividade.
+- [ ] Testes de acessibilidade.
+- [ ] Revisão dos temas claro e escuro.
+- [ ] Validação geral da plataforma.
+- [ ] Correção de erros finais.
 
 ## Etapa 12 — Publicação e entrega
 
-- [ ] Build de produção.
-- [ ] Hospedagem na HostGator.
-- [ ] Testes da aplicação publicada.
-- [ ] Documentação final no GitHub.
-- [ ] Capturas de tela do projeto.
-- [ ] Referências das pesquisas.
-- [ ] Descrição detalhada da solução.
-- [ ] Envio do e-mail oficial do hackathon.
-
----
-
-## Cronograma
-
-| Data | Etapas |
-|---|---|
-| 17/12/2026 | 01, 02 e 03 |
-| 18/12/2026 | 04, 05 e 06 |
-| 19/12/2026 | 07, 08 e 09 |
-| 20/12/2026 | 10 e 11 |
-| 21/12/2026 | 12 |
+- [ ] Configuração do PostgreSQL no Neon.
+- [ ] Publicação do back-end na Vercel.
+- [ ] Publicação do front-end na HostGator.
+- [ ] Configuração das variáveis de ambiente de produção.
+- [ ] Testes em produção.
+- [ ] Revisão do README.md.
+- [ ] Revisão do repositório público no GitHub.
+- [ ] Elaboração da descrição detalhada do projeto.
+- [ ] Validação dos links de entrega.
+- [ ] Envio do e-mail para o Hackathon Tech Girls.
 
 ## Regras obrigatórias
 
-- Respeitar rigorosamente as 12 etapas.
-- Não ampliar, remover ou modificar o escopo sem autorização.
-- Utilizar exclusivamente as tecnologias autorizadas.
-- Trabalhar uma etapa por vez.
-- Revisar e testar cada entrega.
-- Realizar commits em inglês.
-- Executar git add, git commit e git push manualmente.
-- Utilizar exclusivamente dados fictícios.
-- Não realizar diagnósticos ou recomendações médicas.
-
-**Prazo final: 21/12/2026, às 23h59.**
+- Plataforma exclusivamente voltada à população brasileira.
+- Proibida a implementação de painéis administrativos ou sistemas de gestão hospitalar.
+- Utilização exclusiva de dados fictícios.
+- Nenhum vínculo oficial com o SUS.
+- A plataforma não substitui profissionais de saúde.
+- Nenhuma funcionalidade fora do roadmap sem autorização.
+- Atualização manual do ROADMAP.md pela responsável pelo projeto.
+- Commits e pushes realizados manualmente.
+- Nenhuma tecnologia adicional sem autorização.

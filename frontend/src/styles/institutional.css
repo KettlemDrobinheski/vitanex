@@ -46,7 +46,7 @@
 }
 
 .primary-link:hover { background: var(--ink); }
-.primary-link span, .arrow { font-size: 1.4rem; line-height: 1; }
+.primary-link span { font-size: 1.4rem; line-height: 1; }
 
 :where(.site-header, .landing, .site-footer, main) a:focus-visible {
   outline: 3px solid var(--brand);
@@ -99,7 +99,7 @@
   padding-bottom: .08em;
 }
 
-.landing p:not(.eyebrow), .site-footer p, .profile {
+.landing p:not(.eyebrow), .site-footer p {
   color: color-mix(in srgb, var(--ink) 80%, var(--canvas));
   line-height: 1.65;
 }
@@ -128,7 +128,7 @@
 }
 
 .landing h3 { font-size: 1.4rem; margin-bottom: .8rem; }
-.challenges, .bento, .profiles {
+.challenges, .bento {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
@@ -138,7 +138,7 @@
 .challenges article { border-left: 2px solid var(--highlight); padding-left: 1.25rem; }
 .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 
-.bento article, .profile {
+.bento article {
   border-radius: 1.5rem;
   border: 1px solid color-mix(in srgb, var(--highlight) 22%, transparent);
   background: color-mix(in srgb, var(--surface) 87%, transparent);
@@ -168,18 +168,11 @@
 .feature p { max-width: 32rem; }
 .bento article:nth-last-child(-n+2) :is(h3, span) { color: var(--highlight); }
 
-#perfis {
+#acesso {
   background: radial-gradient(ellipse at center bottom, color-mix(in srgb, var(--highlight) 14%, transparent), transparent 68%);
 }
 
-#perfis h2 { margin-bottom: .8rem; }
-.profiles { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2rem; }
-.profile { display: flex; align-items: center; gap: 1.25rem; backdrop-filter: blur(12px); }
-.profile svg, .arrow { color: var(--brand); flex: none; }
-.profile:last-child :is(svg, .arrow) { color: var(--highlight); }
-.profile strong { display: block; color: var(--ink); font: 700 1.5rem var(--font-heading); }
-.arrow { margin-left: auto; }
-.profile:hover { border-color: var(--brand); }
+#acesso h2 { margin-bottom: .8rem; }
 
 .site-footer {
   border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
@@ -191,7 +184,7 @@
   .intro { grid-template-columns: 1fr; }
   .intro h1 { font-size: clamp(2.3rem, 8vw, 4rem); }
   .heart-art { max-width: 26rem; margin: 1.5rem auto 0; }
-  .challenges, .profiles { grid-template-columns: 1fr; }
+  .challenges { grid-template-columns: 1fr; }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento article { grid-column: auto; }
   .bento .feature, .bento article:nth-child(4) { grid-column: 1 / -1; }
@@ -203,17 +196,14 @@
   .site-access { font-size: .875rem; padding: .5rem .75rem; gap: .25rem; }
   .site-header > div:last-child { gap: .5rem; }
   .bento { grid-template-columns: 1fr; }
-  .profile { gap: .75rem; font-size: .9rem; }
-  .profile strong { font-size: 1.2rem; }
   .intro .primary-link { width: 100%; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .pulse-line { stroke-dasharray: 900; animation: trace 1.6s ease-out; }
   .heart-lines { animation: emerge .85s ease-out; }
-  .profile, .primary-link, .arrow { transition: transform .2s, background-color .2s, border-color .2s; }
-  .profile:hover, .primary-link:hover { transform: translateY(-3px); }
-  .profile:hover .arrow { transform: translate(2px, -2px); }
+  .primary-link { transition: transform .2s, background-color .2s, border-color .2s; }
+  .primary-link:hover { transform: translateY(-3px); }
 }
 
 @keyframes trace { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }

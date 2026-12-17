@@ -1,26 +1,18 @@
-const { timingSafeEqual } = require('node:crypto')
 const getPool = require('./database/pool')
-const { resources, statement, fail, id } = require('./routes/resources')
+const { resources, readCatalog, fail, id } = require('./routes/resources')
+
+const citizen = require('./routes/citizen')
 
 const messages = {
   400: 'Dados inválidos',
-  401: 'Autorização necessária',
   403: 'Origem não permitida',
   404: 'Recurso não encontrado',
   405: 'Método não permitido',
-  409: 'Registro duplicado ou vínculo inválido',
+  409: 'Agendamento indisponível para esta operação',
   413: 'Corpo muito grande',
   415: 'Envie application/json',
   500: 'Erro interno',
   503: 'Serviço indisponível',
-}
-
-function authorize(req) {
-  const token = process.env.API_TOKEN
-  if (!token || token.length < 32) fail(503)
-  const expected = Buffer.from('Bearer ' + token)
-  const received = Buffer.from(req.headers.authorization || '')
-  if (received.length !== expected.length || !timingSafeEqual(received, expected)) fail(401)
 }
 
 function cors(req, res) {
@@ -30,8 +22,8 @@ function cors(req, res) {
   const allowed = (process.env.CORS_ORIGINS ?? 'http://localhost:5173').split(',').map(s => s.trim())
   if (!allowed.includes(origin) || origin === 'null') fail(403)
   res.setHeader('Access-Control-Allow-Origin', origin)
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS')
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+  res.setHeader('Access-Control-Allow-Methods', 'GET, PATCH, OPTIONS')
 }
 
 async function body(req) {
@@ -84,32 +76,20 @@ module.exports = async function handler(req, res) {
       return send(200, { database: 'online' })
     }
 
+    if (path === '/api/cidadao' || path.startsWith('/api/cidadao/')) {
+      return send(200, await citizen(req, res, path, body))
+    }
+
     const match = /^\/api\/([a-z]+)(?:\/([^/]+))?\/?$/.exec(path)
     if (!match || !resources.has(match[1])) fail(404)
     const [, table, raw] = match
     const item = raw === undefined ? null : Number(raw)
     if (raw && (!/^[1-9]\d*$/.test(raw) || !id(item))) fail(400)
-    const resource = resources.get(table)
-    const methods = ['GET', 'OPTIONS']
-    if (resource.fields) methods.push(...(item ? ['PATCH', 'DELETE'] : ['POST']))
-    if (!methods.includes(method)) {
-      res.setHeader('Allow', methods.join(', '))
-      fail(405)
-    }
-    if (resource.private || method !== 'GET') authorize(req)
-    const data = ['POST', 'PATCH'].includes(method) ? await body(req) : null
-    const query = statement(table, method, item, data)
-    const { rows } = await getPool().query(...query)
-    if (item && !rows.length) fail(404)
-    if (method === 'DELETE') return send(204)
-    if (method === 'POST') {
-      res.setHeader('Location', path.replace(/\/$/, '') + '/' + rows[0].id)
-      return send(201, rows[0])
-    }
-    return send(200, item ? rows[0] : rows)
+    res.setHeader('Allow', 'GET, OPTIONS')
+    if (method !== 'GET') fail(405)
+    return send(200, await readCatalog(table, item))
   } catch (error) {
     const status = errorStatus(error)
-    if (status === 401) res.setHeader('WWW-Authenticate', 'Bearer')
     send(status, { error: messages[status] })
   }
 }

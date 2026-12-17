@@ -9,7 +9,7 @@ function Icon({ path }) {
   )
 }
 
-export default function Header({ onOpen, home, theme, onToggleTheme }) {
+export default function Header({ unread, onOpen, home, theme, onToggleTheme }) {
   return (
     <header className={onOpen
       ? 'flex min-h-20 flex-wrap gap-y-2 items-center justify-between border-b border-highlight/15 bg-surface px-2 sm:px-6 lg:pl-8'
@@ -29,7 +29,6 @@ export default function Header({ onOpen, home, theme, onToggleTheme }) {
         <nav aria-label="Institucional" className="hidden gap-9 text-sm font-medium md:flex">
           <a href="#desafios">Desafios</a>
           <a href="#solucao">Nossa solução</a>
-          <a href="#perfis">Perfis</a>
         </nav>
       )}
       <div className="flex items-center gap-0 min-[360px]:gap-2 sm:gap-5 max-lg:[&>button]:min-h-11 max-lg:[&>button]:min-w-11">
@@ -43,14 +42,16 @@ export default function Header({ onOpen, home, theme, onToggleTheme }) {
             <Icon path="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
           </span>
         </button>
-        {onOpen && <button disabled aria-label="Notificações (em breve)" className="grid place-items-center p-1">
+        {onOpen && <a href="#/notificacoes" aria-label={`Notificações, ${unread} não lidas`}
+          className="relative grid size-11 place-items-center rounded-full hover:bg-brand/10 focus-visible:outline-brand">
           <Icon path="M5 10a7 7 0 0 1 14 0c0 4 2 5 2 7H3c0-2 2-3 2-7ZM10 20q2 3 4 0" />
-        </button>}
-        {onOpen ? <a href="#perfis" aria-label="Trocar perfil demonstrativo"
+          {unread > 0 && <span className="absolute top-0 right-0 min-w-5 rounded-full bg-brand px-1 text-center text-xs leading-5 font-bold text-canvas">{unread}</span>}
+        </a>}
+        {onOpen ? <a href="#inicio" aria-label="Voltar à página inicial"
           className="grid size-11 place-items-center rounded-full border border-brand/40 bg-brand/10 text-brand">
-          <Icon path="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 6 0 0 1 16 0" />
+          <Icon path="M3 10 12 3l9 7v11h-6v-7H9v7H3Z" />
         </a> : (
-          <a className="site-access" href="#perfis">{home ? 'Acessar' : 'Perfis'} <span aria-hidden="true">↗</span></a>
+          <a className="site-access" href="#/meu-painel">Acessar<span className="hidden sm:inline"> plataforma</span> <span aria-hidden="true">↗</span></a>
         )}
       </div>
     </header>
