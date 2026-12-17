@@ -11,15 +11,15 @@
 - [x] Instalação do React, Vite e Tailwind CSS.
 - [x] Configuração inicial do Node.js.
 - [x] Organização das pastas.
-- [ ] Criação do `README.md`, `ROADMAP.md` e `AGENTS.md`.
+- [x] Criação do `README.md`, `ROADMAP.md` e `AGENTS.md`.
 - [ ] Verificação da hospedagem HostGator.
 
 ## Etapa 02 — Identidade visual e arquitetura da interface
 
-- [ ] Criação da logo Vitanex.
-- [ ] Definição da paleta de cores.
-- [ ] Tipografia.
-- [ ] Componentes reutilizáveis.
+- [x] Criação da logo Vitanex.
+- [x] Definição da paleta de cores.
+- [x] Tipografia.
+- [x] Componentes reutilizáveis.
 - [ ] Menu lateral e cabeçalho.
 - [ ] Navegação entre páginas.
 - [ ] Responsividade.
