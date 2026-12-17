@@ -27,13 +27,13 @@
 
 ## Etapa 03 — Banco de dados e API REST
 
-- [ ] Definição do banco SQL.
-- [ ] Modelagem das tabelas.
-- [ ] Criação dos relacionamentos.
-- [ ] Inserção de dados fictícios.
-- [ ] Conexão do Node.js com o banco.
-- [ ] Criação das rotas.
-- [ ] Validação de dados e tratamento de erros.
+- [x] Definição do banco SQL.
+- [x] Modelagem das tabelas.
+- [x] Criação dos relacionamentos.
+- [x] Inserção de dados fictícios.
+- [x] Conexão do Node.js com o banco.
+- [x] Criação das rotas.
+- [x] Validação de dados e tratamento de erros.
 
 ## Etapa 04 — Página inicial e perfis demonstrativos
 

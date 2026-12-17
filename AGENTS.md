@@ -54,3 +54,9 @@ Consumir APIs externas exclusivamente pelo Node.js.
 - Entrega: 21/12/2026, às 23h59.
 - Hospedagem obrigatória: HostGator.
 - Priorizar a entrega funcional dentro do prazo estabelecido.
+
+## 7. Divisão de responsabilidades
+
+- O Codex está autorizado a implementar o back-end em Node.js e JavaScript, APIs REST, CRUD, SQL direto em PostgreSQL, integrações e regras de negócio dentro da etapa autorizada do ROADMAP.md.
+- A desenvolvedora aprova novas dependências e executa manualmente os comandos de versionamento. O Tech Lead aprova cada etapa antes do avanço.
+- A arquitetura prevê front-end na HostGator, back-end na Vercel e PostgreSQL Neon integrado à Vercel, no mesmo repositório GitHub.

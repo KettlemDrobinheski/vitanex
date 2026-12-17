@@ -1,19 +1,7 @@
 const http = require('node:http')
+const handler = require('./handler')
 
-const PORT = 3000
-
-const server = http.createServer((req, res) => {
-    res.writeHead(200, {
-        'Content-Type': 'application/json; charset=utf-8'
-    })
-
-    res.end(JSON.stringify({
-        project: 'VITANEX',
-        message: 'API funcionando!',
-        status: 'online'
-    }))
-})
-
-server.listen(PORT, () => {
-    console.log(`Servidor rodando em http://localhost:${PORT}`)
+const port = Number(process.env.PORT || 3000)
+http.createServer(handler).listen(port, '127.0.0.1', () => {
+  console.log('VITANEX API http://127.0.0.1:' + port)
 })
