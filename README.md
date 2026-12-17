@@ -6,7 +6,9 @@
 
 O VITANEX é uma plataforma digital de acesso, orientação, acompanhamento e transparência da saúde pública brasileira. O projeto foi desenvolvido para o 1º Hackathon Tech Girls de 2026 e atende exclusivamente à população brasileira.
 
-Na página inicial, selecione **Acessar plataforma** para abrir o portal sem cadastro. A demonstração utiliza um único cidadão fictício compartilhado. As confirmações, os cancelamentos e a leitura de notificações persistem entre visitas. O acesso demonstrativo não autentica pessoas reais.
+Na página inicial, escolha **Criar conta demonstrativa**, **Entrar** ou **Experimentar demonstração**. Cada acesso rápido cria um visitante independente. Não informe dados pessoais ou senhas reais. O preenchimento automático gera dados fictícios e uma senha aleatória. Para entrar novamente, use uma senha exclusiva da demonstração que você consiga lembrar.
+
+A conta tem sessão de oito horas, e o visitante tem acesso por 30 minutos. O visitante não pode recuperar o acesso ao sair. A expiração corta o acesso, mas não apaga os registros fictícios. Use **Meu perfil** para editar os dados e **Sair** para invalidar a sessão. A troca de senha exige a senha atual e encerra as outras sessões.
 
 ## Portal do cidadão
 
@@ -42,7 +44,7 @@ Na página inicial, selecione **Acessar plataforma** para abrir o portal sem cad
 
 O desenvolvimento segue o ROADMAP.md e o AGENTS.md. Somente a responsável pelo projeto altera o roadmap.
 
-Em um clone novo, restaure as dependências aprovadas com `npm ci --prefix frontend` e `npm ci --prefix backend`. Use Node.js 22.23 ou compatível e PostgreSQL. Em um banco demonstrativo vazio chamado `vitanex`, aplique os scripts de `database/` na ordem 01, 02 e 03. Antes do terceiro script, o proprietário deve provisionar o usuário local `vitanex_app` sem privilégios administrativos, com conexão ao banco, uso do schema public e leitura das tabelas necessárias. Não reaplique os dois primeiros scripts em uma base já populada.
+Em um clone novo, restaure as dependências aprovadas com `npm ci --prefix frontend` e `npm ci --prefix backend`. Use Node.js 22.23 ou compatível e PostgreSQL. Em um banco demonstrativo vazio chamado `vitanex`, aplique os scripts de `database/` na ordem 01, 02, 03 e 04. Antes do terceiro script, o proprietário deve provisionar o usuário local `vitanex_app` sem privilégios administrativos, com conexão ao banco, uso do schema public e leitura das tabelas necessárias. Em uma base que já recebeu o script 03, aplique apenas database/04-autenticacao.sql, uma única vez. Os perfis antigos permanecem sem login.
 
 Copie `backend/.env.example` para `backend/.env` somente se o arquivo local não existir. Preencha DATABASE_URL localmente. Configure PORT e CORS_ORIGINS conforme o ambiente. Não compartilhe o arquivo. A interface dispensa token técnico. Se a API estiver em outra origem, configure apenas a URL pública em VITE_API_URL, sem barra final.
 
@@ -54,12 +56,18 @@ Este contrato substitui as instruções antigas de escrita dos catálogos no gui
 
 | Método | Rota | Resultado |
 |---|---|---|
+| POST | `/api/cadastro` | Cria conta e sessão com nome, usuario, municipio, senha e confirmacao |
+| POST | `/api/login` | Abre sessão com usuario e senha |
+| POST | `/api/demonstracao` | Cria visitante e agenda individuais |
+| POST | `/api/sair` | Revoga a sessão corrente |
+| PATCH | `/api/perfil` | Edita nome, usuario e municipio |
+| PATCH | `/api/perfil/senha` | Recebe atual, senha e confirmacao e renova a sessão |
 | GET | `/api/cidadao` | Nome, agenda, histórico e notificações do cidadão fictício |
 | PATCH | `/api/cidadao/agendamentos/:id/confirmar` | Confirma a presença e cria uma notificação |
 | PATCH | `/api/cidadao/agendamentos/:id/cancelar` | Cancela e mantém o registro no histórico |
 | PATCH | `/api/cidadao/notificacoes/:id/ler` | Marca uma notificação como lida |
 
-Envie `{}` com Content-Type application/json nos PATCH. O servidor determina o perfil, rejeita parâmetros de perfil com 400 e retorna 404 para registros de terceiros ou inexistentes. Uma transição de agendamento inválida retorna 409.
+Envie JSON com Content-Type application/json. Use `{}` nas ações de demonstração, saída, agendamento e leitura de notificação. Inclua o cookie de sessão nas requisições privadas. A API determina a identidade no servidor, rejeita parâmetros de perfil com 400 e retorna 404 para registros de terceiros ou inexistentes. Uma transição de agendamento inválida retorna 409. Sem sessão válida as rotas privadas retornam 401. Após cinco tentativas de login sem sucesso para o mesmo usuário, novas tentativas recebem 429 até o fim da janela de dez minutos.
 
 ## Aviso
 

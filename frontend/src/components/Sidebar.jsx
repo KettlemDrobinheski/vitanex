@@ -1,7 +1,7 @@
 import Logo from './Logo'
 import { groups } from '../routes'
 
-export default function Sidebar({ selected, onClose }) {
+export default function Sidebar({ selected, onClose, onLogout }) {
   return (
     <nav aria-label="Menu VITANEX" className="px-4">
       {onClose && (
@@ -34,6 +34,10 @@ export default function Sidebar({ selected, onClose }) {
           </ul>
         </section>
       ))}
+      <button type="button" onClick={onLogout}
+        className="mb-5 min-h-12 w-full cursor-pointer rounded-xl border border-highlight/40 font-semibold text-highlight hover:bg-highlight/10 focus-visible:outline-brand">
+        Sair
+      </button>
     </nav>
   )
 }

@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { api, sessionChanged } from '../services/api'
 import Logo from '../components/Logo'
 import HeartArt from '../components/HeartArt'
 import '../styles/institutional.css'
@@ -17,6 +19,23 @@ const pillars = [
 ]
 
 export default function Landing() {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  async function demo() {
+    setBusy(true)
+    setError('')
+    try {
+      await api('/demonstracao', 'POST', {})
+      sessionChanged()
+      window.location.hash = '#/meu-painel'
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
     <>
       <main className="landing" tabIndex={-1}>
@@ -26,9 +45,13 @@ export default function Landing() {
             <h1>Tecnologia que conecta. <span>Saúde que acolhe.</span></h1>
             <p className="intro-copy">O VITANEX aproxima quem precisa de cuidado dos serviços de saúde, da busca por uma unidade ao acompanhamento da fila de espera.</p>
             <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
-              <a className="primary-link" href="#/meu-painel">Acessar plataforma <span aria-hidden="true">→</span></a>
-              <a href="#solucao" className="more">Como funciona <span aria-hidden="true">↓</span></a>
+              <a className="primary-link" href="#/cadastro">Criar conta demonstrativa <span aria-hidden="true">→</span></a>
+              <a href="#/login" className="more">Entrar</a>
+              <button className="more cursor-pointer text-brand" disabled={busy} onClick={demo}>
+                {busy ? 'Preparando…' : 'Experimentar demonstração'}
+              </button>
             </div>
+            {error && <p role="alert" className="mt-3">{error}</p>}
           </div>
           <HeartArt />
         </section>
@@ -65,8 +88,13 @@ export default function Landing() {
         <section id="acesso" tabIndex={-1}>
           <p className="eyebrow">Demonstração</p>
           <h2>Conheça o portal do cidadão</h2>
-          <p>Explore a agenda, o histórico e as notificações com dados fictícios, sem cadastro.</p>
-          <a className="primary-link mt-6" href="#/meu-painel">Acessar plataforma <span aria-hidden="true">→</span></a>
+          <p>Experimente por 30 minutos sem cadastro ou crie uma conta para voltar à sua agenda. Use apenas informações fictícias.</p>
+          <div className="mt-6 flex flex-wrap gap-5">
+            <a className="primary-link" href="#/cadastro">Criar conta demonstrativa</a>
+            <a className="more" href="#/login">Entrar</a>
+            <button className="more cursor-pointer" disabled={busy} onClick={demo}>Experimentar demonstração</button>
+          </div>
+          {error && <p role="alert">{error}</p>}
         </section>
       </main>
       <footer className="site-footer">

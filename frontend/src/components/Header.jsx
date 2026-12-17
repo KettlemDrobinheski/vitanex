@@ -47,11 +47,11 @@ export default function Header({ unread, onOpen, home, theme, onToggleTheme }) {
           <Icon path="M5 10a7 7 0 0 1 14 0c0 4 2 5 2 7H3c0-2 2-3 2-7ZM10 20q2 3 4 0" />
           {unread > 0 && <span className="absolute top-0 right-0 min-w-5 rounded-full bg-brand px-1 text-center text-xs leading-5 font-bold text-canvas">{unread}</span>}
         </a>}
-        {onOpen ? <a href="#inicio" aria-label="Voltar à página inicial"
+        {onOpen ? <a href="#/meu-perfil" aria-label="Meu perfil"
           className="grid size-11 place-items-center rounded-full border border-brand/40 bg-brand/10 text-brand">
-          <Icon path="M3 10 12 3l9 7v11h-6v-7H9v7H3Z" />
+          <Icon path="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21a9 7 0 0 1 18 0Z" />
         </a> : (
-          <a className="site-access" href="#/meu-painel">Acessar<span className="hidden sm:inline"> plataforma</span> <span aria-hidden="true">↗</span></a>
+          <a className="site-access" href={home ? '#/login' : '#inicio'}>{home ? 'Entrar' : 'Início'} <span aria-hidden="true">↗</span></a>
         )}
       </div>
     </header>

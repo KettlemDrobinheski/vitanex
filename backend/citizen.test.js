@@ -4,6 +4,7 @@ const http = require('node:http')
 const handler = require('./src/handler')
 const getPool = require('./src/database/pool')
 
+const { randomBytes, createHash } = require('node:crypto')
 const server = http.createServer(handler)
 before(() => new Promise(resolve => server.listen(0, '127.0.0.1', resolve)))
 after(async () => {
@@ -11,16 +12,19 @@ after(async () => {
   if (process.env.TEST_DATABASE_URL) await getPool().end()
 })
 
+let cookie = ''
 async function request(status, path = '', data) {
   const method = data === undefined ? 'GET' : 'PATCH'
   const response = await fetch('http://127.0.0.1:' + server.address().port + '/api/cidadao' + path, {
-    method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
+    method, headers: { Cookie: cookie, 'Content-Type': 'application/json' }, body: JSON.stringify(data),
   })
   assert.equal(response.status, status, method + ' ' + path + ' retornou ' + response.status)
   return response.json()
 }
 
 test('rejeita tentativa de escolher o perfil ou alterar campos arbitrários', async () => {
+  await request(401)
+  await request(401, '/agendamentos/1/confirmar', {})
   await request(400, '?perfil_id=2')
   await request(400, '/agendamentos/1/confirmar', { perfil_id: 2 })
   await request(400, '/agendamentos/1/cancelar', { status: 'realizado' })
@@ -37,24 +41,92 @@ test('portal demonstrativo, transições e notificações', { skip: !process.env
     // As requisições desta suíte compartilham uma transação real, revertida ao final.
     await client.query('BEGIN')
     t.mock.method(pool, 'query', client.query.bind(client))
-    const initial = await request(200)
-    assert.ok(initial.nome)
-    const other = await client.query('SELECT id FROM agendamentos WHERE perfil_id = 2 LIMIT 1')
-    const otherId = other.rows[0].id
-    assert.ok(!initial.agendamentos.some(a => a.id === otherId))
+    // Isola também as transações internas de cadastro e login por savepoint.
+    t.mock.method(pool, 'connect', async () => ({
+      release() {},
+      query(sql, params) {
+        const commands = { BEGIN: 'SAVEPOINT account', COMMIT: 'RELEASE SAVEPOINT account', ROLLBACK: 'ROLLBACK TO SAVEPOINT account' }
+        return client.query(commands[sql] || sql, params)
+      },
+    }))
+    async function account(path, body, status = 200) {
+      const response = await fetch('http://127.0.0.1:' + server.address().port + '/api/' + path, {
+        method: path.startsWith('perfil') ? 'PATCH' : 'POST',
+        headers: { Cookie: cookie, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      })
+      assert.equal(response.status, status, path + ' retornou ' + response.status)
+      const header = response.headers.get('set-cookie')
+      if (header) {
+        assert.ok(header.includes('HttpOnly'))
+        cookie = header.split(';')[0]
+      }
+    }
+
+    const suffix = randomBytes(8).toString('hex')
+    const senha = randomBytes(20).toString('hex')
+    const a = { nome: 'Lia Exemplo', usuario: 'a_' + suffix, municipio: 'Vila Fictícia', senha, confirmacao: senha }
+    const b = { ...a, usuario: 'b_' + suffix }
+    await account('cadastro', { ...a, confirmacao: 'invalida' }, 400)
+    await account('cadastro', { ...a, usuario: 'xyz@abc' }, 400)
+    await account('cadastro', { ...a, tipo: 'administrador' }, 400)
+    await account('cadastro', a, 201)
+    const first = await request(200)
+    assert.equal(first.usuario, a.usuario)
+    assert.ok(!('senha_hash' in first))
+    await account('cadastro', { ...a, usuario: a.usuario.toUpperCase() }, 409)
+    cookie = ''
+    await account('cadastro', b, 201)
+    const second = await request(200)
+    const hashes = await client.query('SELECT senha_hash FROM perfis WHERE usuario IN ($1,$2)', [a.usuario, b.usuario])
+    assert.equal(hashes.rowCount, 2)
+    assert.ok(hashes.rows.every(r => r.senha_hash.startsWith('scrypt:') && !r.senha_hash.includes(senha)))
+    assert.ok(hashes.rows[0].senha_hash.split(':')[1] !== hashes.rows[1].senha_hash.split(':')[1])
+    const foreignId = first.notificacoes[0].id
+    const otherId = first.agendamentos.find(item => item.futuro).id
+    assert.ok(!second.agendamentos.some(item => item.id === otherId))
     await request(404, '/agendamentos/' + otherId + '/cancelar', {})
     await request(404, '/agendamentos/' + otherId + '/confirmar', {})
-    const foreign = await client.query("INSERT INTO notificacoes (perfil_id,mensagem) VALUES (2,'Teste fictício') RETURNING id")
-    const foreignId = foreign.rows[0].id
     await request(404, '/notificacoes/' + foreignId + '/ler', {})
-
+    const previous = cookie
+    await account('sair', {})
+    cookie = previous
+    await request(401)
+    await account('login', { usuario: a.usuario, senha: senha + 'x' }, 401)
+    await account('login', { usuario: a.usuario, senha })
+    const former = cookie
+    const edit = { nome: 'Lua Fictícia', usuario: 'lua_' + suffix, municipio: 'Vila Nova' }
+    await account('perfil', edit)
+    const edited = await request(200)
+    for (const key of Object.keys(edit)) assert.equal(edited[key], edit[key])
+    const fresh = randomBytes(20).toString('hex')
+    await account('perfil/senha', { atual: fresh, senha: fresh + 'x', confirmacao: fresh + 'x' }, 401)
+    await account('perfil/senha', { atual: senha, senha: fresh, confirmacao: fresh })
+    await request(200)
+    cookie = former
+    await request(401)
+    await account('login', { usuario: edit.usuario, senha }, 401)
+    await account('login', { usuario: edit.usuario, senha: fresh })
+    const digest = createHash('sha256').update(cookie.split('=')[1]).digest('hex')
+    const expired = await client.query('DELETE FROM sessoes WHERE resumo=$1 RETURNING perfil_id', [digest])
+    await client.query("INSERT INTO sessoes VALUES ($1,$2,now()-interval '1 minute')", [digest, expired.rows[0].perfil_id])
+    await request(401)
+    for (let i = 0; i < 5; i++) await account('login', { usuario: b.usuario, senha: fresh }, 401)
+    await account('login', { usuario: b.usuario, senha: fresh }, 429)
+    await account('demonstracao', {})
+    const guest = await request(200)
+    await account('demonstracao', {})
+    const initial = await request(200)
+    assert.ok(initial.temporario && guest.temporario)
+    assert.notEqual(initial.usuario, guest.usuario)
+    await request(404, '/notificacoes/' + guest.notificacoes[0].id + '/ler', {})
+    assert.ok(initial.nome)
     const past = initial.agendamentos.find(a => !a.futuro && a.status === 'realizado')
     await request(409, '/agendamentos/' + past.id + '/cancelar', {})
     await request(409, '/agendamentos/' + past.id + '/confirmar', {})
     for (const type of ['consulta', 'exame']) {
       const next = initial.agendamentos.find(a => a.tipo === type && a.futuro)
       assert.ok(next, 'O seed de teste precisa de atendimento futuro do tipo ' + type)
-      await client.query("UPDATE agendamentos SET status='agendado' WHERE id=$1", [next.id])
       const path = '/agendamentos/' + next.id
       await request(200, path + '/confirmar', {})
       await request(409, path + '/confirmar', {})

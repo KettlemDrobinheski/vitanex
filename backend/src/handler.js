@@ -1,11 +1,14 @@
 const getPool = require('./database/pool')
 const { resources, readCatalog, fail, id } = require('./routes/resources')
 
+const { paths, auth } = require('./routes/auth')
 const citizen = require('./routes/citizen')
 
 const messages = {
   400: 'Dados inválidos',
-  403: 'Origem não permitida',
+  401: 'Sessão inválida ou credenciais incorretas',
+  403: 'Acesso não permitido',
+  429: 'Muitas tentativas. Aguarde dez minutos e tente novamente.',
   404: 'Recurso não encontrado',
   405: 'Método não permitido',
   409: 'Agendamento indisponível para esta operação',
@@ -22,8 +25,9 @@ function cors(req, res) {
   const allowed = (process.env.CORS_ORIGINS ?? 'http://localhost:5173').split(',').map(s => s.trim())
   if (!allowed.includes(origin) || origin === 'null') fail(403)
   res.setHeader('Access-Control-Allow-Origin', origin)
+  res.setHeader('Access-Control-Allow-Credentials', 'true')
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
-  res.setHeader('Access-Control-Allow-Methods', 'GET, PATCH, OPTIONS')
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS')
 }
 
 async function body(req) {
@@ -76,6 +80,9 @@ module.exports = async function handler(req, res) {
       return send(200, { database: 'online' })
     }
 
+    if (paths.has(path)) {
+      return send(path === '/api/cadastro' ? 201 : 200, await auth(req, res, path, body))
+    }
     if (path === '/api/cidadao' || path.startsWith('/api/cidadao/')) {
       return send(200, await citizen(req, res, path, body))
     }
@@ -90,6 +97,6 @@ module.exports = async function handler(req, res) {
     return send(200, await readCatalog(table, item))
   } catch (error) {
     const status = errorStatus(error)
-    send(status, { error: messages[status] })
+    send(status, { error: error.code === '23505' ? 'Nome de usuário indisponível.' : messages[status] })
   }
 }

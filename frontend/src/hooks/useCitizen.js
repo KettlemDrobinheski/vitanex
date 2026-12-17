@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-
-const api = (import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://127.0.0.1:3000' : '')) + '/api/cidadao'
+import { api, sessionChanged } from '../services/api'
 
 export default function useCitizen(active) {
   const [data, setData] = useState(null)
@@ -21,15 +20,17 @@ export default function useCitizen(active) {
     let current = true
     async function load() {
       try {
-        const response = await fetch(api, { signal: controller.signal })
-        if (!response.ok) throw new Error()
-        const result = await response.json()
+        const result = await api('/cidadao', 'GET', undefined, controller.signal)
+        // Uma API antiga sem sessão não deve exibir o perfil compartilhado.
+        if (!result.usuario || !Number.isFinite(Date.parse(result.expira_em))) throw new Error()
         if (current) {
           setData(result)
           setError(false)
         }
-      } catch {
-        if (current) setError(true)
+      } catch (err) {
+        if (!current) return
+        if (err.status === 401) window.location.replace('#/login')
+        else setError(true)
       } finally {
         clearTimeout(timer)
         if (current) setPending(false)
@@ -43,29 +44,43 @@ export default function useCitizen(active) {
     }
   }, [active, revision])
 
+  useEffect(() => {
+    if (!active) return
+    const reload = () => window.location.reload()
+    const channel = 'BroadcastChannel' in window ? new BroadcastChannel('vitanex-session') : null
+    if (channel) channel.onmessage = reload
+    const timer = data && setTimeout(() => window.location.replace('#/login'),
+      Math.max(0, Date.parse(data.expira_em) - Date.now()))
+    return () => {
+      channel?.close()
+      clearTimeout(timer)
+    }
+  }, [active, data])
+
   async function change(path, success) {
     if (pending) return
     setPending(true)
     setMessage('')
     try {
-      const response = await fetch(api + path, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: '{}',
-        signal: AbortSignal.timeout(12000),
-      })
-      if (response.status === 409) {
-        setMessage('A situação mudou ou o horário passou. Confira a lista atualizada.')
-      } else if (response.ok) {
-        setMessage(success)
-      } else {
-        throw new Error()
-      }
-    } catch {
-      setMessage('Não foi possível confirmar a operação. Verifique a situação antes de tentar de novo.')
+      await api('/cidadao' + path, 'PATCH', {})
+      setMessage(success)
+    } catch (err) {
+      if (err.status === 401) return window.location.replace('#/login')
+      setMessage(err.status === 409 ? 'A situação mudou ou o horário passou. Confira a lista atualizada.'
+        : 'Não foi possível confirmar a operação. Verifique a situação antes de tentar de novo.')
     }
     refresh()
   }
 
-  return { data, error, pending, message, refresh, change }
+  async function logout() {
+    try {
+      await api('/sair', 'POST', {})
+      sessionChanged()
+      window.location.replace('#inicio')
+    } catch {
+      window.alert('Não foi possível encerrar a sessão. Tente novamente.')
+    }
+  }
+
+  return { data, error, pending, message, refresh, change, logout }
 }

@@ -34,6 +34,16 @@ export default function App() {
   }
 
   const [route, setRoute] = useState(getCurrentRoute)
+  useEffect(() => {
+    const update = () => setRoute(getCurrentRoute())
+    window.addEventListener('hashchange', update)
+    return () => window.removeEventListener('hashchange', update)
+  }, [])
+
+  return <Layout key={route.area} route={route} theme={theme} toggleTheme={toggleTheme} />
+}
+
+function Layout({ route, theme, toggleTheme }) {
   const { hash, label, Page } = route
   const menu = useRef(null)
 
@@ -48,14 +58,8 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    function handleHashChange() {
-      closeMenu()
-      setRoute(getCurrentRoute())
-    }
-
-    window.addEventListener('hashchange', handleHashChange)
-    return () => window.removeEventListener('hashchange', handleHashChange)
-  }, [])
+    menu.current?.close()
+  }, [hash])
 
   useEffect(() => {
     document.title = `${label} | VITANEX`
@@ -63,6 +67,7 @@ export default function App() {
 
   const citizen = route.area === 'citizen'
   const portal = useCitizen(citizen)
+  const ready = Boolean(portal.data)
   const unread = portal.data?.notificacoes.filter(item => !item.lida).length ?? 0
   const home = route.area === 'home'
 
@@ -73,11 +78,11 @@ export default function App() {
       section.scrollIntoView()
     } else {
       window.scrollTo(0, 0)
-      if (hash && (!citizen || document.activeElement === document.body)) {
+      if (hash && (!citizen || (ready && document.activeElement === document.body))) {
         document.querySelector('main')?.focus({ preventScroll: true })
       }
     }
-  }, [hash, home, citizen])
+  }, [hash, home, citizen, ready])
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -87,6 +92,20 @@ export default function App() {
     )
   }, [route.area])
 
+  if (citizen && (!portal.data || portal.error)) {
+    return (
+      <main className="mx-auto max-w-xl px-5 py-20 text-ink">
+        {portal.error ? (
+          <Card>
+            <p role="alert" className="mb-4">Não foi possível carregar seus dados.</p>
+            <Button onClick={portal.refresh}>Tentar novamente</Button>
+            <a className="block py-4 text-brand" href="#inicio">Voltar ao início</a>
+          </Card>
+        ) : <p role="status">Carregando seus dados…</p>}
+      </main>
+    )
+  }
+
   return (
     <div lang="pt-BR" className="flex min-h-dvh flex-col bg-canvas text-ink">
       <Header unread={unread} theme={theme} onToggleTheme={toggleTheme} home={home}
@@ -94,11 +113,11 @@ export default function App() {
       {citizen ? (
         <div className="flex flex-1">
           <aside className="hidden w-72 shrink-0 border-r border-highlight/15 bg-surface lg:block">
-            <Sidebar selected={hash} />
+            <Sidebar onLogout={portal.logout} selected={hash} />
           </aside>
           <dialog ref={menu} aria-label="Menu lateral"
             className="m-0 h-dvh max-h-none w-72 max-w-full bg-surface text-ink backdrop:bg-midnight/80">
-            <Sidebar selected={hash} onClose={closeMenu} />
+            <Sidebar onLogout={portal.logout} selected={hash} onClose={closeMenu} />
           </dialog>
           <main tabIndex={-1} className="min-w-0 flex-1 p-5 sm:p-10 xl:p-14">
             <h1 aria-live="polite" className="mb-7 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -107,14 +126,7 @@ export default function App() {
             {route.portal ? (
               <div className="mx-auto max-w-6xl">
                 {portal.message && <p role="status" className="mb-4 rounded-xl bg-brand/10 p-4 font-medium">{portal.message}</p>}
-                {portal.error ? (
-                  <Card>
-                    <p role="alert" className="mb-4">Não foi possível carregar seus atendimentos e notificações.</p>
-                    <Button onClick={portal.refresh}>Tentar novamente</Button>
-                  </Card>
-                ) : portal.data ? (
-                  <Page {...portal} />
-                ) : <p role="status">Carregando seus dados…</p>}
+                <Page {...portal} />
               </div>
             ) : (
               <Card className="relative isolate overflow-hidden bg-linear-to-br from-surface to-vital-violet/15">
@@ -132,7 +144,7 @@ export default function App() {
             )}
           </main>
         </div>
-      ) : <Page />}
+      ) : <Page mode={route.mode} />}
     </div>
   )
 }

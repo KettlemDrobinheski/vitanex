@@ -1,3 +1,5 @@
+import Access from './pages/Access'
+import Profile from './pages/Profile'
 import Landing from './pages/Landing'
 import Notifications from './pages/Notifications'
 import Dashboard from './pages/Dashboard'
@@ -47,6 +49,18 @@ export const groups = [
     ],
   },
   {
+    title: 'Minha conta',
+    items: [
+      {
+        hash: '#/meu-perfil',
+        label: 'Meu perfil',
+        Page: Profile,
+        portal: true,
+        path: 'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21a9 7 0 0 1 18 0Z',
+      },
+    ],
+  },
+  {
     title: 'Cuidado e inclusão',
     items: [
       {
@@ -72,6 +86,10 @@ const routes = [
 
 export function getCurrentRoute() {
   const hash = window.location.hash
+  if (hash === '#/login' || hash === '#/cadastro') {
+    return { hash, area: 'access', mode: hash.slice(2), Page: Access,
+      label: hash === '#/login' ? 'Entrar' : 'Criar conta demonstrativa' }
+  }
   const citizenPage = routes.find(route => route.hash === hash)
   if (citizenPage) return { ...citizenPage, area: 'citizen' }
   return { hash, area: 'home', label: 'Tecnologia que conecta. Saúde que acolhe.', Page: Landing }
