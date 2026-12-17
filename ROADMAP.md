@@ -20,10 +20,10 @@
 - [x] Definição da paleta de cores.
 - [x] Tipografia.
 - [x] Componentes reutilizáveis.
-- [ ] Menu lateral e cabeçalho.
-- [ ] Navegação entre páginas.
-- [ ] Responsividade.
-- [ ] Modo claro e escuro.
+- [x] Menu lateral e cabeçalho.
+- [x] Navegação entre páginas.
+- [x] Responsividade.
+- [x] Modo claro e escuro.
 
 ## Etapa 03 — Banco de dados e API REST
 

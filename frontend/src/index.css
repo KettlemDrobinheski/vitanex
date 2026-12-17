@@ -18,10 +18,46 @@
   --color-light-violet: #6D28D9;
 
   --font-body: "Inter", sans-serif;
---font-heading: "Space Grotesk", sans-serif;
+  --font-heading: "Space Grotesk", sans-serif;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-brand: var(--brand);
+  --color-highlight: var(--highlight);
+  --color-feedback: var(--feedback);
+}
+
+:root {
+  color-scheme: dark;
+  --canvas: var(--color-midnight);
+  --surface: var(--color-deep-blue);
+  --ink: var(--color-pure-white);
+  --brand: var(--color-cyan-life);
+  --highlight: var(--color-lavender);
+  --feedback: var(--color-warning);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --canvas: var(--color-pure-white);
+  --surface: white;
+  --ink: var(--color-midnight);
+  --brand: color-mix(in srgb, var(--color-light-primary) 80%, var(--color-midnight));
+  --highlight: var(--color-light-violet);
+  --feedback: color-mix(in srgb, var(--color-error) 68%, var(--color-midnight));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(body, #root > div, header, aside, dialog, main > div, button, input, a, h2, span, p) {
+    transition: background-color 180ms, color 180ms, border-color 180ms;
+  }
 }
 
 body {
+  background-color: var(--canvas);
   font-family: var(--font-body);
 }
 
