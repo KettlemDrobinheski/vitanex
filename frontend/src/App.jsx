@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import Card from './components/Card'
 import Header from './components/Header'
 import Sidebar from './components/Sidebar'
+import { getCurrentRoute } from './routes'
 
 export default function App() {
-  const [selected, setSelected] = useState('Meu painel')
+  const [route, setRoute] = useState(getCurrentRoute)
+  const { hash, label, Page } = route
   const menu = useRef(null)
 
   function closeMenu() {
@@ -17,25 +19,34 @@ export default function App() {
     return () => desktop.removeEventListener('change', closeMenu)
   }, [])
 
-  function selectItem(label) {
-    setSelected(label)
-    closeMenu()
-  }
+  useEffect(() => {
+    function handleHashChange() {
+      closeMenu()
+      setRoute(getCurrentRoute())
+    }
+
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
+
+  useEffect(() => {
+    document.title = `${label} | VITANEX`
+  }, [label])
 
   return (
     <div lang="pt-BR" className="flex min-h-dvh flex-col bg-midnight text-pure-white">
       <Header onOpen={() => menu.current.showModal()} />
       <div className="flex flex-1">
         <aside className="hidden w-72 shrink-0 border-r border-lavender/15 bg-deep-blue lg:block">
-          <Sidebar selected={selected} onSelect={setSelected} />
+          <Sidebar selected={hash} />
         </aside>
         <dialog ref={menu} aria-label="Menu lateral"
           className="m-0 h-dvh max-h-none w-72 max-w-full bg-deep-blue text-pure-white backdrop:bg-midnight/80">
-          <Sidebar selected={selected} onSelect={selectItem} onClose={closeMenu} />
+          <Sidebar selected={hash} onClose={closeMenu} />
         </dialog>
         <main className="min-w-0 flex-1 p-5 sm:p-10 xl:p-14">
           <h1 aria-live="polite" className="mb-7 text-3xl font-bold tracking-tight sm:text-4xl">
-            {selected}
+            {label}
           </h1>
           <Card className="relative isolate overflow-hidden bg-linear-to-br from-deep-blue to-vital-violet/15">
             <svg aria-hidden="true" viewBox="0 0 440 240" fill="none"
@@ -47,13 +58,7 @@ export default function App() {
               ))}
             </svg>
             <p className="text-xs font-semibold tracking-widest text-cyan-life uppercase">Demonstração</p>
-            <h2 className="my-4 text-3xl font-bold sm:text-4xl">
-              Tecnologia que conecta.<br />
-              <span className="text-lavender">Saúde que acolhe.</span>
-            </h2>
-            <p className="max-w-sm text-pure-white/80">
-              Selecione uma opção do menu para visualizar o título da seção.
-            </p>
+            <Page />
           </Card>
         </main>
       </div>

@@ -1,0 +1,68 @@
+import Dashboard from './pages/Dashboard'
+import Appointments from './pages/Appointments'
+import WaitingQueue from './pages/WaitingQueue'
+import HealthUnits from './pages/HealthUnits'
+import Medications from './pages/Medications'
+import MentalHealth from './pages/MentalHealth'
+import Diversity from './pages/Diversity'
+
+export const groups = [
+  {
+    title: 'Principal',
+    items: [
+      {
+        hash: '#/meu-painel',
+        label: 'Meu painel',
+        Page: Dashboard,
+        path: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+      },
+      {
+        hash: '#/consultas-e-exames',
+        label: 'Consultas e exames',
+        Page: Appointments,
+        path: 'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4',
+      },
+      {
+        hash: '#/filas-de-espera',
+        label: 'Filas de espera',
+        Page: WaitingQueue,
+        path: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+      },
+      {
+        hash: '#/unidades-de-saude',
+        label: 'Unidades de saúde',
+        Page: HealthUnits,
+        path: 'M4 21V3h16v18M2 21h20M12 6v6m-3-3h6m-5 12v-5h4v5',
+      },
+      {
+        hash: '#/medicamentos',
+        label: 'Medicamentos',
+        Page: Medications,
+        path: 'M4 12 12 4a5.66 5.66 0 0 1 8 8l-8 8a5.66 5.66 0 0 1-8-8ZM8 8l8 8',
+      },
+    ],
+  },
+  {
+    title: 'Cuidado e inclusão',
+    items: [
+      {
+        hash: '#/saude-mental',
+        label: 'Saúde mental',
+        Page: MentalHealth,
+        path: 'M12 21 4 13C-2 7 6 0 12 6c6-6 14 1 8 7ZM6 12h3l2-3 2 6 2-3h3',
+      },
+      {
+        hash: '#/diversidade-e-inclusao',
+        label: 'Diversidade e inclusão',
+        Page: Diversity,
+        path: 'M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21a7 6 0 0 1 14 0M17 5a4 4 0 0 1 0 7m1 4q4 1 4 5',
+      },
+    ],
+  },
+]
+
+const routes = groups.flatMap(group => group.items)
+
+export function getCurrentRoute() {
+  return routes.find(route => route.hash === window.location.hash) ?? routes[0]
+}
