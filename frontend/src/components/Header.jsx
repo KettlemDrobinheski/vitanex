@@ -11,8 +11,8 @@ function Icon({ path }) {
 
 export default function Header({ onOpen }) {
   return (
-    <header className="flex h-20 items-center justify-between border-b border-lavender/15 bg-deep-blue px-2 sm:px-6 lg:pl-8">
-      <div className="flex items-center gap-1 max-sm:[&>span]:text-xl">
+    <header className="flex min-h-20 flex-wrap gap-y-2 items-center justify-between border-b border-lavender/15 bg-deep-blue px-2 sm:px-6 lg:pl-8">
+      <div className="flex items-center gap-1 max-[360px]:gap-0 max-sm:[&>span]:text-xl max-[360px]:[&>span]:text-lg">
         <button type="button" aria-label="Abrir menu" aria-haspopup="dialog"
           onClick={onOpen}
           className="grid size-11 cursor-pointer place-items-center rounded-xl hover:bg-lavender/10 focus-visible:outline-cyan-life lg:hidden">
@@ -20,7 +20,7 @@ export default function Header({ onOpen }) {
         </button>
         <Logo />
       </div>
-      <div className="flex items-center gap-2 sm:gap-5">
+      <div className="flex items-center gap-0 min-[360px]:gap-2 sm:gap-5 max-lg:[&>button]:min-h-11 max-lg:[&>button]:min-w-11">
         <button disabled aria-label="Tema claro ou escuro (em breve)"
           className="flex items-center gap-2 rounded-full bg-midnight p-1 pl-2 text-pure-white/70">
           <Icon path="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1" />
@@ -28,7 +28,7 @@ export default function Header({ onOpen }) {
             <Icon path="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
           </span>
         </button>
-        <button disabled aria-label="Notificações (em breve)" className="p-1">
+        <button disabled aria-label="Notificações (em breve)" className="grid place-items-center p-1">
           <Icon path="M5 10a7 7 0 0 1 14 0c0 4 2 5 2 7H3c0-2 2-3 2-7ZM10 20q2 3 4 0" />
         </button>
         <button disabled aria-label="Perfil demonstrativo (em breve)"

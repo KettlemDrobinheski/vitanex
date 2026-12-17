@@ -11,7 +11,7 @@ export default function Button({
     <button
       {...props}
       type={type}
-      className={`min-h-11 cursor-pointer rounded-xl px-5 py-2.5 font-semibold
+      className={`min-h-11 max-w-full wrap-anywhere cursor-pointer rounded-xl px-5 py-2.5 font-semibold
         transition-colors focus-visible:outline-2 focus-visible:outline-offset-4
         focus-visible:outline-pure-white disabled:cursor-not-allowed disabled:opacity-60
         ${variants[variant]} ${className}`}

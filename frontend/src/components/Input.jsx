@@ -9,7 +9,7 @@ export default function Input({
     .filter(Boolean).join(' ')
 
   return (
-    <div className="grid min-w-0 gap-2 text-pure-white">
+    <div className="grid min-w-0 gap-2 wrap-anywhere text-pure-white">
       <label htmlFor={inputId} className="font-medium">{label}</label>
       <input
         aria-invalid={error ? true : undefined}
