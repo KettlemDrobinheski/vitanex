@@ -69,6 +69,7 @@ export const groups = [
         hash: '#/saude-mental',
         label: 'Saúde mental',
         Page: MentalHealth,
+        portal: true,
         path: 'M12 21 4 13C-2 7 6 0 12 6c6-6 14 1 8 7ZM6 12h3l2-3 2 6 2-3h3',
       },
       {

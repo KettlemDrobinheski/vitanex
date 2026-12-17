@@ -23,6 +23,12 @@ A conta tem sessão de oito horas, e o visitante tem acesso por 30 minutos. O vi
 - Busca de unidades fictícias por nome, município, especialidade e tipo, com acesso à agenda existente.
 - Consulta de medicamentos por nome e situação do estoque fictício por unidade.
 
+### Saúde mental
+
+Em **Saúde mental**, consulte os canais de apoio, a jornada de acesso ao SUS e a biblioteca com pesquisa e filtro por tema. Os links de unidades, agenda e filas levam à simulação do VITANEX. As informações educativas não substituem acompanhamento profissional.
+
+Use somente emoções fictícias. Selecione um dia no calendário, escolha uma emoção e salve. Para editar ou excluir, selecione a data no calendário ou no histórico. O diário aceita uma opção por dia até a data atual em Brasília, sem relatos livres, avaliações ou inferências clínicas.
+
 ### Unidades e medicamentos
 
 Em **Unidades de saúde**, use **Ver agenda e fila** para abrir o agendamento com o serviço selecionado. A sessão e as exigências de encaminhamento continuam validadas no servidor. O catálogo não oferece atendimento de emergência.
@@ -54,7 +60,6 @@ A ordem de entrada é demonstrativa. Não representa regulação clínica, previ
 
 ## Funcionalidades previstas
 
-- Saúde mental.
 - Diversidade e inclusão.
 - Indicadores públicos e transparência para a população.
 
@@ -62,7 +67,7 @@ A ordem de entrada é demonstrativa. Não representa regulação clínica, previ
 
 O desenvolvimento segue o ROADMAP.md e o AGENTS.md. Somente a responsável pelo projeto altera o roadmap.
 
-Em um clone novo, restaure as dependências aprovadas com `npm ci --prefix frontend` e `npm ci --prefix backend`. Use Node.js 22.23 ou compatível e PostgreSQL. Em um banco demonstrativo vazio chamado `vitanex`, aplique os scripts de `database/` na ordem 01, 02, 03, 04, 05 e 06. Antes do terceiro script, o proprietário deve provisionar o usuário local `vitanex_app` sem privilégios administrativos, com conexão ao banco, uso do schema public e leitura das tabelas necessárias. Em bases existentes, aplique somente os scripts pendentes em ordem. Após o 04, execute database/05-filas.sql uma única vez com PostgreSQL 15 ou superior. Aplique depois database/06-unidades-medicamentos.sql para incluir o exemplo de estoque baixo no Hospital Demo. Os perfis antigos permanecem sem login.
+Em um clone novo, restaure as dependências aprovadas com `npm ci --prefix frontend` e `npm ci --prefix backend`. Use Node.js 22.23 ou compatível e PostgreSQL. Em um banco demonstrativo vazio chamado `vitanex`, aplique os scripts de `database/` na ordem 01, 02, 03, 04, 05, 06 e 07. Antes do terceiro script, o proprietário deve provisionar o usuário local `vitanex_app` sem privilégios administrativos, com conexão ao banco, uso do schema public e leitura das tabelas necessárias. Em bases existentes, aplique somente os scripts pendentes em ordem. Após o 04, execute database/05-filas.sql uma única vez com PostgreSQL 15 ou superior. Aplique depois database/06-unidades-medicamentos.sql para incluir o exemplo de estoque baixo no Hospital Demo. Por último, aplique database/07-saude-mental.sql para carregar os conteúdos com fontes e liberar a escrita no diário. Os perfis antigos permanecem sem login.
 
 Copie `backend/.env.example` para `backend/.env` somente se o arquivo local não existir. Preencha DATABASE_URL localmente. Configure PORT e CORS_ORIGINS conforme o ambiente. Não compartilhe o arquivo. A interface dispensa token técnico. Se a API estiver em outra origem, configure apenas a URL pública em VITE_API_URL, sem barra final.
 
@@ -74,6 +79,11 @@ Os recursos unidades, especialidades, servicos, medicamentos, estoque e conteudo
 
 | Método | Rota | Resultado |
 |---|---|---|
+| GET | `/api/conteudos` | Biblioteca pública com fontes |
+| GET | `/api/cidadao/diario` | Data de Brasília, opções e histórico da sessão |
+| POST | `/api/cidadao/diario/:dia` | Cria uma entrada com `{"emocao":"Feliz"}` |
+| PATCH | `/api/cidadao/diario/:dia` | Atualiza somente a emoção |
+| DELETE | `/api/cidadao/diario/:dia` | Exclui a entrada com corpo JSON `{}` |
 | GET | `/api/unidades` | Unidades com especialidades e serviços |
 | GET | `/api/medicamentos` | Medicamentos e disponibilidade por unidade |
 | GET | `/api/municipios/:uf` | Municípios do IBGE por sigla em maiúsculas |
@@ -91,7 +101,7 @@ Os recursos unidades, especialidades, servicos, medicamentos, estoque e conteudo
 | PATCH | `/api/cidadao/agendamentos/:id/cancelar` | Cancela e mantém o registro no histórico |
 | PATCH | `/api/cidadao/notificacoes/:id/ler` | Marca uma notificação como lida |
 
-Envie JSON com Content-Type application/json. Use `{}` nas ações de demonstração, saída, agendamento, fila e leitura de notificação. Inclua o cookie de sessão nas requisições privadas. A API determina a identidade no servidor, rejeita parâmetros de perfil com 400 e retorna 404 para registros de terceiros ou inexistentes. Uma transição de agendamento inválida retorna 409. Sem sessão válida as rotas privadas retornam 401. Após cinco tentativas de login sem sucesso para o mesmo usuário, novas tentativas recebem 429 até o fim da janela de dez minutos.
+Use AAAA-MM-DD para o dia. Uma criação duplicada retorna 409. Envie JSON com Content-Type application/json. Use `{}` nas ações de demonstração, saída, agendamento, fila e leitura de notificação. Inclua o cookie de sessão nas requisições privadas. A API determina a identidade no servidor, rejeita parâmetros de perfil com 400 e retorna 404 para registros de terceiros ou inexistentes. Uma transição de agendamento inválida retorna 409. Sem sessão válida as rotas privadas retornam 401. Após cinco tentativas de login sem sucesso para o mesmo usuário, novas tentativas recebem 429 até o fim da janela de dez minutos.
 
 ## Aviso
 

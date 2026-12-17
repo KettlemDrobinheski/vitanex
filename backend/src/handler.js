@@ -28,7 +28,7 @@ function cors(req, res) {
   res.setHeader('Access-Control-Allow-Origin', origin)
   res.setHeader('Access-Control-Allow-Credentials', 'true')
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS')
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS')
 }
 
 async function body(req) {
@@ -104,6 +104,9 @@ module.exports = async function handler(req, res) {
     return send(200, await readCatalog(table, item))
   } catch (error) {
     const status = errorStatus(error)
+    if (status === 409 && req.url.startsWith('/api/cidadao/diario/')) {
+      return send(status, { error: 'Já existe uma emoção para esse dia.' })
+    }
     send(status, { error: error.constraint === 'perfis_usuario_key' ? 'Nome de usuário indisponível.' : messages[status] })
   }
 }

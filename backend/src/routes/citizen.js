@@ -1,3 +1,4 @@
+const diary = require('./diary')
 const { availability, queues, schedule, requestService, simulate, reuse } = require('../services/scheduling')
 const getPool = require('../database/pool')
 const { fail, id } = require('./resources')
@@ -69,6 +70,9 @@ async function readNotification(profileId, item) {
 
 module.exports = async function citizen(req, res, path, body) {
   if (req.url.includes('?')) fail(400)
+  if (path === '/api/cidadao/diario' || path.startsWith('/api/cidadao/diario/')) {
+    return diary(req, res, path, body)
+  }
   if (path === '/api/cidadao') {
     res.setHeader('Allow', 'GET, OPTIONS')
     if (req.method !== 'GET') fail(405)

@@ -13,8 +13,7 @@ after(async () => {
 })
 
 let cookie = ''
-async function request(status, path = '', data) {
-  const method = data === undefined ? 'GET' : 'PATCH'
+async function request(status, path = '', data, method = data === undefined ? 'GET' : 'PATCH') {
   const response = await fetch('http://127.0.0.1:' + server.address().port + '/api/cidadao' + path, {
     method, headers: { Cookie: cookie, 'Content-Type': 'application/json' }, body: JSON.stringify(data),
   })
@@ -24,6 +23,8 @@ async function request(status, path = '', data) {
 
 test('rejeita tentativa de escolher o perfil ou alterar campos arbitrários', async () => {
   await request(401)
+  await request(401, '/diario')
+  await request(401, '/diario/2026-01-01', { emocao: 'Feliz' }, 'POST')
   await request(401, '/agendamentos/1/confirmar', {})
   await request(400, '?perfil_id=2')
   await request(400, '/agendamentos/1/confirmar', { perfil_id: 2 })
@@ -151,6 +152,31 @@ test('portal demonstrativo, transições e notificações', { skip: !process.env
     assert.equal((await request(200)).notificacoes[0].lida, true)
 
     const initialSession = cookie
+    const diary = await request(200, '/diario')
+    const day = '/diario/' + diary.hoje
+    assert.equal(diary.emocoes.length, 8)
+    await request(400, '/diario/2025-02-29', { emocao: 'Feliz' }, 'POST')
+    await request(400, '/diario/9999-12-31', { emocao: 'Feliz' }, 'POST')
+    await request(400, day, { emocao: 'Texto livre' }, 'POST')
+    await request(400, day, { emocao: 'Feliz', perfil_id: 1 }, 'POST')
+    await request(400, '/diario?perfil_id=1')
+    await request(200, day, { emocao: 'Feliz' }, 'POST')
+    await request(409, day, { emocao: 'Triste' }, 'POST')
+    cookie = guestSession
+    assert.deepEqual((await request(200, '/diario')).registros, [])
+    await request(404, day, { emocao: 'Cansado' })
+    await request(404, day, {}, 'DELETE')
+    await request(200, day, { emocao: 'Animado' }, 'POST')
+    cookie = initialSession
+    assert.deepEqual((await request(200, '/diario')).registros, [{ dia: diary.hoje, emocao: 'Feliz' }])
+    await request(200, day, { emocao: 'Tranquilo' })
+    assert.equal((await request(200, '/diario')).registros[0].emocao, 'Tranquilo')
+    await request(200, day, {}, 'DELETE')
+    assert.deepEqual((await request(200, '/diario')).registros, [])
+    cookie = guestSession
+    assert.equal((await request(200, '/diario')).registros[0].emocao, 'Animado')
+    cookie = initialSession
+
     const own = result.filas[0]
     assert.equal(own.posicao, 2)
     await request(404, '/filas/' + guest.filas[0].id + '/simular/2', {})
