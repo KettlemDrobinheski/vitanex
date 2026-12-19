@@ -1,3 +1,4 @@
+import ChildVaccination from './pages/ChildVaccination'
 import NewAppointment from './pages/NewAppointment'
 import Access from './pages/Access'
 import Profile from './pages/Profile'
@@ -90,6 +91,7 @@ export const groups = [
 ]
 
 const routes = [
+  { hash: '#/central-de-vacinacao/infantil', label: 'Calendário de vacinação infantil', Page: ChildVaccination },
   { hash: '#/novo-agendamento', label: 'Novo agendamento', Page: NewAppointment, portal: true },
   ...groups.flatMap(group => group.items),
   { hash: '#/notificacoes', label: 'Notificações', Page: Notifications, portal: true },

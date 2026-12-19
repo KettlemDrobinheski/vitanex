@@ -3,6 +3,7 @@ import Card from '../components/Card'
 const categories = [
   {
     title: 'Vacinação infantil',
+    href: '#/central-de-vacinacao/infantil',
     icon: 'M5 10a7 7 0 0 1 14 0 2 2 0 0 1 0 4 7.2 7.2 0 0 1-14 0 2 2 0 0 1 0-4ZM12 3c-4 4 2 6 2 3M9 11h.01M15 11h.01M10 15q2 2 4 0',
   },
   {
@@ -34,19 +35,26 @@ export default function Vaccination() {
         </svg>
         <div className="min-w-0 flex-1 basis-64">
           <h2 id="vaccination-title" className="text-2xl font-bold">Vacinação em cada fase da vida</h2>
-          <p className="mt-2 text-ink/80">Conheça as cinco categorias da central. Os calendários vacinais ainda não estão disponíveis.</p>
+          <p className="mt-2 text-ink/80">Consulte o calendário infantil por idade. As demais categorias ainda estão em preparação.</p>
         </div>
       </div>
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
-        {categories.map(({ title, icon }, index) => (
+        {categories.map(({ title, icon, href }, index) => (
           <li key={title} className="min-w-0 sm:last:col-span-2 xl:col-span-2 xl:nth-last-2:col-span-3 xl:last:col-span-3">
-            <Card className="flex h-full flex-wrap items-center gap-4">
+            <Card className="relative flex h-full flex-wrap items-center gap-4">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"
                 className={'size-14 shrink-0 rounded-2xl p-3 ' + (index % 2 ? 'bg-highlight/10 text-highlight' : 'bg-brand/10 text-brand')}>
                 <path d={icon} />
               </svg>
-              <h3 className="min-w-0 flex-1 basis-36 text-xl font-bold leading-snug">{title}</h3>
+              <h3 className="min-w-0 flex-1 basis-36 text-xl font-bold leading-snug">
+                {href ? (
+                  <a href={href} className="after:absolute after:inset-0 after:rounded-3xl hover:text-brand hover:after:ring-1 hover:after:ring-brand focus-visible:after:ring-2 focus-visible:after:ring-brand">
+                    {title}
+                    <span className="mt-2 block text-sm font-semibold text-brand">Ver calendário →</span>
+                  </a>
+                ) : title}
+              </h3>
             </Card>
           </li>
         ))}

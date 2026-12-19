@@ -51,7 +51,7 @@
 ### 09.1 — Central de vacinação
 
 - [x] Criar página dedicada à vacinação.
-- [ ] Vacinação infantil.
+- [x] Vacinação infantil.
 - [ ] Vacinação de adolescentes.
 - [ ] Vacinação de adultos.
 - [ ] Vacinação de gestantes.
