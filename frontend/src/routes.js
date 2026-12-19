@@ -8,6 +8,7 @@ import Appointments from './pages/Appointments'
 import WaitingQueue from './pages/WaitingQueue'
 import HealthUnits from './pages/HealthUnits'
 import Medications from './pages/Medications'
+import Vaccination from './pages/Vaccination'
 import MentalHealth from './pages/MentalHealth'
 import Diversity from './pages/Diversity'
 
@@ -65,6 +66,12 @@ export const groups = [
   {
     title: 'Cuidado e inclusão',
     items: [
+      {
+        hash: '#/central-de-vacinacao',
+        label: 'Central de Vacinação',
+        Page: Vaccination,
+        path: 'M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5ZM8 12l3 3 5-6',
+      },
       {
         hash: '#/saude-mental',
         label: 'Saúde mental',
