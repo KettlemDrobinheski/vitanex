@@ -1,3 +1,4 @@
+import AdolescentVaccination from './pages/AdolescentVaccination'
 import ChildVaccination from './pages/ChildVaccination'
 import NewAppointment from './pages/NewAppointment'
 import Access from './pages/Access'
@@ -91,7 +92,8 @@ export const groups = [
 ]
 
 const routes = [
-  { hash: '#/central-de-vacinacao/infantil', label: 'Calendário de vacinação infantil', Page: ChildVaccination },
+  { hash: '#/central-de-vacinacao/adolescentes', label: 'Vacinação de adolescentes', Page: AdolescentVaccination, portal: true },
+  { hash: '#/central-de-vacinacao/infantil', label: 'Calendário de vacinação infantil', Page: ChildVaccination, portal: true },
   { hash: '#/novo-agendamento', label: 'Novo agendamento', Page: NewAppointment, portal: true },
   ...groups.flatMap(group => group.items),
   { hash: '#/notificacoes', label: 'Notificações', Page: Notifications, portal: true },

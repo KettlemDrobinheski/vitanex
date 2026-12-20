@@ -8,6 +8,7 @@ const categories = [
   },
   {
     title: 'Vacinação de adolescentes',
+    href: '#/central-de-vacinacao/adolescentes',
     icon: 'M8 7V5a4 4 0 0 1 8 0v2M5 10a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2ZM8 21v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6M10 9h4',
   },
   {
@@ -35,7 +36,7 @@ export default function Vaccination() {
         </svg>
         <div className="min-w-0 flex-1 basis-64">
           <h2 id="vaccination-title" className="text-2xl font-bold">Vacinação em cada fase da vida</h2>
-          <p className="mt-2 text-ink/80">Consulte o calendário infantil por idade. As demais categorias ainda estão em preparação.</p>
+          <p className="mt-2 text-ink/80">Consulte os calendários de crianças e adolescentes. As demais categorias ainda estão em preparação.</p>
         </div>
       </div>
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
