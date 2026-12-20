@@ -53,6 +53,10 @@
   outline-offset: 4px;
 }
 
+main.landing[tabindex="-1"]:focus {
+  outline: none;
+}
+
 .intro {
   display: grid;
   align-items: center;
