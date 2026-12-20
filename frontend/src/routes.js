@@ -1,3 +1,4 @@
+import { AdultVaccination, PregnancyVaccination, SeniorVaccination } from './pages/VaccinationSchedules'
 import AdolescentVaccination from './pages/AdolescentVaccination'
 import ChildVaccination from './pages/ChildVaccination'
 import NewAppointment from './pages/NewAppointment'
@@ -92,6 +93,9 @@ export const groups = [
 ]
 
 const routes = [
+  { hash: '#/central-de-vacinacao/adultos', label: 'Vacinação de jovens e adultos', Page: AdultVaccination, portal: true },
+  { hash: '#/central-de-vacinacao/gestantes', label: 'Vacinação de gestantes', Page: PregnancyVaccination, portal: true },
+  { hash: '#/central-de-vacinacao/idosos', label: 'Vacinação de idosos', Page: SeniorVaccination, portal: true },
   { hash: '#/central-de-vacinacao/adolescentes', label: 'Vacinação de adolescentes', Page: AdolescentVaccination, portal: true },
   { hash: '#/central-de-vacinacao/infantil', label: 'Calendário de vacinação infantil', Page: ChildVaccination, portal: true },
   { hash: '#/novo-agendamento', label: 'Novo agendamento', Page: NewAppointment, portal: true },

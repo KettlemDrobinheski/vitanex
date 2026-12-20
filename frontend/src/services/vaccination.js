@@ -56,15 +56,23 @@ export function summary(groups, { birth, records }, today) {
   return { expected: expected.length, registered, next }
 }
 
-export function loadWallet(key) {
+export const periods = ['Antes da 20ª semana', 'Da 20ª à 27ª semana', 'A partir da 28ª semana']
+
+export function entriesFor(item, records) {
+  return Object.keys(records).filter(id => id === item.id || (item.repeat && id.startsWith(item.id + ':')))
+    .sort((a, b) => records[b].localeCompare(records[a]))
+}
+
+export function loadWallet(key, pregnancy = false) {
   try {
     const raw = localStorage.getItem(key)
     if (raw === null) return { profiles: [], selected: '' }
     const wallet = JSON.parse(raw)
     if (!Array.isArray(wallet.profiles) || !wallet.profiles.every(p =>
-      typeof p.id === 'string' && typeof p.name === 'string' && validDay(p.birth) &&
+      typeof p.id === 'string' && typeof p.name === 'string' &&
+      (pregnancy ? periods.includes(p.period) : validDay(p.birth)) &&
       p.records && !Array.isArray(p.records) && typeof p.records === 'object' &&
-      Object.values(p.records).every(date => validDay(date) && date >= p.birth))) return null
+      Object.values(p.records).every(date => validDay(date) && (pregnancy || date >= p.birth)))) return null
     return wallet
   } catch {
     return null

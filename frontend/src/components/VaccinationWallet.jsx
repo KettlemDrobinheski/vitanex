@@ -1,26 +1,29 @@
 import { useState } from 'react'
-import { ageLabel, currentDay, loadWallet, monthsOld, summary, validDay } from '../services/vaccination'
+import { entriesFor, periods, ageLabel, currentDay, loadWallet, monthsOld, summary, validDay } from '../services/vaccination'
 import Button from './Button'
 import Card from './Card'
 import Input from './Input'
 
 const display = day => day.split('-').reverse().join('/')
 
-function ProfileForm({ profile, profiles, today, minMonths, maxMonths, person, onSave, cancel }) {
+function ProfileForm({ profile, profiles, today, minMonths, maxMonths, person, pregnancy, onSave, cancel }) {
   const [error, setError] = useState('')
   function submit(event) {
     event.preventDefault()
     const fields = new FormData(event.currentTarget)
     const name = fields.get('name').trim().replace(/\s+/g, ' ')
     const birth = fields.get('birth')
+    const period = fields.get('period')
     if (name.length < 2 || !/^[\p{L}][\p{L} .'-]*$/u.test(name)) return setError('Digite um nome fictício com pelo menos duas letras.')
-    if (profiles.some(p => p.id !== profile?.id && p.name.toLowerCase() === name.toLowerCase() && p.birth === birth))
-      return setError('Já existe um perfil com esse nome e nascimento.')
-    if (!validDay(birth) || monthsOld(birth, today) < minMonths || monthsOld(birth, today) >= maxMonths)
-      return setError(`Informe um nascimento fictício para a faixa de ${minMonths / 12} a ${maxMonths / 12 - 1} anos.`)
-    if (profile && Object.values(profile.records).some(date => date < birth))
+    if (profiles.some(p => p.id !== profile?.id && p.name.toLowerCase() === name.toLowerCase() && (pregnancy || p.birth === birth)))
+      return setError('Já existe um perfil com esses dados.')
+    if (pregnancy && !periods.includes(period)) return setError('Selecione um período fictício.')
+    if (!pregnancy && (!validDay(birth) || monthsOld(birth, today) < minMonths || monthsOld(birth, today) >= maxMonths))
+      return setError(!Number.isFinite(maxMonths) ? 'Use uma data fictícia para uma pessoa de 60 anos ou mais.' :
+        `Informe um nascimento fictício para a faixa de ${minMonths / 12} a ${maxMonths / 12 - 1} anos.`)
+    if (!pregnancy && profile && Object.values(profile.records).some(date => date < birth))
       return setError('Há doses registradas antes dessa data. Confira os registros ou o nascimento.')
-    onSave({ id: profile?.id ?? crypto.randomUUID(), name, birth, records: profile?.records ?? {} })
+    onSave({ id: profile?.id ?? crypto.randomUUID(), name, ...(pregnancy ? { period } : { birth }), records: profile?.records ?? {} })
   }
 
   return (
@@ -28,7 +31,15 @@ function ProfileForm({ profile, profiles, today, minMonths, maxMonths, person, o
       <h3 className="font-bold">{profile ? 'Editar perfil' : 'Cadastrar ' + person + ' (perfil fictício)'}</h3>
       <div className="grid gap-4 md:grid-cols-2">
         <Input label="Nome fictício" name="name" placeholder="Ex. Lua Exemplo" defaultValue={profile?.name} required maxLength={50} />
-        <Input label="Nascimento fictício" name="birth" type="date" defaultValue={profile?.birth} max={today} required />
+        {pregnancy ? (
+          <label className="grid min-w-0 gap-2 font-medium">Período fictício
+            <select className="min-h-12 w-full min-w-0 rounded-xl border border-highlight/60 bg-surface px-2"
+              name="period" required defaultValue={profile?.period ?? ''}>
+              <option value="">Selecione</option>
+              {periods.map(period => <option key={period}>{period}</option>)}
+            </select>
+          </label>
+        ) : <Input label="Nascimento fictício" name="birth" type="date" defaultValue={profile?.birth} max={today} required />}
       </div>
       <label className="flex items-center gap-3 text-sm">
         <input type="checkbox" required className="size-5 shrink-0 accent-brand" />
@@ -76,19 +87,75 @@ function Indicators({ groups, profile, today }) {
   )
 }
 
-function Dose({ item, profile, today, save }) {
+function HistoryIndicators({ groups, profile, today }) {
+  const items = groups.flatMap(group => group.doses)
+  const filled = items.filter(item => entriesFor(item, profile.records).length)
+  const counts = [
+    ['Aplicações registradas', Object.keys(profile.records).length],
+    ['Vacinas com registro', new Set(filled.map(item => item.name)).size],
+    ['Seções com registro', groups.filter(group => group.doses.some(item => filled.includes(item))).length],
+  ]
+  return (
+    <section aria-live="polite" className="space-y-3">
+      <h3 className="text-xl font-bold">{profile.name} · {profile.period ?? ageLabel(monthsOld(profile.birth, today))}</h3>
+      <dl className="grid gap-3 sm:grid-cols-3">
+        {counts.map(([title, count]) => (
+          <div key={title} className="flex flex-col-reverse rounded-2xl bg-canvas/80 p-3">
+            <dt className="text-sm">{title}</dt>
+            <dd className="text-3xl font-bold text-highlight">{count}</dd>
+          </div>
+        ))}
+      </dl>
+      {profile.period && <p className="rounded-xl bg-brand/10 p-4">
+        {profile.period === periods[0] ? 'Marcos do calendário · dTpa a partir da 20ª semana e VSR a partir da 28ª.' :
+          profile.period === periods[1] ? 'Marco da 20ª semana · dTpa. Próximo marco · VSR a partir da 28ª semana.' :
+            'Marcos do calendário nesta fase · dTpa desde a 20ª semana e VSR desde a 28ª.'}
+      </p>}
+      <p className="text-sm">Os números resumem o que foi registrado. Não medem a proteção nem confirmam atraso. A carteira não calcula esquemas individuais ou novas datas de reforço.</p>
+    </section>
+  )
+}
+
+function Application({ item, profile, save, today, recordId }) {
   const [editing, setEditing] = useState(false)
   const [error, setError] = useState('')
-  const date = profile?.records[item.id]
-  const label = item.name + ' · ' + item.dose
+  const date = profile.records[recordId]
+  const label = item.name + ' · ' + item.dose + (date ? ' · ' + display(date) : '')
   function submit(event) {
     event.preventDefault()
     const value = new FormData(event.currentTarget).get('date')
-    if (!validDay(value) || value < profile.birth || value > today)
+    if (!validDay(value) || (profile.birth && value < profile.birth) || value > today)
       return setError('Informe uma data entre o nascimento e hoje.')
-    if (save(item.id, value)) setEditing(false)
+    if (entriesFor(item, profile.records).some(id => id !== recordId && profile.records[id] === value))
+      return setError('Já existe uma aplicação desta vacina nessa data.')
+    const id = recordId ?? (item.repeat ? item.id + ':' + crypto.randomUUID() : item.id)
+    if (save(id, value)) setEditing(false)
   }
 
+  return editing ? (
+    <form onSubmit={submit} className="grid min-w-0 gap-3">
+      <Input label={'Aplicação fictícia · ' + label} name="date" type="date" min={profile.birth} max={today} defaultValue={date} required error={error} />
+      <div className="flex flex-wrap gap-2">
+        <Button type="submit">Salvar dose</Button>
+        <Button variant="outline" onClick={() => setEditing(false)}>Cancelar</Button>
+      </div>
+    </form>
+  ) : (
+    <div className="flex flex-wrap items-center gap-3">
+      <span className={'mr-auto font-semibold ' + (date ? 'text-brand' : 'text-ink/75')}>
+        {date ? '✓ Registrada em ' + display(date) : (item.repeat && entriesFor(item, profile.records).length ? 'Nova aplicação' : 'Sem registro')}
+      </span>
+      <Button variant="outline" aria-label={(date ? 'Editar ' : 'Registrar ') + label}
+        onClick={() => { setError(''); setEditing(true) }}>{date ? 'Editar' : 'Registrar dose'}</Button>
+      {date && <Button variant="outline" aria-label={'Remover ' + label}
+        onClick={() => { if (window.confirm('Remover o registro de ' + label + '?')) save(recordId, null) }}>Remover</Button>}
+    </div>
+
+  )
+}
+
+function Dose({ item, profile, today, save }) {
+  const ids = profile ? entriesFor(item, profile.records) : []
   return (
     <li className="space-y-3 border-t border-highlight/15 py-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -97,36 +164,27 @@ function Dose({ item, profile, today, save }) {
       </div>
       <p>{item.description}</p>
       {item.note && <p className="rounded-xl bg-highlight/10 p-3 text-sm">{item.note}</p>}
-      {profile && (editing ? (
-        <form onSubmit={submit} className="grid min-w-0 gap-3">
-          <Input label={'Aplicação fictícia · ' + label} name="date" type="date" min={profile.birth} max={today} defaultValue={date} required error={error} />
-          <div className="flex flex-wrap gap-2">
-            <Button type="submit">Salvar dose</Button>
-            <Button variant="outline" onClick={() => setEditing(false)}>Cancelar</Button>
-          </div>
-        </form>
-      ) : (
-        <div className="flex flex-wrap items-center gap-3">
-          <span className={'mr-auto font-semibold ' + (date ? 'text-brand' : 'text-ink/75')}>
-            {date ? '✓ Registrada em ' + display(date) : 'Sem registro'}
-          </span>
-          <Button variant="outline" aria-label={(date ? 'Editar ' : 'Registrar ') + label}
-            onClick={() => { setError(''); setEditing(true) }}>{date ? 'Editar' : 'Registrar dose'}</Button>
-          {date && <Button variant="outline" aria-label={'Remover ' + label}
-            onClick={() => { if (window.confirm('Remover o registro de ' + label + '?')) save(item.id, null) }}>Remover</Button>}
-        </div>
+      {profile && ids.map(id => (
+        <Application key={id} recordId={id} item={item} profile={profile} today={today} save={save} />
       ))}
+      {profile && (!ids.length || item.repeat) &&
+        <Application item={item} profile={profile} today={today} save={save} />}
     </li>
   )
 }
 
-export default function VaccinationWallet({ groups, storageKey, minMonths = 0, maxMonths, person = 'criança', category = 'infantil' }) {
-  const [wallet, setWallet] = useState(() => loadWallet(storageKey))
+export default function VaccinationWallet({ groups: calendar, storageKey, minMonths = 0, maxMonths, person = 'criança', category = 'infantil', tracking = 'age' }) {
+  const pregnancy = tracking === 'pregnancy'
+  const [wallet, setWallet] = useState(() => loadWallet(storageKey, pregnancy))
   const [mode, setMode] = useState('')
   const [message, setMessage] = useState('')
   const today = currentDay()
   const profiles = wallet?.profiles ?? []
   const active = profiles.find(p => p.id === wallet?.selected) ?? profiles[0]
+
+  const groups = typeof calendar === 'function'
+    ? calendar(active, active ? monthsOld(active.birth, today) : null)
+    : calendar
 
   function persist(list, selected, notice) {
     const next = { profiles: list, selected }
@@ -173,15 +231,15 @@ export default function VaccinationWallet({ groups, storageKey, minMonths = 0, m
             Carteira indisponível · Limpar dados locais
           </Button>
         ) : !active || mode ? (
-          <ProfileForm today={today} person={person} minMonths={minMonths} maxMonths={maxMonths} profiles={profiles}
+          <ProfileForm pregnancy={pregnancy} today={today} person={person} minMonths={minMonths} maxMonths={maxMonths} profiles={profiles}
             profile={mode === 'edit' ? active : null} cancel={active ? () => setMode('') : null}
             onSave={profile => update(profile, 'Perfil salvo.')} />
         ) : (
           <>
-            <label className="grid gap-2 font-semibold">Perfil {person === 'adolescente' ? person : category}
+            <label className="grid gap-2 font-semibold">Perfil {person === 'criança' ? category : person}
               <select className="min-h-12 w-full min-w-0 rounded-xl border border-highlight/60 bg-canvas px-3 focus-visible:outline-brand"
                 value={active.id} onChange={event => persist(profiles, event.target.value, '')}>
-                {profiles.map(p => <option key={p.id} value={p.id}>{p.name} · {display(p.birth)}</option>)}
+                {profiles.map(p => <option key={p.id} value={p.id}>{p.name} · {p.period ?? display(p.birth)}</option>)}
               </select>
             </label>
             <div className="flex flex-wrap gap-2">
@@ -189,13 +247,14 @@ export default function VaccinationWallet({ groups, storageKey, minMonths = 0, m
               <Button variant="outline" onClick={() => setMode('edit')}>Editar perfil</Button>
               <Button variant="outline" onClick={remove}>Excluir perfil</Button>
             </div>
-            <Indicators groups={groups} profile={active} today={today} />
+            {tracking === 'age' ? <Indicators groups={groups} profile={active} today={today} /> :
+              <HistoryIndicators groups={groups} profile={active} today={today} />}
           </>
         )}
         <p role="status">{message}</p>
       </Card>
-      <h2 className="text-2xl font-bold">Calendário por idade</h2>
-      <p>Abra uma faixa etária para consultar as vacinas do calendário nacional de 2026. Para dúvidas sobre o esquema ou condições especiais, procure a unidade de saúde.</p>
+      <h2 className="text-2xl font-bold">{tracking === 'age' ? 'Calendário por idade' : 'Calendário de vacinação'}</h2>
+      <p>Abra uma seção para consultar as vacinas do calendário nacional de 2026. Para dúvidas sobre o esquema ou condições especiais, procure a unidade de saúde.</p>
       <div key={mode || active?.id} className="space-y-3">
         {groups.map(({ age, doses }) => (
           <details key={age} className="group rounded-2xl border border-highlight/25 bg-surface">
