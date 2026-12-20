@@ -82,7 +82,7 @@ export default function ChildVaccination({ data }) {
         groups={groups} maxMonths={120} />
       <Card>
         <h2 className="text-xl font-bold">Fontes do Ministério da Saúde</h2>
-        <p>Consulta em <time dateTime="2026-12-18">18/12/2026</time></p>
+        <p>Consulta em <time dateTime="2026-12-20">20/12/2026</time></p>
         <ul>
           <li><a className={link} href="https://www.gov.br/saude/pt-br/vacinacao/arquivos/calendario-nacional-de-vacinacao-crianca/view">Calendário Nacional de Vacinação da Criança</a></li>
           <li><a className={link} href="https://www.gov.br/saude/pt-br/vacinacao/publicacoes/instrucao-normativa-que-instrui-o-calendario-nacional-de-vacinacao-2026.pdf">Instrução normativa de 2026 (PDF)</a></li>

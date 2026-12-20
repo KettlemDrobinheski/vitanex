@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { entriesFor, periods, ageLabel, currentDay, loadWallet, monthsOld, summary, validDay } from '../services/vaccination'
+import { vaccinationHistory, entriesFor, periods, ageLabel, currentDay, loadWallet, monthsOld, summary, validDay } from '../services/vaccination'
 import Button from './Button'
 import Card from './Card'
 import Input from './Input'
@@ -93,12 +93,13 @@ function HistoryIndicators({ groups, profile, today }) {
   const counts = [
     ['Aplicações registradas', Object.keys(profile.records).length],
     ['Vacinas com registro', new Set(filled.map(item => item.name)).size],
+    ['Itens sem registro', items.length - filled.length],
     ['Seções com registro', groups.filter(group => group.doses.some(item => filled.includes(item))).length],
   ]
   return (
     <section aria-live="polite" className="space-y-3">
       <h3 className="text-xl font-bold">{profile.name} · {profile.period ?? ageLabel(monthsOld(profile.birth, today))}</h3>
-      <dl className="grid gap-3 sm:grid-cols-3">
+      <dl className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {counts.map(([title, count]) => (
           <div key={title} className="flex flex-col-reverse rounded-2xl bg-canvas/80 p-3">
             <dt className="text-sm">{title}</dt>
@@ -111,7 +112,7 @@ function HistoryIndicators({ groups, profile, today }) {
           profile.period === periods[1] ? 'Marco da 20ª semana · dTpa. Próximo marco · VSR a partir da 28ª semana.' :
             'Marcos do calendário nesta fase · dTpa desde a 20ª semana e VSR desde a 28ª.'}
       </p>}
-      <p className="text-sm">Os números resumem o que foi registrado. Não medem a proteção nem confirmam atraso. A carteira não calcula esquemas individuais ou novas datas de reforço.</p>
+      <p className="text-sm">Os itens sem registro incluem opções condicionais e de outras fases do calendário. Não são doses obrigatórias para todos. A ausência de registro não confirma atraso vacinal. A carteira não calcula esquemas individuais ou novas datas de reforço.</p>
     </section>
   )
 }
@@ -125,11 +126,10 @@ function Application({ item, profile, save, today, recordId }) {
     event.preventDefault()
     const value = new FormData(event.currentTarget).get('date')
     if (!validDay(value) || (profile.birth && value < profile.birth) || value > today)
-      return setError('Informe uma data entre o nascimento e hoje.')
-    if (entriesFor(item, profile.records).some(id => id !== recordId && profile.records[id] === value))
-      return setError('Já existe uma aplicação desta vacina nessa data.')
+      return setError('Confira a data fictícia de aplicação. Não use datas futuras.')
     const id = recordId ?? (item.repeat ? item.id + ':' + crypto.randomUUID() : item.id)
-    if (save(id, value)) setEditing(false)
+    if (save(id, value, item)) setEditing(false)
+    else setError('Confira se a vacina já foi registrada nessa data e se há espaço no navegador.')
   }
 
   return editing ? (
@@ -143,7 +143,7 @@ function Application({ item, profile, save, today, recordId }) {
   ) : (
     <div className="flex flex-wrap items-center gap-3">
       <span className={'mr-auto font-semibold ' + (date ? 'text-brand' : 'text-ink/75')}>
-        {date ? '✓ Registrada em ' + display(date) : (item.repeat && entriesFor(item, profile.records).length ? 'Nova aplicação' : 'Sem registro')}
+        {date ? <time dateTime={date}>✓ Registrada em {display(date)}</time> : (item.repeat && entriesFor(item, profile.records).length ? 'Nova aplicação' : 'Sem registro')}
       </span>
       <Button variant="outline" aria-label={(date ? 'Editar ' : 'Registrar ') + label}
         onClick={() => { setError(''); setEditing(true) }}>{date ? 'Editar' : 'Registrar dose'}</Button>
@@ -151,6 +151,27 @@ function Application({ item, profile, save, today, recordId }) {
         onClick={() => { if (window.confirm('Remover o registro de ' + label + '?')) save(recordId, null) }}>Remover</Button>}
     </div>
 
+  )
+}
+
+function History({ groups, profile, today, save }) {
+  const rows = vaccinationHistory(groups, profile.records)
+  return (
+    <Card role="region" aria-labelledby="history-title">
+      <h2 id="history-title" className="text-2xl font-bold">Histórico vacinal</h2>
+      <p className="mt-2 text-sm text-ink/80">
+        {rows.length ? 'Aplicações autodeclaradas, da mais recente à mais antiga.' : 'Este perfil ainda não tem aplicações registradas.'}
+      </p>
+      <ol className="mt-2 max-h-96 divide-y divide-highlight/20 overflow-y-auto">
+        {rows.map(({ id, item, age, date }) => (
+          <li key={id} className="space-y-2 px-1 py-4">
+            <h3 className="font-bold">{item.name} · {item.dose}</h3>
+            <p className="text-sm text-highlight">{age}</p>
+            <Application key={date} recordId={id} item={item} profile={profile} today={today} save={save} />
+          </li>
+        ))}
+      </ol>
+    </Card>
   )
 }
 
@@ -165,7 +186,7 @@ function Dose({ item, profile, today, save }) {
       <p>{item.description}</p>
       {item.note && <p className="rounded-xl bg-highlight/10 p-3 text-sm">{item.note}</p>}
       {profile && ids.map(id => (
-        <Application key={id} recordId={id} item={item} profile={profile} today={today} save={save} />
+        <Application key={id + profile.records[id]} recordId={id} item={item} profile={profile} today={today} save={save} />
       ))}
       {profile && (!ids.length || item.repeat) &&
         <Application item={item} profile={profile} today={today} save={save} />}
@@ -214,7 +235,12 @@ export default function VaccinationWallet({ groups: calendar, storageKey, minMon
     return persist(list, profile.id, notice)
   }
 
-  function record(id, date) {
+  function record(id, date, item) {
+    if (date && vaccinationHistory(groups, active.records).some(entry =>
+      entry.id !== id && entry.item.name === item.name && entry.date === date)) {
+      setMessage('Já existe uma aplicação desta vacina nessa data.')
+      return false
+    }
     const records = { ...active.records }
     if (date) records[id] = date
     else delete records[id]
@@ -253,6 +279,7 @@ export default function VaccinationWallet({ groups: calendar, storageKey, minMon
         )}
         <p role="status">{message}</p>
       </Card>
+      {active && !mode && <History key={'history-' + active.id} groups={groups} profile={active} today={today} save={record} />}
       <h2 className="text-2xl font-bold">{tracking === 'age' ? 'Calendário por idade' : 'Calendário de vacinação'}</h2>
       <p>Abra uma seção para consultar as vacinas do calendário nacional de 2026. Para dúvidas sobre o esquema ou condições especiais, procure a unidade de saúde.</p>
       <div key={mode || active?.id} className="space-y-3">

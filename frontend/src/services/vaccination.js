@@ -63,6 +63,13 @@ export function entriesFor(item, records) {
     .sort((a, b) => records[b].localeCompare(records[a]))
 }
 
+// O histórico deriva dos mesmos registros da carteira, sem uma segunda cópia no navegador.
+export function vaccinationHistory(groups, records) {
+  return groups.flatMap(({ age, doses }) => doses.flatMap(item =>
+    entriesFor(item, records).map(id => ({ id, date: records[id], item, age }))
+  )).sort((a, b) => b.date.localeCompare(a.date))
+}
+
 export function loadWallet(key, pregnancy = false) {
   try {
     const raw = localStorage.getItem(key)
