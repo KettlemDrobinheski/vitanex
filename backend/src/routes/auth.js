@@ -42,14 +42,6 @@ async function createAccount(req, data, temporary) {
       VALUES ($1, $2, $3, $4, $5) RETURNING id, temporario
     `, [name, user, city, secret, temporary])
     const profile = rows[0]
-    // Serviços de clínica geral e radiologia do seed 02.
-    await client.query(`
-      INSERT INTO agendamentos (perfil_id, servico_id, tipo, inicio, status)
-      VALUES ($1, 1, 'consulta', now() + interval '3 days', 'agendado'),
-             ($1, 4, 'exame', now() + interval '6 days', 'agendado'),
-             ($1, 1, 'consulta', now() - interval '2 weeks', 'realizado')
-    `, [profile.id])
-    await client.query("INSERT INTO notificacoes (perfil_id, mensagem) VALUES ($1, 'Sua agenda demonstrativa está disponível.')", [profile.id])
     await client.query('SELECT iniciar_filas($1)', [profile.id])
     return issue(client, req, profile)
   })

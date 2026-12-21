@@ -64,6 +64,27 @@ test('portal demonstrativo, transições e notificações', { skip: !process.env
       }
     }
 
+    async function emptyProfile() {
+      const data = await request(200)
+      assert.deepEqual(data.agendamentos, [])
+      assert.deepEqual(data.notificacoes, [])
+      return data
+    }
+
+    async function withTestAppointments() {
+      const { usuario } = await emptyProfile()
+      const { rows: [profile] } = await client.query('SELECT id FROM perfis WHERE usuario=$1', [usuario])
+      // Serviços de clínica geral e radiologia do seed 02.
+      await client.query(`
+        INSERT INTO agendamentos (perfil_id, servico_id, tipo, inicio, status)
+        VALUES ($1, 1, 'consulta', now() + interval '3 days', 'agendado'),
+               ($1, 4, 'exame', now() + interval '6 days', 'agendado'),
+               ($1, 1, 'consulta', now() - interval '2 weeks', 'realizado')
+      `, [profile.id])
+      await client.query("INSERT INTO notificacoes (perfil_id, mensagem) VALUES ($1, 'Sua agenda demonstrativa está disponível.')", [profile.id])
+      return request(200)
+    }
+
     const suffix = randomBytes(8).toString('hex')
     const senha = randomBytes(20).toString('hex')
     const a = { nome: 'Lia Exemplo', usuario: 'a_' + suffix, municipio: 'Vila Fictícia', senha, confirmacao: senha }
@@ -72,13 +93,13 @@ test('portal demonstrativo, transições e notificações', { skip: !process.env
     await account('cadastro', { ...a, usuario: 'xyz@abc' }, 400)
     await account('cadastro', { ...a, tipo: 'administrador' }, 400)
     await account('cadastro', a, 201)
-    const first = await request(200)
+    const first = await withTestAppointments()
     assert.equal(first.usuario, a.usuario)
     assert.ok(!('senha_hash' in first))
     await account('cadastro', { ...a, usuario: a.usuario.toUpperCase() }, 409)
     cookie = ''
     await account('cadastro', b, 201)
-    const second = await request(200)
+    const second = await emptyProfile()
     const hashes = await client.query('SELECT senha_hash FROM perfis WHERE usuario IN ($1,$2)', [a.usuario, b.usuario])
     assert.equal(hashes.rowCount, 2)
     assert.ok(hashes.rows.every(r => r.senha_hash.startsWith('scrypt:') && !r.senha_hash.includes(senha)))
@@ -116,10 +137,10 @@ test('portal demonstrativo, transições e notificações', { skip: !process.env
     await account('login', { usuario: b.usuario, senha: fresh }, 429)
     await account('demonstracao', {})
     const guestSession = cookie
-    const guest = await request(200)
+    const guest = await withTestAppointments()
     cookie = ''
     await account('demonstracao', {})
-    const initial = await request(200)
+    const initial = await withTestAppointments()
     assert.ok(initial.temporario && guest.temporario)
     assert.notEqual(initial.usuario, guest.usuario)
     await request(404, '/notificacoes/' + guest.notificacoes[0].id + '/ler', {})
@@ -236,6 +257,13 @@ test('portal demonstrativo, transições e notificações', { skip: !process.env
     const awarded = await request(200)
     assert.ok(awarded.filas.find(f => !f.individual).reaproveitada)
     assert.ok(awarded.agendamentos.some(a => a.inicio === slot.inicio && a.futuro))
+    await account('demonstracao', {})
+    const restarted = await emptyProfile()
+    assert.notEqual(restarted.usuario, guest.usuario)
+    cookie = guestSession
+    await request(401)
+    cookie = initialSession
+    assert.ok((await request(200)).agendamentos.some(a => a.id === original.id))
   } finally {
     await client.query('ROLLBACK')
     client.release()
