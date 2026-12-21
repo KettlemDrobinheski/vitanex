@@ -64,3 +64,8 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
 }
+
+:where(a, button, summary, select, input):focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}

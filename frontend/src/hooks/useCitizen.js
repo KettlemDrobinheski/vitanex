@@ -1,3 +1,4 @@
+import { clearPlan } from '../services/planner'
 import { useEffect, useState } from 'react'
 import { api, sessionChanged } from '../services/api'
 
@@ -47,10 +48,16 @@ export default function useCitizen(active) {
 
   useEffect(() => {
     if (!active) return
-    const reload = () => window.location.reload()
+    const reload = () => {
+      clearPlan(data)
+      window.location.reload()
+    }
     const channel = 'BroadcastChannel' in window ? new BroadcastChannel('vitanex-session') : null
     if (channel) channel.onmessage = reload
-    const timer = data && setTimeout(() => window.location.replace('#/login'),
+    const timer = data && setTimeout(() => {
+      clearPlan(data)
+      window.location.replace('#/login')
+    },
       Math.max(0, Date.parse(data.expira_em) - Date.now()))
     return () => {
       channel?.close()
@@ -86,6 +93,7 @@ export default function useCitizen(active) {
   async function logout() {
     try {
       await api('/sair', 'POST', {})
+      clearPlan(data)
       sessionChanged()
       window.location.replace('#inicio')
     } catch {

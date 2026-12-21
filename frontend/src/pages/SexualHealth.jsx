@@ -8,6 +8,8 @@ const resources = {
   pepFaq: ['PEP · Atendimento de urgência', 'https://www.gov.br/aids/pt-br/acesso-a-informacao/perguntas-frequentes/pep'],
   selfTest: ['Autoteste de HIV', ministry + 'hiv-aids/autoteste-de-hiv'],
   windowPeriod: ['Janela imunológica · Guia de testes rápidos (PDF)', ministry + 'GuiaPrticoparaExecuodeTestesRpidos_atualizadomaro2025.pdf#page=23'],
+  network: ['Serviços de saúde por estado', 'https://www.gov.br/aids/pt-br/acesso-a-informacao/servicos-de-saude'],
+  cta: ['Centros de Testagem e Aconselhamento', 'https://www.gov.br/aids/pt-br/central-de-conteudo/publicacoes/2017/diretrizes-para-organizacao-do-cta-no-ambito-da-prevencao-combinada-e-nas-redes-de-atencao-a-saude'],
   testing: ['Diagnóstico do HIV', ministry + 'hiv-aids/diagnostico'],
   care: ['Tratamento do HIV', ministry + 'hiv-aids/tratamento'],
   prep: ['PrEP · Antes da exposição', ministry + 'prevencao-combinada/prep-profilaxia-pre-exposicao'],
@@ -48,7 +50,7 @@ function Sources({ topics }) {
   )
 }
 
-const preventionSources = ['prep', 'pep', 'pepFaq', 'testing', 'diagnosis', 'windowPeriod', 'selfTest']
+const preventionSources = ['network', 'cta', 'prep', 'pep', 'pepFaq', 'testing', 'diagnosis', 'windowPeriod', 'selfTest']
 
 function PreventionAndTesting() {
   return (
@@ -68,6 +70,11 @@ function PreventionAndTesting() {
       </Info>
       <Info title="Testagem de HIV e outras ISTs">
         <p>Procure uma UBS ou um Centro de Testagem e Aconselhamento (CTA) para testagem gratuita e sigilosa de HIV, sífilis e hepatites B e C, mesmo sem sintomas.</p>
+        <PreventionTopic title="CTA, atendimento especializado e privacidade">
+          <p>O CTA oferece aconselhamento e testagem. Peça uma conversa reservada. A equipe pode orientar sobre o encaminhamento a um Serviço de Assistência Especializada (SAE) para acompanhamento do HIV, conforme a rede local.</p>
+          <p>Você merece atendimento sem preconceito. Respeite o sigilo de outras pessoas e não compartilhe exames aqui. Em dispositivos compartilhados, encerre a sessão e lembre que o navegador pode guardar as páginas visitadas.</p>
+          <a className={link} href={resources.network[1]} referrerPolicy="no-referrer">Consultar serviços oficiais por estado ↗</a>
+        </PreventionTopic>
         <PreventionTopic title="Teste rápido ou laboratorial?">
           <p>O teste rápido de HIV pode dar resultado em cerca de 30 minutos. Nos exames laboratoriais, a amostra segue para análise e o prazo varia. A equipe orienta quais exames fazer conforme a infecção investigada e o momento da exposição.</p>
         </PreventionTopic>

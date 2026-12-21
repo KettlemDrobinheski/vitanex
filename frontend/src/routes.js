@@ -1,3 +1,7 @@
+import Campaigns from './pages/Campaigns'
+import Planner from './pages/Planner'
+import Guide from './pages/Guide'
+import { guides } from './services/guides'
 import SexualHealth, { Chlamydia, GenitalHerpes, Gonorrhea, HivAids, Hpv, Syphilis, ViralHepatitis } from './pages/SexualHealth'
 import { AdultVaccination, PregnancyVaccination, SeniorVaccination } from './pages/VaccinationSchedules'
 import AdolescentVaccination from './pages/AdolescentVaccination'
@@ -56,6 +60,23 @@ export const groups = [
     ],
   },
   {
+    title: 'Organizar cuidados',
+    items: [
+      {
+        hash: '#/calendario', label: 'Calendário de saúde', Page: Planner, portal: true,
+        path: 'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M9 15h6',
+      },
+      {
+        hash: '#/campanhas', label: 'Campanhas', Page: Campaigns, portal: true,
+        path: 'M3 9h5l12-5v16L8 15H3zM8 9v6l2 6H6l-2-6',
+      },
+      {
+        hash: '#/saude-da-familia', label: 'Saúde da família', slug: 'saude-da-familia', Page: Planner, portal: true,
+        path: 'M8 11a4 4 0 1 0 0-8 4 4 0 1 0 0 8M1 21a7 7 0 0 1 14 0M17 6v6m-3-3h6M17 15q5 0 5 6',
+      },
+    ],
+  },
+  {
     title: 'Minha conta',
     items: [
       {
@@ -93,11 +114,20 @@ export const groups = [
         hash: '#/diversidade-e-inclusao',
         label: 'Diversidade e inclusão',
         Page: Diversity,
+        portal: true,
         path: 'M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21a7 6 0 0 1 14 0M17 5a4 4 0 0 1 0 7m1 4q4 1 4 5',
       },
     ],
   },
 ]
+
+groups.push({
+  title: 'Guias de saúde',
+  items: guides.filter(item => item.slug !== 'diversidade-e-inclusao').map(({ slug, label }) => ({
+    hash: '#/' + slug, label, slug, Page: Guide, portal: true,
+    path: 'M12 6Q7 3 3 5v14q4-2 9 1 5-3 9-1V5q-4-2-9 1v14',
+  })),
+})
 
 const routes = [
   { hash: '#/saude-sexual-e-ists/herpes-genital', label: 'Herpes genital', Page: GenitalHerpes },

@@ -126,6 +126,10 @@ function Layout({ route, theme, toggleTheme }) {
 
   return (
     <div lang="pt-BR" className="flex min-h-dvh flex-col bg-canvas text-ink">
+      {citizen && <a href="#conteudo" onClick={event => {
+        event.preventDefault()
+        document.getElementById('conteudo')?.focus()
+      }} className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-4">Pular para o conteúdo</a>}
       <Header unread={unread} theme={theme} onToggleTheme={toggleTheme} home={home}
         onOpen={citizen ? () => menu.current.showModal() : undefined} />
       {citizen ? (
@@ -137,14 +141,14 @@ function Layout({ route, theme, toggleTheme }) {
             className="m-0 h-dvh max-h-none w-72 max-w-full bg-surface text-ink backdrop:bg-midnight/80">
             <Sidebar onLogout={portal.logout} selected={hash} onClose={closeMenu} />
           </dialog>
-          <main tabIndex={-1} className="min-w-0 flex-1 p-5 sm:p-10 xl:p-14">
+          <main id="conteudo" tabIndex={-1} className="min-w-0 flex-1 p-5 sm:p-10 xl:p-14">
             <h1 aria-live="polite" className="mb-7 text-3xl font-bold tracking-tight sm:text-4xl">
               {label}
             </h1>
             {route.portal ? (
               <div className="mx-auto max-w-6xl">
                 {portal.message && <p role="status" className="mb-4 rounded-xl bg-brand/10 p-4 font-medium">{portal.message}</p>}
-                <Page key={hash} {...portal} serviceId={route.serviceId} />
+                <Page key={hash} {...portal} serviceId={route.serviceId} slug={route.slug} />
               </div>
             ) : (
               <Card className="relative isolate overflow-hidden bg-linear-to-br from-surface to-vital-violet/15">

@@ -1,3 +1,4 @@
+import { Overview } from './Planner'
 import AppointmentCard from '../components/AppointmentCard'
 import Notifications from './Notifications'
 
@@ -24,6 +25,7 @@ export default function Dashboard({ data, change, pending }) {
           ))}
         </dl>
       </section>
+      <Overview data={data} />
       <section>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-2xl font-bold">Próximos atendimentos</h2>

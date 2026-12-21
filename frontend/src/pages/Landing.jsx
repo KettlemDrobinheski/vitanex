@@ -43,7 +43,7 @@ export default function Landing() {
           <div>
             <p className="eyebrow">Saúde pública digital</p>
             <h1>Tecnologia que conecta. <span>Saúde que acolhe.</span></h1>
-            <p className="intro-copy">O VITANEX aproxima quem precisa de cuidado dos serviços de saúde, da busca por uma unidade ao acompanhamento da fila de espera.</p>
+            <p className="intro-copy">Acompanhe filas, organize consultas e vacinas da família e encontre guias de prevenção em cada fase da vida.</p>
             <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
               <a className="primary-link" href="#/cadastro">Criar conta demonstrativa <span aria-hidden="true">→</span></a>
               <a href="#/login" className="more">Entrar</a>
