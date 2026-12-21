@@ -5,6 +5,9 @@ const resources = {
   overview: ['Infecções sexualmente transmissíveis', ministry + 'ist'],
   prevention: ['Prevenção combinada', ministry + 'prevencao-combinada'],
   hiv: ['HIV e AIDS', ministry + 'hiv-aids'],
+  pepFaq: ['PEP · Atendimento de urgência', 'https://www.gov.br/aids/pt-br/acesso-a-informacao/perguntas-frequentes/pep'],
+  selfTest: ['Autoteste de HIV', ministry + 'hiv-aids/autoteste-de-hiv'],
+  windowPeriod: ['Janela imunológica · Guia de testes rápidos (PDF)', ministry + 'GuiaPrticoparaExecuodeTestesRpidos_atualizadomaro2025.pdf#page=23'],
   testing: ['Diagnóstico do HIV', ministry + 'hiv-aids/diagnostico'],
   care: ['Tratamento do HIV', ministry + 'hiv-aids/tratamento'],
   prep: ['PrEP · Antes da exposição', ministry + 'prevencao-combinada/prep-profilaxia-pre-exposicao'],
@@ -45,11 +48,49 @@ function Sources({ topics }) {
   )
 }
 
+const preventionSources = ['prep', 'pep', 'pepFaq', 'testing', 'diagnosis', 'windowPeriod', 'selfTest']
+
+function PreventionAndTesting() {
+  return (
+    <div className={grid}>
+      <Info title="PrEP · Profilaxia pré-exposição">
+        <p>Para pessoas sem HIV, a PrEP reduz a chance de adquirir o vírus. Ela envolve o uso de medicamentos antes de possíveis exposições, com acompanhamento profissional.</p>
+        <PreventionTopic title="Como começar pelo SUS?">
+          <p>A PrEP é gratuita pelo SUS. Pergunte na Unidade Básica de Saúde (UBS) qual serviço oferece PrEP na sua região. A equipe conversa com você sobre a indicação, realiza a testagem para HIV e orienta sobre o uso.</p>
+        </PreventionTopic>
+        <PreventionTopic title="Por que preciso voltar ao serviço?">
+          <p>Nas consultas regulares, a equipe repete a testagem para HIV, avalia outros exames e possíveis efeitos indesejados e ajuda a esclarecer dúvidas sobre a prevenção.</p>
+        </PreventionTopic>
+        <PreventionTopic title="A PrEP protege contra outras ISTs?">
+          <p>Ela previne apenas o HIV. Preservativos, vacinas e testagem complementam a prevenção. Se já houve uma possível exposição ao HIV, busque avaliação urgente para PEP.</p>
+        </PreventionTopic>
+        <a className={link} href={resources.prep[1]}>Conhecer a PrEP no SUS ↗</a>
+      </Info>
+      <Info title="Testagem de HIV e outras ISTs">
+        <p>Procure uma UBS ou um Centro de Testagem e Aconselhamento (CTA) para testagem gratuita e sigilosa de HIV, sífilis e hepatites B e C, mesmo sem sintomas.</p>
+        <PreventionTopic title="Teste rápido ou laboratorial?">
+          <p>O teste rápido de HIV pode dar resultado em cerca de 30 minutos. Nos exames laboratoriais, a amostra segue para análise e o prazo varia. A equipe orienta quais exames fazer conforme a infecção investigada e o momento da exposição.</p>
+        </PreventionTopic>
+        <PreventionTopic title="O que é janela imunológica?">
+          <p>É o tempo entre a infecção e a produção de anticorpos em quantidade detectável pelo teste. Esse intervalo varia. Um resultado não reagente nesse período pode não excluir uma infecção recente. Procure orientação agora sobre quando repetir o exame.</p>
+        </PreventionTopic>
+        <PreventionTopic title="Como confirmar um resultado?">
+          <p>Se o autoteste de HIV for reagente, procure uma unidade de saúde para confirmar o resultado com outros testes. Para cada IST, a equipe interpreta os resultados e orienta sobre exames complementares e acompanhamento.</p>
+        </PreventionTopic>
+        <a className={link} href="#/unidades-de-saude">Ver unidades de saúde fictícias →</a>
+        <p className="text-sm">O catálogo é demonstrativo. Esta seção não solicita nem salva resultados de exames.</p>
+      </Info>
+    </div>
+  )
+}
+
 function Exposure() {
   return (
     <aside aria-labelledby="pep-title" className="space-y-2 rounded-3xl border border-brand/30 bg-brand/10 p-5 sm:p-7">
-      <h2 id="pep-title" className="text-xl font-bold">Houve uma possível exposição ao HIV?</h2>
-      <p>Procure agora um serviço de urgência do SUS para avaliar a profilaxia pós-exposição (PEP). Quando indicada, ela deve começar o quanto antes, em até <strong>72 horas</strong> após a exposição. Mesmo depois desse prazo, procure orientação e testagem.</p>
+      <h2 id="pep-title" className="text-xl font-bold">PEP · Possível exposição ao HIV é uma urgência</h2>
+      <p><strong>Procure atendimento agora</strong> em uma UPA 24 horas ou hospital de referência do SUS. Não espere sintomas, resultados de testes ou agendamento.</p>
+      <p>A profilaxia pós-exposição (PEP) reduz o risco de adquirir HIV após uma possível exposição. Quando indicada, deve começar o quanto antes, no máximo em <strong>72 horas após a exposição</strong>.</p>
+      <p>A equipe avalia a indicação e acompanha você com consultas e exames. Mesmo se já passaram 72 horas, procure atendimento para testagem e outros cuidados.</p>
       <a className={link} href={resources.pep[1]}>Orientações oficiais sobre PEP ↗</a>
     </aside>
   )
@@ -100,8 +141,9 @@ export default function SexualHealth() {
           ))}
         </ul>
       </section>
+      <PreventionAndTesting />
       <CombinedPrevention />
-      <Sources topics={['overview', 'prevention', 'condoms', 'testing', 'syphilis', 'hepatitis', 'prep', 'pep']} />
+      <Sources topics={['overview', 'prevention', 'condoms', 'syphilis', 'hepatitis', ...preventionSources]} />
     </div>
   )
 }
@@ -123,16 +165,12 @@ export function HivAids() {
           <p>Abraços, beijos, o uso do mesmo banheiro e o compartilhamento de copos ou talheres não transmitem o vírus.</p>
           <p>Respeite a privacidade de quem vive com HIV. Não divulgue o diagnóstico de outra pessoa nem a exclua da convivência.</p>
         </Info>
-        <Info title="PrEP · Antes da exposição">
-          <p>A profilaxia pré-exposição é uma estratégia para pessoas sem HIV que podem estar expostas ao vírus. O serviço de saúde avalia a indicação e acompanha o uso. A PrEP não protege contra outras ISTs.</p>
-          <a className={link} href={resources.prep[1]}>Conhecer a PrEP no SUS ↗</a>
-        </Info>
-        <Info title="Teste e acompanhamento">
-          <p>O SUS oferece testes gratuitos em unidades de saúde e nos Centros de Testagem e Aconselhamento (CTA). Uma infecção recente pode ainda não aparecer no teste. Pergunte à equipe quando repetir o exame.</p>
-          <p>Com o diagnóstico confirmado, o SUS oferece acompanhamento e tratamento gratuito com antirretrovirais. Esses medicamentos controlam a multiplicação do vírus. A equipe acompanha a resposta ao tratamento com consultas e exames.</p>
-        </Info>
       </div>
-      <Sources topics={['hiv', 'testing', 'care', 'prevention', 'prep', 'pep']} />
+      <PreventionAndTesting />
+      <Info title="Acompanhamento e tratamento">
+        <p>Com o diagnóstico confirmado, o SUS oferece acompanhamento e tratamento gratuito com antirretrovirais. Esses medicamentos controlam a multiplicação do vírus. A equipe acompanha a resposta ao tratamento com consultas e exames.</p>
+      </Info>
+      <Sources topics={['hiv', 'care', 'prevention', ...preventionSources]} />
     </div>
   )
 }
@@ -258,14 +296,6 @@ function CombinedPrevention() {
       <PreventionTopic title="Preservativo interno ou externo?">
         <p>O externo cobre o pênis. O interno fica dentro da vagina, com o anel externo para fora. Use um novo a cada relação, desde o início. Escolha apenas um por vez, pois o atrito entre os dois pode causar rompimento.</p>
         <p>As unidades de saúde do SUS distribuem preservativos gratuitamente.</p>
-      </PreventionTopic>
-      <PreventionTopic title="Onde fazer testes de HIV e outras ISTs?">
-        <p>Mesmo sem sintomas, procure uma Unidade Básica de Saúde (UBS) ou um Centro de Testagem e Aconselhamento (CTA). Pergunte pelos testes gratuitos de HIV, sífilis e hepatites B e C. A equipe orienta sobre quando testar, se é necessário repetir e quais outros exames podem ser indicados.</p>
-      </PreventionTopic>
-      <PreventionTopic title="PrEP e PEP para prevenção do HIV">
-        <p>A PrEP é usada antes de uma possível exposição ao HIV, com avaliação e acompanhamento pelo SUS. Ela não protege contra outras ISTs.</p>
-        <p>Se a exposição já aconteceu, procure imediatamente um serviço de urgência para avaliar a PEP. Quando indicada, precisa começar em até 72 horas, de preferência o quanto antes.</p>
-        <a className={link} href={home + '/hiv-e-aids'}>Conhecer a prevenção do HIV →</a>
       </PreventionTopic>
       <PreventionTopic title="Quais vacinas ajudam na prevenção?">
         <p>Há vacinas contra HPV e hepatite B. Leve sua caderneta à UBS para verificar as doses indicadas e conversar sobre a vacinação contra hepatite A quando aplicável.</p>
