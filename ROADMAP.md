@@ -265,7 +265,7 @@ Escopo local com sessões reais da demonstração. Teclado, contraste por amostr
 
 ## ETAPA 12 — Publicação e entrega
 
-Somente documentação e materiais estão concluídos. A [apresentação oral](docs/APRESENTACAO.md) acompanha as 19 cenas do vídeo. A publicação externa aguarda autorização da Tech Lead.
+Somente documentação e materiais estão concluídos. A [apresentação oral](docs/APRESENTACAO.md) acompanha as 19 cenas do vídeo. A Tech Lead aprovou a homologação local das etapas 01 a 11 e autorizou o início da publicação em 21/12/2026. A preparação começou no commit `0063800`. Faltam a conexão ao Neon, o acesso à Vercel e o domínio e acesso da HostGator. Nenhum ambiente público foi validado. A entrega oficial depende de confirmação da responsável.
 
 Configuração local, documentação e roteiros preparados em [ENTREGA.md](ENTREGA.md). O [vídeo demonstrativo](docs/VITANEX-demo.mp4) foi reproduzido localmente. A validação pública e o envio ainda precisam ser realizados.
 

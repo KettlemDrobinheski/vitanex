@@ -3,6 +3,20 @@
 **21/12/2026 · Hackathon Tech Girls**
 O ambiente local usa o banco PostgreSQL vitanex. Ainda faltam a configuração e a validação dos ambientes públicos. Nenhuma URL ilustrativa abaixo representa um serviço publicado.
 
+## Início da publicação · 21/12/2026
+
+A Tech Lead aprovou a homologação local e autorizou o início da publicação. A conferência partiu do commit `0063800`. Acesso externo, deploy e validação pública continuam pendentes.
+
+| Destino | Evidência disponível | O que falta |
+| --- | --- | --- |
+| Neon | O banco conectado é local. Uma transação somente leitura encontrou as 17 tabelas esperadas, 21 chaves estrangeiras validadas, a visão posicoes_fila e a função iniciar_filas. Foram reconhecidas as quatro unidades e os dois medicamentos de exemplo. | Identificar e acessar projeto, branch e base de produção. Conferir estrutura e procedência dos dados antes de qualquer escrita. |
+| Vercel | Ponto de entrada Node carregado e arquivo de reescritas presente. O arquivo local `dist/vercel-0063800.zip` tem a raiz da API, sem .env, testes, SQL ou node_modules. | Acesso ao projeto e configuração privada da conexão Neon e das origens HTTPS. Validar a URL pública. |
+| HostGator | Build isolado em `dist/frontend-local-0063800/` com cinco arquivos, sem origem externa configurada. | Obter a origem pública da API e o domínio do site. Gerar o build definitivo, publicar na pasta correta e testar no navegador. |
+
+Os dois artefatos em dist são locais, ignorados pelo Git. **Não envie o build local ao domínio separado.** O pacote da API pertence à Vercel. Nenhum dos dois comprova uma publicação.
+
+A configuração de desenvolvimento foi preservada. Não cole senhas, tokens ou URIs com credenciais em mensagens. Use os painéis dos provedores ou uma conexão autorizada. Não use a credencial de migração na aplicação. Não copie a base local, visitantes, sessões, senhas ou diários para produção. Os scripts de exemplo são a fonte de dados fictícios para uma base nova e exclusiva.
+
 ## Arquitetura e limites
 
 A interface estática React usa hash. O Vite encaminha /api em desenvolvimento. No build destinado à HostGator, a origem da API é incorporada ao JavaScript. A função Node da Vercel recebe as requisições em backend/api/index.js, aplica CORS e validações e usa o pool pg com SQL parametrizado. O IBGE é consultado pelo servidor somente com a UF.
@@ -33,7 +47,14 @@ SELECT current_database(), current_user;
 SELECT count(*) FROM information_schema.tables
  WHERE table_schema = 'public' AND table_type = 'BASE TABLE';
 SELECT to_regclass('public.posicoes_fila'), to_regprocedure('public.iniciar_filas(integer)');
+SELECT count(*) AS chaves_estrangeiras,
+       count(*) FILTER (WHERE NOT convalidated) AS pendentes
+FROM pg_constraint WHERE contype = 'f' AND connamespace = 'public'::regnamespace;
 SELECT count(*) FROM vagas WHERE inicio > now();
+SELECT count(*) AS unidades_demo FROM unidades
+WHERE nome IN ('UBS Aurora', 'CAPS Horizonte', 'UPA Estrela', 'Hospital Demo');
+SELECT count(*) AS medicamentos_demo FROM medicamentos
+WHERE nome IN ('Medicamento fictício A', 'Medicamento fictício B');
 ```
 
 ### 2. Vercel
@@ -49,6 +70,20 @@ SELECT count(*) FROM vagas WHERE inicio > now();
 2. Execute `npm run build` na raiz após definir a URL real. O build local sem essa variável usa /api na mesma origem e não está pronto para hospedar em domínio separado.
 3. Faça backup da publicação anterior. Pelo [Gerenciador de arquivos do cPanel](https://suporte.hostgator.com.br/hc/pt-br/articles/30813145737235-Como-enviar-um-arquivo-para-o-cPanel), envie apenas o conteúdo de frontend/dist para a raiz do domínio escolhido, normalmente public_html no domínio principal. Não envie o projeto, .env, dependências ou arquivos SQL.
 4. Confira index.html e assets/ na raiz, abra o site em janela privada e recarregue uma rota por hash. [Publicação do Vite](https://vite.dev/guide/static-deploy).
+
+Para preparar o ZIP do cPanel pela raiz do projeto depois da validação da API, defina a origem HTTPS pública em `frontend/.env.production.local` conforme indicado acima. O comando abaixo usa uma pasta nova, confere a presença da origem compilada e empacota o conteúdo sem incluir a pasta interna. Revise o domínio informado antes de executar. Use apenas URLs públicas.
+
+```powershell
+$api = (Read-Host 'Origem HTTPS pública da API Vercel').TrimEnd('/')
+if ($api -notmatch '^https://[a-zA-Z0-9.-]+$') { throw 'Origem HTTPS inválida' }
+if ((Invoke-RestMethod "$api/api/health").database -ne 'online') { throw 'Banco indisponível' }
+$nome = 'hostgator-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
+npm.cmd --prefix frontend run build -- --outDir "../dist/$nome"
+if ($LASTEXITCODE -ne 0) { throw 'Falha no build' }
+$origem = Select-String -SimpleMatch -Quiet -Path "dist/$nome/assets/*.js" -Pattern $api
+if (-not $origem) { throw 'Confira VITE_API_URL antes de publicar' }
+Compress-Archive -Path "dist/$nome/*" -DestinationPath "dist/$nome.zip"
+```
 
 ### 4. Validação pública
 

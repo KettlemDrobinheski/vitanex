@@ -77,4 +77,4 @@ A Tech Lead autorizou esta conferência e a atualização documental do roadmap.
 
 - Nas etapas 01 a 11, 175 das 176 tarefas têm evidências locais. A confirmação do Neon segue pendente.
 - Na etapa 12, estão preparados os documentos, a [apresentação oral](docs/APRESENTACAO.md) e o [vídeo demonstrativo](docs/VITANEX-demo.mp4). As sete tarefas externas continuam abertas.
-- Aguarde autorização da Tech Lead antes de iniciar configuração externa, publicação ou envio oficial.
+- Em 21/12/2026, a Tech Lead aprovou a homologação local e autorizou a publicação em Neon, Vercel e HostGator sem contratação de serviços pagos. Não confunda autorização com acesso ou validação. O envio oficial continua sujeito à confirmação da responsável.

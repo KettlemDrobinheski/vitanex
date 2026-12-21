@@ -46,4 +46,4 @@ O servidor revoga a sessão. O visitante temporário perde acesso à agenda. Os 
 
 **O que está pronto para demonstrar?**
 
-A interface React e a API Node.js funcionam com PostgreSQL local. A validação externa de Neon, Vercel e HostGator ainda depende de autorização. Para apresentar sem conexão, use o MP4 local.
+A interface React e a API Node.js funcionam com PostgreSQL local. A publicação em Neon, Vercel e HostGator foi autorizada e aguarda acesso e validação externa. Para apresentar sem conexão, use o MP4 local.
