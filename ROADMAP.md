@@ -1,7 +1,8 @@
-
 # VITANEX — ROADMAP OFICIAL
 
 ## Uma vida inteira de cuidado, em um só lugar.
+
+**Revisão de 21/12/2026** — As marcações registram o escopo demonstrativo verificado. A validação local cobre o PostgreSQL. A integração com Neon e a publicação permanecem abertas na Etapa 12. Consulte as [evidências e limitações](ENTREGA.md#evidências-locais).
 
 ## ETAPAS 01 A 08 — FUNCIONALIDADES CONCLUÍDAS
 
@@ -18,7 +19,7 @@
 - [x] Tema claro e escuro.
 - [x] Estruturação do back-end.
 - [x] Desenvolvimento da API REST.
-- [x] Configuração do PostgreSQL e Neon.
+- [ ] Configuração do PostgreSQL e Neon. **Parcial** — PostgreSQL local validado. A confirmação no Neon depende do ambiente externo.
 - [x] Modelagem do banco de dados.
 - [x] Dados demonstrativos.
 - [x] Configuração de CORS.
@@ -52,120 +53,122 @@
 
 - [x] Criar página dedicada à vacinação.
 - [x] Vacinação infantil.
-- [ ] Vacinação de adolescentes.
-- [ ] Vacinação de adultos.
-- [ ] Vacinação de gestantes.
-- [ ] Vacinação de idosos.
-- [ ] Calendário nacional de vacinação.
-- [ ] Histórico vacinal demonstrativo.
-- [ ] Registro de doses recebidas e pendentes.
-- [ ] Lembretes de vacinação.
-- [ ] Campanhas de vacinação.
-- [ ] Referências oficiais do Ministério da Saúde.
+- [x] Vacinação de adolescentes.
+- [x] Vacinação de adultos.
+- [x] Vacinação de gestantes.
+- [x] Vacinação de idosos.
+- [x] Calendário nacional de vacinação.
+- [x] Histórico vacinal demonstrativo.
+- [x] Registro de doses recebidas e pendentes.
+- [x] Lembretes de vacinação.
+- [x] Campanhas de vacinação.
+- [x] Referências oficiais do Ministério da Saúde.
 
 ### 09.2 — Saúde sexual e ISTs
 
-- [ ] Criar página dedicada à saúde sexual.
-- [ ] HIV e AIDS.
-- [ ] Sífilis.
-- [ ] HPV.
-- [ ] Gonorreia.
-- [ ] Clamídia.
-- [ ] Herpes genital.
-- [ ] Hepatites virais.
-- [ ] Prevenção combinada.
-- [ ] PrEP.
-- [ ] PEP.
-- [ ] Orientações sobre testagem.
-- [ ] Centros de Testagem e Aconselhamento.
-- [ ] Serviços públicos especializados.
-- [ ] Combate ao preconceito.
-- [ ] Privacidade de informações sensíveis.
+- [x] Criar página dedicada à saúde sexual.
+- [x] HIV e AIDS.
+- [x] Sífilis.
+- [x] HPV.
+- [x] Gonorreia.
+- [x] Clamídia.
+- [x] Herpes genital.
+- [x] Hepatites virais.
+- [x] Prevenção combinada.
+- [x] PrEP.
+- [x] PEP.
+- [x] Orientações sobre testagem.
+- [x] Centros de Testagem e Aconselhamento.
+- [x] Serviços públicos especializados.
+- [x] Combate ao preconceito.
+- [x] Privacidade de informações sensíveis.
 
 ### 09.3 — Saúde infantil
 
-- [ ] Criar página de saúde infantil.
-- [ ] Cuidados com recém-nascidos.
-- [ ] Triagem neonatal.
-- [ ] Desenvolvimento infantil.
-- [ ] Puericultura.
-- [ ] Vacinação infantil.
-- [ ] Saúde bucal infantil.
-- [ ] Alimentação e prevenção.
+- [x] Criar página de saúde infantil.
+- [x] Cuidados com recém-nascidos.
+- [x] Triagem neonatal.
+- [x] Desenvolvimento infantil.
+- [x] Puericultura.
+- [x] Vacinação infantil.
+- [x] Saúde bucal infantil.
+- [x] Alimentação e prevenção.
 
 ### 09.4 — Saúde do adolescente
 
-- [ ] Criar página de saúde do adolescente.
-- [ ] Saúde física e emocional.
-- [ ] Educação sexual.
-- [ ] Prevenção de ISTs.
-- [ ] Vacinação.
-- [ ] Prevenção ao bullying.
-- [ ] Serviços e canais de apoio.
+- [x] Criar página de saúde do adolescente.
+- [x] Saúde física e emocional.
+- [x] Educação sexual.
+- [x] Prevenção de ISTs.
+- [x] Vacinação.
+- [x] Prevenção ao bullying.
+- [x] Serviços e canais de apoio.
 
 ### 09.5 — Saúde da mulher
 
-- [ ] Criar página de saúde da mulher.
-- [ ] Saúde ginecológica.
-- [ ] Saúde menstrual.
-- [ ] Planejamento familiar.
-- [ ] Pré-natal.
-- [ ] Puerpério.
-- [ ] Exames preventivos.
-- [ ] Menopausa.
-- [ ] Prevenção de doenças.
-- [ ] Canais de apoio contra a violência.
+- [x] Criar página de saúde da mulher.
+- [x] Saúde ginecológica.
+- [x] Saúde menstrual.
+- [x] Planejamento familiar.
+- [x] Pré-natal.
+- [x] Puerpério.
+- [x] Exames preventivos.
+- [x] Menopausa.
+- [x] Prevenção de doenças.
+- [x] Canais de apoio contra a violência.
 
 ### 09.6 — Saúde do homem
 
-- [ ] Criar página de saúde do homem.
-- [ ] Saúde preventiva.
-- [ ] Saúde sexual.
-- [ ] Saúde mental.
-- [ ] Exames preventivos.
-- [ ] Prevenção de doenças crônicas.
-- [ ] Campanhas de conscientização.
+- [x] Criar página de saúde do homem.
+- [x] Saúde preventiva.
+- [x] Saúde sexual.
+- [x] Saúde mental.
+- [x] Exames preventivos.
+- [x] Prevenção de doenças crônicas.
+- [x] Campanhas de conscientização.
 
 ### 09.7 — Saúde da pessoa idosa
 
-- [ ] Criar página de saúde da pessoa idosa.
-- [ ] Vacinação.
-- [ ] Prevenção de quedas.
-- [ ] Acompanhamento de doenças crônicas.
-- [ ] Organização de medicamentos.
-- [ ] Saúde mental.
-- [ ] Mobilidade e qualidade de vida.
-- [ ] Serviços especializados.
+- [x] Criar página de saúde da pessoa idosa.
+- [x] Vacinação.
+- [x] Prevenção de quedas.
+- [x] Acompanhamento de doenças crônicas.
+- [x] Organização de medicamentos.
+- [x] Saúde mental.
+- [x] Mobilidade e qualidade de vida.
+- [x] Serviços especializados.
 
 ### 09.8 — Doenças crônicas e prevenção
 
-- [ ] Criar página dedicada às doenças crônicas.
-- [ ] Diabetes.
-- [ ] Hipertensão.
-- [ ] Doenças cardiovasculares.
-- [ ] Doenças respiratórias.
-- [ ] Orientações preventivas.
-- [ ] Organização do acompanhamento profissional.
-- [ ] Organização de consultas e exames.
+- [x] Criar página dedicada às doenças crônicas.
+- [x] Diabetes.
+- [x] Hipertensão.
+- [x] Doenças cardiovasculares.
+- [x] Doenças respiratórias.
+- [x] Orientações preventivas.
+- [x] Organização do acompanhamento profissional.
+- [x] Organização de consultas e exames.
 
 ### 09.9 — Saúde da família
 
-- [ ] Perfis demonstrativos de dependentes.
-- [ ] Acompanhamento individual dos familiares.
-- [ ] Histórico de cuidados.
-- [ ] Calendário familiar.
-- [ ] Lembretes de consultas.
-- [ ] Lembretes de vacinação.
+Os perfis fictícios e os lembretes manuais são locais à aba e à sessão. A agenda integrada também lê os compromissos da API e os lembretes das carteiras.
+
+- [x] Perfis demonstrativos de dependentes.
+- [x] Acompanhamento individual dos familiares.
+- [x] Histórico de cuidados.
+- [x] Calendário familiar.
+- [x] Lembretes de consultas.
+- [x] Lembretes de vacinação.
 
 ### 09.10 — Diversidade e inclusão
 
-- [ ] Saúde da população LGBTQIA+.
-- [ ] Saúde das pessoas com deficiência.
-- [ ] Saúde das populações vulneráveis.
-- [ ] Atendimento humanizado.
-- [ ] Direitos dos usuários do SUS.
-- [ ] Combate ao preconceito e à discriminação.
-- [ ] Ampliação da acessibilidade digital.
+- [x] Saúde da população LGBTQIA+.
+- [x] Saúde das pessoas com deficiência.
+- [x] Saúde das populações vulneráveis.
+- [x] Atendimento humanizado.
+- [x] Direitos dos usuários do SUS.
+- [x] Combate ao preconceito e à discriminação.
+- [x] Ampliação da acessibilidade digital.
 
 ---
 
@@ -173,37 +176,37 @@
 
 ### 10.1 — Jornada personalizada de saúde
 
-- [ ] Personalização por faixa etária.
-- [ ] Informações preventivas conforme o perfil.
-- [ ] Integração dos módulos de saúde.
-- [ ] Organização dos cuidados individuais.
+- [x] Personalização por faixa etária.
+- [x] Informações preventivas conforme o perfil.
+- [x] Integração dos módulos de saúde.
+- [x] Organização dos cuidados individuais.
 
 ### 10.2 — Calendário integrado de saúde
 
-- [ ] Consultas.
-- [ ] Exames.
-- [ ] Vacinas.
-- [ ] Retornos.
-- [ ] Medicamentos.
-- [ ] Lembretes pessoais.
+- [x] Consultas.
+- [x] Exames.
+- [x] Vacinas.
+- [x] Retornos.
+- [x] Medicamentos.
+- [x] Lembretes pessoais.
 
 ### 10.3 — Atualização do painel do cidadão
 
 - [x] Estrutura inicial do painel.
-- [ ] Integração dos novos módulos.
-- [ ] Próximos compromissos.
-- [ ] Lembretes preventivos integrados.
-- [ ] Informações personalizadas.
+- [x] Integração dos novos módulos.
+- [x] Próximos compromissos.
+- [x] Lembretes preventivos integrados.
+- [x] Informações personalizadas.
 
 ### 10.4 — Campanhas de saúde pública
 
-- [ ] Campanhas de vacinação.
-- [ ] Janeiro Branco.
-- [ ] Setembro Amarelo.
-- [ ] Outubro Rosa.
-- [ ] Novembro Azul.
-- [ ] Dezembro Vermelho.
-- [ ] Demais campanhas relevantes.
+- [x] Campanhas de vacinação.
+- [x] Janeiro Branco.
+- [x] Setembro Amarelo.
+- [x] Outubro Rosa.
+- [x] Novembro Azul.
+- [x] Dezembro Vermelho.
+- [x] Demais campanhas relevantes.
 
 ### 10.5 — Integração geral
 
@@ -213,14 +216,16 @@
 - [x] Navegação mobile.
 - [x] Integração inicial do front-end com back-end.
 - [x] Identidade visual.
-- [ ] Atualização da navegação.
-- [ ] Cadastro das novas rotas.
-- [ ] Integração dos novos módulos com a API.
-- [ ] Revisão da consistência visual geral.
+- [x] Atualização da navegação.
+- [x] Cadastro das novas rotas.
+- [x] Integração dos novos módulos com a API.
+- [x] Revisão da consistência visual geral.
 
 ---
 
 ## ETAPA 11 — Testes, segurança e acessibilidade
+
+Escopo local com sessões reais da demonstração. Teclado, contraste por amostragem e dimensões emuladas foram verificados. Não houve certificação de acessibilidade, teste em aparelhos físicos ou homologação externa.
 
 - [x] Configuração inicial de segurança da API.
 - [x] Configuração de CORS.
@@ -229,35 +234,37 @@
 - [x] Validação inicial do ESLint.
 - [x] Validação inicial do build.
 - [x] Implementação inicial de responsividade.
-- [ ] Testes unitários finais.
-- [ ] Testes de integração finais.
-- [ ] Validação de todos os endpoints.
-- [ ] Validação final do banco de dados.
-- [ ] Validação de formulários.
-- [ ] Revisão de proteção de dados.
-- [ ] Revisão de informações sensíveis.
-- [ ] Testes de acessibilidade.
-- [ ] Testes finais de responsividade.
-- [ ] Revisão dos temas claro e escuro.
-- [ ] Correção de bugs.
-- [ ] Validação final do ESLint.
-- [ ] Build final de produção.
+- [x] Testes unitários finais.
+- [x] Testes de integração finais.
+- [x] Validação de todos os endpoints.
+- [x] Validação final do banco de dados.
+- [x] Validação de formulários.
+- [x] Revisão de proteção de dados.
+- [x] Revisão de informações sensíveis.
+- [x] Testes de acessibilidade.
+- [x] Testes finais de responsividade.
+- [x] Revisão dos temas claro e escuro.
+- [x] Correção de bugs.
+- [x] Validação final do ESLint.
+- [x] Build final de produção.
 
 ---
 
 ## ETAPA 12 — Publicação e entrega
+
+Configuração local, documentação e roteiros preparados em [ENTREGA.md](ENTREGA.md). O [vídeo demonstrativo](docs/VITANEX-demo.mp4) foi reproduzido localmente. A validação pública e o envio ainda precisam ser realizados.
 
 - [ ] Validar banco de dados de produção no Neon.
 - [ ] Publicar back-end na Vercel.
 - [ ] Publicar front-end na HostGator.
 - [ ] Configurar variáveis de ambiente de produção.
 - [ ] Validar integração em produção.
-- [ ] Atualizar README.md.
-- [ ] Atualizar ROADMAP.md.
-- [ ] Atualizar AGENTS.md.
-- [ ] Finalizar documentação técnica.
-- [ ] Preparar apresentação.
-- [ ] Preparar vídeo demonstrativo.
+- [x] Atualizar README.md.
+- [x] Atualizar ROADMAP.md.
+- [x] Atualizar AGENTS.md.
+- [x] Finalizar documentação técnica.
+- [x] Preparar apresentação.
+- [x] Preparar vídeo demonstrativo.
 - [ ] Executar testes em produção.
 - [ ] Realizar entrega oficial.
 

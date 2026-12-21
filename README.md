@@ -2,6 +2,10 @@
 
 **Tecnologia que conecta. Saúde que acolhe.**
 
+[Vídeo demonstrativo](docs/VITANEX-demo.mp4) · [Estado das etapas](ROADMAP.md) · [Publicação, testes e roteiro da apresentação](ENTREGA.md) · [API](backend/README.md)
+
+**Situação em 21/12/2026** — MVP validado localmente. A publicação na HostGator e na Vercel e a conexão ao Neon ainda precisam ser verificadas.
+
 ## Sobre o projeto
 
 O VITANEX é uma plataforma digital de acesso, orientação, acompanhamento e transparência da saúde pública brasileira. O projeto foi desenvolvido para o 1º Hackathon Tech Girls de 2026 e atende exclusivamente à população brasileira.
@@ -58,16 +62,55 @@ A ordem de entrada é demonstrativa. Não representa regulação clínica, previ
 - API REST
 - Git e GitHub
 
-## Funcionalidades previstas
+## Prevenção, família e inclusão
 
-- Diversidade e inclusão.
-- Indicadores públicos e transparência para a população.
+- A Central de Vacinação reúne cinco carteiras, calendário por faixa ou condição, histórico, lembretes e campanhas com fontes. As doses fictícias são autodeclaradas. A ausência de registro não comprova atraso.
+- A Central de Saúde Sexual reúne sete guias de ISTs, prevenção combinada, PrEP, PEP, testagem e acesso à rede pública. Não informe resultados de exames.
+- Os guias atendem infância, adolescência, saúde da mulher, do homem e da pessoa idosa, doenças crônicas e diversidade. A biblioteca de conteúdos fica em **Saúde mental**.
+- Em **Calendário de saúde**, escolha uma faixa fictícia para personalizar o painel. Consultas e exames vêm da API. Lembretes de vacinação vêm das carteiras. Retornos, medicamentos e lembretes pessoais são registros manuais.
+- Em **Saúde da família**, selecione um dos seis nomes de exemplo. Escolha um perfil para ver seu histórico e administrar os lembretes. A família não obtém acesso a outras contas.
+
+### Onde ficam os dados
+
+| Origem | Duração e limites |
+| --- | --- |
+| PostgreSQL | Perfis, sessões, agendamentos, filas, notificações, diário e catálogos fictícios. A API valida a sessão das operações privadas. |
+| sessionStorage | Agenda manual, faixa e dependentes na mesma aba e sessão. Recarregar mantém os registros. Sair limpa a agenda da sessão atual. |
+| localStorage | Tema e carteiras por nome de usuário. Não há sincronização entre dispositivos. Alterar o usuário muda a chave da carteira e da agenda. Exclua os exemplos das carteiras antes de compartilhar o navegador ou trocar de usuário. |
+
+Lembretes são internos. Não há envio de mensagens, integração a prontuários ou vínculo oficial com o SUS.
 
 ## Desenvolvimento
 
+### Início rápido em PowerShell
+
+Na raiz do repositório, com Node.js 22.23 e PostgreSQL 15 ou superior, use os arquivos de lock existentes.
+
+```powershell
+npm ci --prefix backend
+npm ci --prefix frontend
+if (-not (Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
+```
+
+Prepare o banco e preencha o arquivo local conforme o [guia da API](backend/README.md). Depois execute os comandos abaixo em terminais separados.
+
+```powershell
+npm run dev
+```
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:3000/api/health
+node frontend/planner.test.js
+npm --prefix frontend run lint
+npm run build
+git diff --check
+```
+
+Abra [o portal](http://localhost:5173/). Para os testes com banco, siga a [seção de testes](backend/README.md#testes). A execução separada usa `npm run frontend` e `npm run backend`.
+
 O desenvolvimento segue o ROADMAP.md e o AGENTS.md. Somente a responsável pelo projeto altera o roadmap.
 
-Em um clone novo, restaure as dependências aprovadas com `npm ci --prefix frontend` e `npm ci --prefix backend`. Use Node.js 22.23 ou compatível e PostgreSQL. Em um banco demonstrativo vazio chamado `vitanex`, aplique os scripts de `database/` na ordem 01, 02, 03, 04, 05, 06 e 07. Antes do terceiro script, o proprietário deve provisionar o usuário local `vitanex_app` sem privilégios administrativos, com conexão ao banco, uso do schema public e leitura das tabelas necessárias. Em bases existentes, aplique somente os scripts pendentes em ordem. Após o 04, execute database/05-filas.sql uma única vez com PostgreSQL 15 ou superior. Aplique depois database/06-unidades-medicamentos.sql para incluir o exemplo de estoque baixo no Hospital Demo. Por último, aplique database/07-saude-mental.sql para carregar os conteúdos com fontes e liberar a escrita no diário. Os perfis antigos permanecem sem login.
+Em um banco demonstrativo vazio chamado `vitanex`, aplique os scripts de `database/` na ordem 01, 02, 03, 04, 05, 06 e 07. Antes do terceiro script, o proprietário deve provisionar o usuário local `vitanex_app` sem privilégios administrativos, com conexão ao banco, uso do schema public e leitura das tabelas necessárias. Em bases existentes, aplique somente os scripts pendentes em ordem. Após o 04, execute database/05-filas.sql uma única vez com PostgreSQL 15 ou superior. Aplique depois database/06-unidades-medicamentos.sql para incluir o exemplo de estoque baixo no Hospital Demo. Por último, aplique database/07-saude-mental.sql para carregar os conteúdos com fontes e liberar a escrita no diário. Os perfis antigos permanecem sem login.
 
 Copie `backend/.env.example` para `backend/.env` somente se o arquivo local não existir. Preencha DATABASE_URL localmente. Configure PORT e CORS_ORIGINS conforme o ambiente. Não compartilhe o arquivo. A interface dispensa token técnico. Se a API estiver em outra origem, configure apenas a URL pública em VITE_API_URL, sem barra final.
 
@@ -121,4 +164,4 @@ Kettlem Drobinheski Bernardo
 
 ## Status
 
-Em desenvolvimento.
+Validação local realizada em 21/12/2026. A entrega pública depende da configuração e dos testes listados em [ENTREGA.md](ENTREGA.md).

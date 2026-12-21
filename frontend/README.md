@@ -1,16 +1,10 @@
-# React + Vite
+# VITANEX · Interface do cidadão
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React, Vite e Tailwind CSS. Consulte a [instalação do projeto](../README.md#desenvolvimento) e o [guia de entrega](../ENTREGA.md).
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- A partir da raiz, `npm run dev` inicia a API e o front-end. Para iniciar apenas o Vite, use `npm run frontend`.
+- A API local atende em 127.0.0.1 na porta 3000. Deixe VITE_API_URL vazia para o proxy de desenvolvimento encaminhar /api.
+- As rotas usam hash. Os itens de menu e páginas ficam em `src/routes.js`. As fontes dos guias estão em `src/services/guides.js`. O calendário combina dados em `src/services/planner.js`.
+- Execute `node frontend/planner.test.js`, `npm --prefix frontend run lint` e `npm run build`.
+- Para publicar na raiz do domínio, configure a origem pública HTTPS em `frontend/.env.production.local` usando o modelo `.env.example` e gere novamente o build. Envie somente o conteúdo de `frontend/dist`.
+- Variáveis VITE_ são públicas. Nunca inclua senhas, chaves de banco ou tokens.

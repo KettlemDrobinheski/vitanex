@@ -42,6 +42,29 @@ test('validação, autorização e CORS', async () => {
   await request(415, 'PATCH', confirm, '{}', { 'Content-Type': 'text/plain' })
 })
 
+test('CORS de produção exige origem HTTPS explícita e preserva cookies', async t => {
+  const { CORS_ORIGINS, VERCEL } = process.env
+  t.after(() => {
+    process.env.CORS_ORIGINS = CORS_ORIGINS
+    if (VERCEL === undefined) delete process.env.VERCEL
+    else process.env.VERCEL = VERCEL
+  })
+  process.env.VERCEL = '1'
+  delete process.env.CORS_ORIGINS
+  await request(403, 'OPTIONS', 'cidadao', undefined, { Origin: 'http://localhost:5173' })
+  const origin = 'https://portal.example.org'
+  process.env.CORS_ORIGINS = origin + ',http://portal.example.org'
+  await request(403, 'OPTIONS', 'cidadao', undefined, { Origin: 'http://portal.example.org' })
+  await request(403, 'OPTIONS', 'cidadao', undefined, { Origin: origin + '.invalid' })
+  const response = await fetch('http://127.0.0.1:' + server.address().port + '/api/cidadao', {
+    method: 'OPTIONS', headers: { Origin: origin },
+  })
+  assert.equal(response.status, 204)
+  assert.equal(response.headers.get('access-control-allow-origin'), origin)
+  assert.equal(response.headers.get('access-control-allow-credentials'), 'true')
+  assert.equal(response.headers.get('cache-control'), 'no-store')
+})
+
 test('PostgreSQL e catálogos de leitura', { skip: !process.env.TEST_DATABASE_URL }, async () => {
   process.env.DATABASE_URL = process.env.TEST_DATABASE_URL
   await request(200, 'GET', 'health')

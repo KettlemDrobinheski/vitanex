@@ -23,8 +23,10 @@ function cors(req, res) {
   const origin = req.headers.origin
   res.setHeader('Vary', 'Origin')
   if (!origin) return
-  const allowed = (process.env.CORS_ORIGINS ?? 'http://localhost:5173').split(',').map(s => s.trim())
-  if (!allowed.includes(origin) || origin === 'null') fail(403)
+  const production = process.env.VERCEL === '1' || process.env.NODE_ENV === 'production'
+  const fallback = production ? '' : 'http://localhost:5173'
+  const allowed = (process.env.CORS_ORIGINS ?? fallback).split(',').map(s => s.trim())
+  if (!allowed.includes(origin) || origin === 'null' || (production && !origin.startsWith('https://'))) fail(403)
   res.setHeader('Access-Control-Allow-Origin', origin)
   res.setHeader('Access-Control-Allow-Credentials', 'true')
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type')

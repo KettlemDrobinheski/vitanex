@@ -12,7 +12,26 @@ $bin = 'C:\Program Files\PostgreSQL\18\bin'
 & "$bin\psql.exe" -X -h 127.0.0.1 -U postgres -d vitanex -v ON_ERROR_STOP=1 -f database/01-schema.sql -f database/02-seed.sql
 ```
 
-Execute cada script uma única vez na ordem indicada. O seed espera sequências novas. Cada arquivo usa uma transação. Complete a preparação com os scripts 03, 04 e 05 conforme o [guia da raiz](../README.md). Nunca repita scripts já aplicados.
+Execute cada script uma única vez na ordem indicada. O seed espera sequências novas. Cada arquivo usa uma transação. Em banco novo, antes de 03, confira se a função de login vitanex_app existe. Se necessário, crie-a como proprietário no psql com `CREATE ROLE vitanex_app LOGIN;` e defina a senha interativamente com `\password vitanex_app`. Não conceda privilégios de administração. Em banco exclusivo da demonstração, conectado como proprietário, aplique as permissões iniciais.
+
+```sql
+SELECT current_database(), current_user;
+-- Prossiga somente em vitanex, após 01 e 02.
+GRANT CONNECT ON DATABASE vitanex TO vitanex_app;
+GRANT USAGE ON SCHEMA public TO vitanex_app;
+GRANT SELECT ON perfis, unidades, especialidades, servicos, medicamentos, estoque,
+  agendamentos, filas, movimentacoes, notificacoes, diario, conteudos TO vitanex_app;
+```
+
+As permissões específicas de escrita estão nas migrações. Em banco novo preparado, aplique o restante uma única vez.
+
+```powershell
+& "$bin\psql.exe" -X -h 127.0.0.1 -U postgres -d vitanex -v ON_ERROR_STOP=1 `
+  -f database/03-portal.sql -f database/04-autenticacao.sql -f database/05-filas.sql `
+  -f database/06-unidades-medicamentos.sql -f database/07-saude-mental.sql
+```
+
+Para uma instalação existente, confira os scripts já aplicados antes de prosseguir. Não repita o seed nem as migrações.
 
 Copie `backend/.env.example` para `backend/.env` se ainda não existir. Não envie esse arquivo ao GitHub. Use somente dados fictícios.
 
@@ -43,8 +62,17 @@ A API serializa as escritas de agenda com um bloqueio transacional no PostgreSQL
 
 ## Testes
 
-Execute `npm --prefix backend test`. Defina TEST_DATABASE_URL somente para uma base demonstrativa preparada com as cinco migrações e vagas futuras. A suíte do cidadão usa uma transação revertida ao final. Sequências podem avançar. Sem a variável, os testes de integração são pulados.
+Execute `npm --prefix backend test`. Defina TEST_DATABASE_URL somente para uma base demonstrativa preparada com os sete scripts e vagas futuras. A suíte do cidadão usa uma transação revertida ao final. Sequências podem avançar. Sem a variável, os testes de integração são pulados.
 
-## Publicação futura
+Em uma cópia local exclusiva para testes, configure `TEST_DATABASE_URL` no ambiente ou em `backend/.env.test` ignorado pelo Git. A partir da raiz:
 
-A pasta backend contém api/index.js e vercel.json. Configure DATABASE_URL no servidor com TLS e CORS_ORIGINS com a origem HTTPS exata da interface. Use credenciais de migração separadas. A publicação permanece na Etapa 12.
+```powershell
+Push-Location backend
+try { node --env-file=.env.test --test } finally { Pop-Location }
+```
+
+Confira que o contador de testes ignorados é zero. Nunca use a base pública na suíte de escrita.
+
+## Publicação
+
+A pasta backend contém api/index.js e vercel.json. Configure DATABASE_URL no servidor com TLS e CORS_ORIGINS com a origem HTTPS exata da interface. Use credenciais de migração separadas. Veja a [sequência de publicação e validação](../ENTREGA.md).

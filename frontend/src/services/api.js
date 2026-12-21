@@ -1,4 +1,4 @@
-const base = (import.meta.env.VITE_API_URL || '') + '/api'
+const base = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '') + '/api'
 
 export async function api(path, method = 'GET', data, signal) {
   let response

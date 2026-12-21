@@ -63,3 +63,10 @@ Consumir APIs externas exclusivamente pelo Node.js.
 - O Codex está autorizado a implementar o back-end em Node.js e JavaScript, APIs REST, CRUD, SQL direto em PostgreSQL, integrações e regras de negócio dentro da etapa autorizada do ROADMAP.md.
 - A desenvolvedora aprova novas dependências e executa manualmente os comandos de versionamento. O Tech Lead aprova cada etapa antes do avanço.
 - A arquitetura prevê front-end na HostGator, back-end na Vercel e PostgreSQL Neon integrado à Vercel, no mesmo repositório GitHub.
+
+## 8. Verificação de entrega
+
+- Consulte [ENTREGA.md](ENTREGA.md) para reproduzir a validação local e verificar as três hospedagens.
+- Execute `node frontend/planner.test.js`, os testes de integração com TEST_DATABASE_URL de demonstração, o lint do frontend, o build e `git diff --check`. Registre falhas e testes ignorados.
+- Use somente a origem pública da API em VITE_API_URL. DATABASE_URL fica no servidor. Não publique arquivos .env, cookies ou dados reais.
+- Diferencie o resultado local da confirmação em produção. Registre o domínio público e as verificações apenas depois de testar a integração publicada.
