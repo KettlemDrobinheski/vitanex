@@ -140,9 +140,6 @@ dist
 !.yarn/sdks
 !.yarn/versions
 
-# Vercel local project metadata
-.vercel/
-
 # Vite files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*

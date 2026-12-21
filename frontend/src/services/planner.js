@@ -9,22 +9,13 @@ export const stages = {
   idosos: ['60 anos ou mais', 'saude-da-pessoa-idosa', 'Revise a lista de medicamentos e os cuidados para prevenir quedas.'],
 }
 
-// Uma aba e uma sessão. Não use nomes de usuário como identidade permanente.
 export function plannerKey(data) {
-  return 'vitanex:agenda:' + data.usuario + ':' + data.expira_em
-}
-
-export function clearPlan(data) {
-  try {
-    if (data) sessionStorage.removeItem(plannerKey(data))
-  } catch {
-    // O bloqueio de armazenamento não deve impedir o encerramento da sessão.
-  }
+  return 'vitanex:agenda:' + data.id
 }
 
 export function readPlan(key) {
   try {
-    const raw = sessionStorage.getItem(key)
+    const raw = localStorage.getItem(key)
     if (!raw) return { people: [{ id: 'self', name: 'Eu', stage: '' }], events: [] }
     const plan = JSON.parse(raw)
     if (plan.people[0].id !== 'self' || !plan.people.every(p =>
@@ -52,7 +43,7 @@ export function calendar(data, plan) {
     done: !a.futuro, status: a.status, href: '#/consultas-e-exames',
   }))
   const vaccines = [...Object.keys(stages), 'gestantes'].flatMap(category => {
-    const wallet = loadWallet('vitanex:' + category + ':v1:' + data.usuario, category === 'gestantes')
+    const wallet = loadWallet('vitanex:' + category + ':v1:' + data.id, category === 'gestantes')
     return (wallet?.profiles || []).flatMap(p => (p.reminders || []).map(r => ({
       ...r, id: category + ':' + p.id + ':' + r.id, name: p.name,
       kind: 'Vacinação · ' + r.vaccine, href: '#/central-de-vacinacao/' + category,

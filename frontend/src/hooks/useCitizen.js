@@ -1,4 +1,3 @@
-import { clearPlan } from '../services/planner'
 import { useEffect, useState } from 'react'
 import { api, sessionChanged } from '../services/api'
 
@@ -16,13 +15,10 @@ export default function useCitizen(active) {
 
   useEffect(() => {
     if (!active) return
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 12000)
     let current = true
     async function load() {
       try {
-        const result = await api('/cidadao', 'GET', undefined, controller.signal)
-        // Uma API antiga sem sessão não deve exibir o perfil compartilhado.
+        const result = await api('/cidadao')
         if (!Array.isArray(result.filas) || !Array.isArray(result.servicos)) throw new Error()
         if (!result.usuario || !Number.isFinite(Date.parse(result.expira_em))) throw new Error()
         if (current) {
@@ -34,28 +30,23 @@ export default function useCitizen(active) {
         if (err.status === 401) window.location.replace('#/login')
         else setError(true)
       } finally {
-        clearTimeout(timer)
         if (current) setPending(false)
       }
     }
     load()
     return () => {
       current = false
-      clearTimeout(timer)
-      controller.abort()
     }
   }, [active, revision])
 
   useEffect(() => {
     if (!active) return
     const reload = () => {
-      clearPlan(data)
       window.location.reload()
     }
     const channel = 'BroadcastChannel' in window ? new BroadcastChannel('vitanex-session') : null
     if (channel) channel.onmessage = reload
     const timer = data && setTimeout(() => {
-      clearPlan(data)
       window.location.replace('#/login')
     },
       Math.max(0, Date.parse(data.expira_em) - Date.now()))
@@ -93,7 +84,6 @@ export default function useCitizen(active) {
   async function logout() {
     try {
       await api('/sair', 'POST', {})
-      clearPlan(data)
       sessionChanged()
       window.location.replace('#inicio')
     } catch {

@@ -77,7 +77,7 @@ export default function AdolescentVaccination({ data }) {
         <p>As doses recebidas na infância contam para o histórico. As listas por histórico e grupo específico não indicam novas doses para todos.</p>
         <p>A previsão usa as idades de referência. Para dengue, a segunda dose só entra no cálculo com a primeira registrada a partir dos 10 anos e intervalo de três meses dentro da faixa de vacinação. A ferramenta não verifica a validade clínica das doses nem calcula resgates.</p>
       </Card>
-      <VaccinationWallet key={data.usuario} storageKey={'vitanex:adolescentes:v1:' + data.usuario}
+      <VaccinationWallet key={data.id} storageKey={'vitanex:adolescentes:v1:' + data.id}
         minMonths={120} maxMonths={240} person="adolescente" category="de adolescentes" groups={groups} />
       <VaccinationSources category="adolescente" />
     </div>

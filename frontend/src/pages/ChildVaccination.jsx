@@ -78,7 +78,7 @@ export default function ChildVaccination({ data }) {
   return (
     <div className="space-y-5 wrap-anywhere">
       <a href="#/central-de-vacinacao" className={link}>← Voltar à Central de Vacinação</a>
-      <VaccinationWallet key={data.usuario} storageKey={'vitanex:infantil:v1:' + data.usuario}
+      <VaccinationWallet key={data.id} storageKey={'vitanex:infantil:v1:' + data.id}
         groups={groups} maxMonths={120} />
       <VaccinationSources category="crianca" />
     </div>

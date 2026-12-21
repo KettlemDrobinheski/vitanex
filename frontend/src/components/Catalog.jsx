@@ -22,17 +22,12 @@ export default function Catalog({ path, children }) {
   const [items, setItems] = useState(null)
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 12000)
     let active = true
-    api(path, 'GET', undefined, controller.signal)
+    api(path)
       .then(rows => { if (active) setItems(Array.isArray(rows) ? rows : false) })
       .catch(() => { if (active) setItems(false) })
-      .finally(() => clearTimeout(timer))
     return () => {
       active = false
-      clearTimeout(timer)
-      controller.abort()
     }
   }, [path, attempt])
 

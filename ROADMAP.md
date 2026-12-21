@@ -2,20 +2,7 @@
 
 ## Uma vida inteira de cuidado, em um só lugar.
 
-**Revisão de 21/12/2026** — As marcações registram o escopo demonstrativo verificado. A validação local cobre o PostgreSQL. A integração com Neon e a publicação permanecem abertas na Etapa 12. Consulte as [evidências e limitações](ENTREGA.md#evidências-locais).
-
-**Homologação local das etapas 01 a 11 · 21/12/2026** — A conferência do commit `1daa97a` registrou 175 tarefas concluídas em 176. A única pendência é a confirmação do Neon. A [matriz de homologação](docs/HOMOLOGACAO.md) identifica a evidência de cada tarefa, a distribuição das 27 linhas iniciais e os seis critérios históricos da etapa 04. Estes últimos não têm caixas próprias na versão vigente e não entram novamente na soma.
-
-| Etapas do roadmap | Concluídas | Pendentes | Total |
-| --- | ---: | ---: | ---: |
-| Bloco histórico 01 a 08 | 34 | 1 | 35 |
-| 09 | 89 | 0 | 89 |
-| 10 | 32 | 0 | 32 |
-| 11 | 20 | 0 | 20 |
-| 12 | 6 | 7 | 13 |
-| **Total** | **181** | **8** | **189** |
-
-A conferência local preservou as marcações anteriores. A indicação histórica de conclusão do bloco inicial não atesta a conexão externa com o Neon.
+**Categoria Front-end · 21/12/2026** — A versão de entrega usa dados demonstrativos locais. O histórico anterior está preservado no Git. Confira o [roteiro de validação](docs/HOMOLOGACAO.md).
 
 ## ETAPAS 01 A 08 — FUNCIONALIDADES CONCLUÍDAS
 
@@ -30,20 +17,13 @@ A conferência local preservou as marcações anteriores. A indicação históri
 - [x] Sidebar e Header.
 - [x] Responsividade inicial.
 - [x] Tema claro e escuro.
-- [x] Estruturação do back-end.
-- [x] Desenvolvimento da API REST.
-- [ ] Configuração do PostgreSQL e Neon. **Parcial** — PostgreSQL local validado. A confirmação no Neon depende do ambiente externo.
-- [x] Modelagem do banco de dados.
-- [x] Dados demonstrativos.
-- [x] Configuração de CORS.
-- [x] Validações da API.
+- [x] Dados demonstrativos locais e persistência por perfil.
 - [x] Painel do cidadão.
 - [x] Consultas e exames.
 - [x] Filas de espera.
 - [x] Unidades de saúde.
 - [x] Medicamentos.
 - [x] Conteúdos educativos.
-- [x] Testes iniciais do back-end.
 - [x] Validação inicial do build.
 - [x] Validação inicial do ESLint.
 
@@ -164,7 +144,7 @@ A conferência local preservou as marcações anteriores. A indicação históri
 
 ### 09.9 — Saúde da família
 
-Os perfis fictícios e os lembretes manuais são locais à aba e à sessão. A agenda integrada também lê os compromissos da API e os lembretes das carteiras.
+O navegador separa agendas por perfil fictício e reúne compromissos, lembretes manuais e lembretes das carteiras.
 
 - [x] Perfis demonstrativos de dependentes.
 - [x] Acompanhamento individual dos familiares.
@@ -227,11 +207,9 @@ Os perfis fictícios e os lembretes manuais são locais à aba e à sessão. A a
 - [x] Estrutura inicial de rotas.
 - [x] Menu lateral.
 - [x] Navegação mobile.
-- [x] Integração inicial do front-end com back-end.
 - [x] Identidade visual.
 - [x] Atualização da navegação.
 - [x] Cadastro das novas rotas.
-- [x] Integração dos novos módulos com a API.
 - [x] Revisão da consistência visual geral.
 
 ---
@@ -240,17 +218,11 @@ Os perfis fictícios e os lembretes manuais são locais à aba e à sessão. A a
 
 Escopo local com sessões reais da demonstração. Teclado, contraste por amostragem e dimensões emuladas foram verificados. Não houve certificação de acessibilidade, teste em aparelhos físicos ou homologação externa.
 
-- [x] Configuração inicial de segurança da API.
-- [x] Configuração de CORS.
-- [x] Validações iniciais do back-end.
-- [x] Testes iniciais da API.
 - [x] Validação inicial do ESLint.
 - [x] Validação inicial do build.
 - [x] Implementação inicial de responsividade.
 - [x] Testes unitários finais.
 - [x] Testes de integração finais.
-- [x] Validação de todos os endpoints.
-- [x] Validação final do banco de dados.
 - [x] Validação de formulários.
 - [x] Revisão de proteção de dados.
 - [x] Revisão de informações sensíveis.
@@ -265,15 +237,12 @@ Escopo local com sessões reais da demonstração. Teclado, contraste por amostr
 
 ## ETAPA 12 — Publicação e entrega
 
-Somente documentação e materiais estão concluídos. A [apresentação oral](docs/APRESENTACAO.md) acompanha as 19 cenas do vídeo. A Tech Lead aprovou a homologação local das etapas 01 a 11 e autorizou o início da publicação em 21/12/2026. A preparação começou no commit `0063800`. Faltam a conexão ao Neon, o acesso à Vercel e o domínio e acesso da HostGator. Nenhum ambiente público foi validado. A entrega oficial depende de confirmação da responsável.
+A publicação estática e a entrega oficial dependem da responsável.
 
 Configuração local, documentação e roteiros preparados em [ENTREGA.md](ENTREGA.md). O [vídeo demonstrativo](docs/VITANEX-demo.mp4) foi reproduzido localmente. A validação pública e o envio ainda precisam ser realizados.
 
-- [ ] Validar banco de dados de produção no Neon.
-- [ ] Publicar back-end na Vercel.
 - [ ] Publicar front-end na HostGator.
-- [ ] Configurar variáveis de ambiente de produção.
-- [ ] Validar integração em produção.
+- [ ] Validar os fluxos locais na hospedagem.
 - [x] Atualizar README.md.
 - [x] Atualizar ROADMAP.md.
 - [x] Atualizar AGENTS.md.
@@ -304,19 +273,3 @@ Configuração local, documentação e roteiros preparados em [ENTREGA.md](ENTRE
 ## PRAZO FINAL
 
 21/12/2026 às 23h59.
-
-## INSTRUÇÃO AO DESENVOLVEDOR
-
-Atualize o ROADMAP.md e o AGENTS.md conforme este novo planejamento.
-
-Preserve os títulos originais, as tarefas detalhadas e os registros históricos das etapas 01 a 08.
-
-Confira os itens marcados como concluídos com a implementação existente no repositório. Informe qualquer divergência encontrada.
-
-Não marque funcionalidades novas como concluídas sem implementação e validação.
-
-Não inicie a Etapa 09 sem aprovação da Tech Lead.
-
-Não execute commits ou pushes automaticamente.
-
-Apresente um relatório das alterações na documentação e aguarde autorização.

@@ -60,7 +60,7 @@ export default function AccountForm({ mode, profile, refresh }) {
           form.reset()
           sessionChanged()
         }
-        setSuccess(passwordChange ? 'Senha alterada. As outras sessões foram encerradas.' : 'Perfil atualizado.')
+        setSuccess(passwordChange ? 'Senha demonstrativa alterada neste navegador.' : 'Perfil atualizado.')
         refresh()
       }
     } catch (err) {

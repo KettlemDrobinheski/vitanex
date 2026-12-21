@@ -114,7 +114,7 @@ const seniors = [
 ]
 
 function Schedule({ data, category, slug, source, groups, title, children, ...props }) {
-  const key = 'vitanex:' + slug + ':v1:' + data.usuario
+  const key = 'vitanex:' + slug + ':v1:' + data.id
   return (
     <div className="space-y-5 wrap-anywhere">
       <a className={link} href="#/central-de-vacinacao">← Voltar à Central de Vacinação</a>

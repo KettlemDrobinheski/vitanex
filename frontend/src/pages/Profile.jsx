@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { api, sessionChanged } from '../services/api'
-import { clearPlan } from '../services/planner'
 import Button from '../components/Button'
 import AccountForm from '../components/AccountForm'
 import Card from '../components/Card'
@@ -21,7 +20,6 @@ export default function Profile({ data, refresh }) {
       setRestarting(false)
       return
     }
-    clearPlan(data)
     window.history.replaceState(null, '', '#/meu-painel')
     sessionChanged()
     window.location.reload()

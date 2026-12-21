@@ -99,7 +99,7 @@ export default function Landing() {
       </main>
       <footer className="site-footer">
         <Logo />
-        <p>Projeto demonstrativo independente, sem vínculo oficial com o SUS.<br />
+        <p>Protótipo demonstrativo local, sem integração oficial com o SUS.<br />
           1º Hackathon Tech Girls 2026 · Dados exclusivamente fictícios.</p>
         <a href="#inicio">Voltar ao início ↑</a>
       </footer>

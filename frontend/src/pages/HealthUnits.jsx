@@ -17,7 +17,7 @@ function Geography() {
   return (
     <details className="space-y-4 rounded-2xl border border-highlight/30 p-5">
       <summary className="cursor-pointer py-2 font-bold text-brand">Consultar municípios brasileiros · IBGE</summary>
-      <p>Referência geográfica pública. Os municípios acima são fictícios. Esta pesquisa é independente dos filtros de unidades.</p>
+      <p>Lista local do IBGE, sem atualização automática. Os municípios acima são fictícios. Esta pesquisa é independente dos filtros de unidades.</p>
       <Select label="Estado ou Distrito Federal" value={state} empty="Escolha a UF"
         options={'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ')}
         onChange={value => { setState(value); setQuery('') }} />

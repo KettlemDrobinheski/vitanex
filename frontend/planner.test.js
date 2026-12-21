@@ -3,26 +3,26 @@ import assert from 'node:assert/strict'
 import { calendar, plannerKey, readPlan, splitEvents } from './src/services/planner.js'
 import { guides } from './src/services/guides.js'
 
-const data = { usuario: 'demo', expira_em: '2026-12-21T22:30:00Z', agendamentos: [] }
+const data = { id: 'demo', expira_em: '2026-12-21T22:30:00Z', agendamentos: [] }
 const plan = {
   people: [{ id: 'self', name: 'Eu', stage: '' }, { id: '2', name: 'Lia Exemplo', stage: 'infantil' }],
   events: [{ id: 'a', owner: '2', date: '2026-12-21', kind: 'Vacinação', done: false }],
 }
 
-test('isola abas por conta e sessão e rejeita registros sem responsável', () => {
+test('isola agendas por perfil e rejeita registros sem responsável', () => {
   const key = plannerKey(data)
   const storage = new Map([[key, JSON.stringify(plan)]])
-  globalThis.sessionStorage = { getItem: k => storage.get(k) }
+  globalThis.localStorage = { getItem: k => storage.get(k) }
   try {
     assert.deepEqual(readPlan(key), plan)
-    assert.equal(readPlan(plannerKey({ ...data, usuario: 'outra' })).events.length, 0)
-    assert.equal(readPlan(plannerKey({ ...data, expira_em: 'outra' })).events.length, 0)
+    assert.equal(readPlan(plannerKey({ ...data, id: 'outra' })).events.length, 0)
+    assert.deepEqual(readPlan(plannerKey({ ...data, expira_em: 'outra' })), plan)
     storage.set(key, JSON.stringify({ people: plan.people.slice(0, 1), events: plan.events }))
     assert.equal(readPlan(key), null)
     storage.set(key, '{')
     assert.equal(readPlan(key), null)
   } finally {
-    delete globalThis.sessionStorage
+    delete globalThis.localStorage
   }
 })
 
@@ -42,7 +42,7 @@ test('combina as cinco carteiras sem associar homônimos, conserva o dia de Bras
     assert.equal(past[0].time, '22:30')
     assert.equal(future[0].owner, '2')
     assert.equal(future.length, 6)
-    assert.equal(calendar({ ...data, usuario: 'outra' }, plan).length, 1)
+    assert.equal(calendar({ ...data, id: 'outra' }, plan).length, 1)
   } finally {
     delete globalThis.localStorage
   }

@@ -18,13 +18,12 @@ O público-alvo exclusivo é a população brasileira. A plataforma oferece aces
 - React.
 - Tailwind CSS.
 - Vite.
-- Node.js.
-- SQL.
+- Node.js somente nas ferramentas locais de desenvolvimento, testes e build.
 - Git e GitHub.
 
 Nenhuma tecnologia ou dependência adicional poderá ser introduzida sem autorização explícita.
 
-Consumir APIs externas exclusivamente pelo Node.js.
+Manter a aplicação estática, com dados demonstrativos locais e referências educativas por links.
 
 ## 3. Desenvolvimento
 
@@ -60,21 +59,8 @@ Consumir APIs externas exclusivamente pelo Node.js.
 
 ## 7. Divisão de responsabilidades
 
-- O Codex está autorizado a implementar o back-end em Node.js e JavaScript, APIs REST, CRUD, SQL direto em PostgreSQL, integrações e regras de negócio dentro da etapa autorizada do ROADMAP.md.
-- A desenvolvedora aprova novas dependências e executa manualmente os comandos de versionamento. O Tech Lead aprova cada etapa antes do avanço.
-- A arquitetura prevê front-end na HostGator, back-end na Vercel e PostgreSQL Neon integrado à Vercel, no mesmo repositório GitHub.
+A desenvolvedora aprova dependências e executa manualmente o versionamento. A Tech Lead valida as etapas. A categoria da entrega é exclusivamente Front-end.
 
 ## 8. Verificação de entrega
 
-- Consulte [ENTREGA.md](ENTREGA.md) para reproduzir a validação local e verificar as três hospedagens.
-- Execute `node frontend/planner.test.js`, os testes de integração com TEST_DATABASE_URL de demonstração, o lint do frontend, o build e `git diff --check`. Registre falhas e testes ignorados.
-- Use somente a origem pública da API em VITE_API_URL. DATABASE_URL fica no servidor. Não publique arquivos .env, cookies ou dados reais.
-- Diferencie o resultado local da confirmação em produção. Registre o domínio público e as verificações apenas depois de testar a integração publicada.
-
-## 9. Registro de homologação de 21/12/2026
-
-A Tech Lead autorizou esta conferência e a atualização documental do roadmap. A [matriz individual](docs/HOMOLOGACAO.md) registra a base `1daa97a` e distingue o histórico das caixas vigentes. A autorização desta revisão não altera a regra geral de manutenção do roadmap.
-
-- Nas etapas 01 a 11, 175 das 176 tarefas têm evidências locais. A confirmação do Neon segue pendente.
-- Na etapa 12, estão preparados os documentos, a [apresentação oral](docs/APRESENTACAO.md) e o [vídeo demonstrativo](docs/VITANEX-demo.mp4). As sete tarefas externas continuam abertas.
-- Em 21/12/2026, a Tech Lead aprovou a homologação local e autorizou a publicação em Neon, Vercel e HostGator sem contratação de serviços pagos. Não confunda autorização com acesso ou validação. O envio oficial continua sujeito à confirmação da responsável.
+Execute `npm test`, `npm run lint`, `npm run build` e `git diff --check`. Confira o roteiro de [homologação](docs/HOMOLOGACAO.md) e publique somente o conteúdo de dist conforme [ENTREGA.md](ENTREGA.md). A entrega oficial requer confirmação da responsável.

@@ -1,0 +1,42 @@
+[
+  {
+    "titulo": "Ansiedade",
+    "texto": "Sentir ansiedade diante de uma mudança é comum. Quando a preocupação ocupa grande parte do dia e dificulta atividades, conversar com a equipe de saúde pode ajudar a entender o que acontece.",
+    "fonte": "https://bvsms.saude.gov.br/ansiedade/"
+  },
+  {
+    "titulo": "Depressão",
+    "texto": "A depressão pode afetar o interesse pelas atividades e a disposição. Acolher a pessoa sem cobranças e facilitar o acesso a profissionais são formas de oferecer apoio.",
+    "fonte": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/depressao"
+  },
+  {
+    "titulo": "Estresse",
+    "texto": "O corpo reage a situações de pressão. Demandas prolongadas podem afetar o descanso e a concentração. Reconhecer as fontes de pressão abre espaço para conversar sobre mudanças e apoio.",
+    "fonte": "https://bvsms.saude.gov.br/estresse/"
+  },
+  {
+    "titulo": "Esgotamento emocional",
+    "texto": "A sobrecarga pode trazer cansaço emocional. No trabalho, o esgotamento profissional é conhecido como burnout. Compreender o contexto e avaliar o que está acontecendo exige escuta profissional.",
+    "fonte": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/sindrome-de-burnout"
+  },
+  {
+    "titulo": "Qualidade do sono",
+    "texto": "O sono participa da memória e da recuperação do corpo. Horários regulares e um ambiente tranquilo podem favorecer o descanso. Dificuldades persistentes merecem atenção na unidade de saúde.",
+    "fonte": "https://www.gov.br/ebserh/pt-br/comunicacao/noticias/dormir-bem-influencia-na-producao-hormonal-e-fortalece-a-imunidade-e-a-cognicao"
+  },
+  {
+    "titulo": "Autocuidado",
+    "texto": "O cuidado cotidiano pode incluir tempo para descansar, cultivar vínculos e encontrar atividades prazerosas. Cada pessoa tem recursos e limites diferentes. Pedir ajuda também é uma forma de cuidado.",
+    "fonte": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental"
+  },
+  {
+    "titulo": "Construindo uma rede de apoio",
+    "texto": "Uma rede pode incluir pessoas de confiança, grupos da comunidade e serviços de saúde. Escutar sem julgar e oferecer companhia para procurar atendimento são formas concretas de apoio.",
+    "fonte": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental"
+  },
+  {
+    "titulo": "Prevenção e promoção da saúde mental",
+    "texto": "Vínculos sociais, ambientes seguros e acesso ao cuidado contribuem para o bem-estar. Evitar rótulos e respeitar quem procura ajuda reduz barreiras criadas pelo preconceito.",
+    "fonte": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental"
+  }
+]

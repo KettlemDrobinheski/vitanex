@@ -91,7 +91,7 @@ export default function Planner({ data, slug }) {
 
   function save(next, text) {
     try {
-      sessionStorage.setItem(key, JSON.stringify(next))
+      localStorage.setItem(key, JSON.stringify(next))
       setPlan(next)
       setMessage(text)
       return true
@@ -143,7 +143,7 @@ export default function Planner({ data, slug }) {
     <div className="space-y-5 leading-relaxed wrap-anywhere">
       <Card className="space-y-4">
         <h2 className="text-2xl font-bold">{family ? 'Calendário familiar' : 'Sua jornada de saúde'}</h2>
-        <p>Use apenas exemplos fictícios. Perfis e lembretes manuais ficam nesta aba durante a sessão. Sobrevivem à atualização da página. Não geram alertas externos nem alteram agendamentos ou carteiras.</p>
+        <p>Use apenas exemplos fictícios. Perfis e lembretes manuais ficam neste navegador, separados por perfil. Não geram alertas externos nem alteram agendamentos ou carteiras.</p>
         {family ? <>
           <Choice title="Acompanhar familiar" value={selected} onChange={e => { setSelected(e.target.value); setMessage('') }}>
             <option value="">Todos · adicionar familiar</option>

@@ -28,7 +28,7 @@ Posso escolher um perfil fictício para organizar lembretes. O calendário reún
 
 ## 65–90 s · Prevenção e privacidade
 
-O portal tem cinco carteiras de vacinação e guias sobre saúde sexual, inclusão e saúde mental. As informações educativas indicam as fontes oficiais. Os registros de vacinação ficam no navegador. A API usa a sessão de cada pessoa para consultar sua agenda no PostgreSQL. O projeto está validado em ambiente local.
+O portal tem cinco carteiras de vacinação e guias sobre saúde sexual, inclusão e saúde mental. As informações educativas indicam as fontes oficiais. Os registros de vacinação ficam no navegador. O navegador mantém a agenda de cada perfil fictício em armazenamento local.
 
 ## 90–95 s · Encerramento
 
@@ -38,12 +38,12 @@ O VITANEX é uma demonstração independente, com dados fictícios e sem víncul
 
 **Como a aplicação evita que a mesma vaga seja usada duas vezes?**
 
-A API processa a mudança na agenda em uma transação. O PostgreSQL restringe a ocupação simultânea de uma vaga. Na demonstração, a ordem considera a entrada na fila e as condições de elegibilidade cadastradas. A simulação não define prioridade clínica real.
+A interface simula a liberação da vaga e evita agendamentos no mesmo horário para o perfil ativo. Na demonstração, a ordem considera a entrada na fila e as condições de elegibilidade cadastradas. A simulação não define prioridade clínica real.
 
 **O que acontece ao sair?**
 
-O servidor revoga a sessão. O visitante temporário perde acesso à agenda. Os lembretes manuais da aba são limpos na saída. As carteiras locais exigem exclusão no navegador.
+Ao sair, o visitante perde acesso aos dados temporários. A conta cadastrada preserva os registros no navegador.
 
 **O que está pronto para demonstrar?**
 
-A interface React e a API Node.js funcionam com PostgreSQL local. A publicação em Neon, Vercel e HostGator foi autorizada e aguarda acesso e validação externa. Para apresentar sem conexão, use o MP4 local.
+A interface React funciona com dados locais. O pacote estático está preparado para a HostGator. Para apresentar sem conexão, use o MP4 local.
