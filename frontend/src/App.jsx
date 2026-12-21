@@ -35,7 +35,25 @@ export default function App() {
 
   const [route, setRoute] = useState(getCurrentRoute)
   useEffect(() => {
-    const update = () => setRoute(getCurrentRoute())
+    // Retoma a Central após o login ou a demonstração mantendo o destino só em memória.
+    let pendingCentral = null
+    let previous = getCurrentRoute()
+    function update() {
+      const next = getCurrentRoute()
+      if (next.hash === '#/login' && previous.area === 'citizen' &&
+          previous.hash.startsWith('#/saude-sexual-e-ists')) {
+        pendingCentral = previous.hash
+      } else if (pendingCentral && next.hash === '#/meu-painel') {
+        const destination = pendingCentral
+        pendingCentral = null
+        window.location.replace(destination)
+        return
+      } else if (next.hash !== '#inicio' && next.hash !== '#/login') {
+        pendingCentral = null
+      }
+      previous = next
+      setRoute(next)
+    }
     window.addEventListener('hashchange', update)
     return () => window.removeEventListener('hashchange', update)
   }, [])
