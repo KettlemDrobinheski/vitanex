@@ -1,4 +1,4 @@
-import SexualHealth, { HivAids, Syphilis } from './pages/SexualHealth'
+import SexualHealth, { Chlamydia, Gonorrhea, HivAids, Hpv, Syphilis } from './pages/SexualHealth'
 import { AdultVaccination, PregnancyVaccination, SeniorVaccination } from './pages/VaccinationSchedules'
 import AdolescentVaccination from './pages/AdolescentVaccination'
 import ChildVaccination from './pages/ChildVaccination'
@@ -100,6 +100,9 @@ export const groups = [
 ]
 
 const routes = [
+  { hash: '#/saude-sexual-e-ists/hpv', label: 'HPV', Page: Hpv },
+  { hash: '#/saude-sexual-e-ists/gonorreia', label: 'Gonorreia', Page: Gonorrhea },
+  { hash: '#/saude-sexual-e-ists/clamidia', label: 'Clamídia', Page: Chlamydia },
   { hash: '#/saude-sexual-e-ists/hiv-e-aids', label: 'HIV e AIDS', Page: HivAids },
   { hash: '#/saude-sexual-e-ists/sifilis', label: 'Sífilis', Page: Syphilis },
   { hash: '#/central-de-vacinacao/adultos', label: 'Vacinação de jovens e adultos', Page: AdultVaccination, portal: true },
