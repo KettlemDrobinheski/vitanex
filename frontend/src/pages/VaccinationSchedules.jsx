@@ -1,8 +1,8 @@
+import VaccinationSources from '../components/VaccinationSources'
 import { entriesFor } from '../services/vaccination'
 import Card from '../components/Card'
 import VaccinationWallet from '../components/VaccinationWallet'
 
-const ministry = 'https://www.gov.br/saude/pt-br'
 const link = 'inline-block py-3 font-semibold text-brand underline underline-offset-4 hover:text-ink focus-visible:outline-brand'
 
 function series(id, name, description, count, note, label) {
@@ -124,18 +124,7 @@ function Schedule({ data, category, slug, source, groups, title, children, ...pr
         <p>Considere as doses já recebidas. A presença de uma vacina nesta lista não significa que ela esteja indicada para todas as pessoas.</p>
       </Card>
       <VaccinationWallet key={key} storageKey={key} category={category} groups={groups} tracking="history" {...props} />
-      <Card>
-        <h2 className="text-xl font-bold">Fontes do Ministério da Saúde</h2>
-        <p>Consulta em <time dateTime="2026-12-20">20/12/2026</time></p>
-        <ul>
-          {source === 'adulto' && <li><a className={link} href={ministry + '/vacinacao/arquivos/calendario-nacional-de-vacinacao-adolescentes-jovens/%40%40download/file'}>Calendário de adolescentes e jovens · 20 a 24 anos (PDF)</a></li>}
-          <li><a className={link} href={ministry + '/vacinacao/arquivos/calendario-nacional-de-vacinacao-' + source + '/view'}>Calendário nacional de vacinação {source === 'adulto' ? 'de adultos · 25 a 59 anos' : category}</a></li>
-          <li><a className={link} href={ministry + '/vacinacao/publicacoes/instrucao-normativa-que-instrui-o-calendario-nacional-de-vacinacao-2026.pdf'}>Instrução normativa de 2026 (PDF)</a></li>
-          {source === 'gestante' ?
-            <li><a className={link} href={ministry + '/composicao/svsa/pni/calendario-tecnico/calendario-tecnico-nacional-de-vacinacao-gestante/%40%40download/file'}>Calendário técnico da gestante (PDF)</a></li> :
-            <li><a className={link} href={ministry + '/assuntos/noticias/2026/julho/vacina-pneumo-20-esta-disponivel-no-sus-para-criancas-de-ate-5-anos-e-grupos-especiais/'}>Transição das vacinas pneumocócicas</a></li>}
-        </ul>
-      </Card>
+      <VaccinationSources category={source} />
     </div>
   )
 }

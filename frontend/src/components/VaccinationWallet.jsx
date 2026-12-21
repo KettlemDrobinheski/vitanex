@@ -1,3 +1,4 @@
+import VaccinationReminders from './VaccinationReminders'
 import { useState } from 'react'
 import { vaccinationHistory, entriesFor, periods, ageLabel, currentDay, loadWallet, monthsOld, summary, validDay } from '../services/vaccination'
 import Button from './Button'
@@ -23,7 +24,9 @@ function ProfileForm({ profile, profiles, today, minMonths, maxMonths, person, p
         `Informe um nascimento fictício para a faixa de ${minMonths / 12} a ${maxMonths / 12 - 1} anos.`)
     if (!pregnancy && profile && Object.values(profile.records).some(date => date < birth))
       return setError('Há doses registradas antes dessa data. Confira os registros ou o nascimento.')
-    onSave({ id: profile?.id ?? crypto.randomUUID(), name, ...(pregnancy ? { period } : { birth }), records: profile?.records ?? {} })
+    if (!pregnancy && profile?.reminders?.some(item => item.date < birth))
+      return setError('Confira os lembretes anteriores ao novo nascimento.')
+    onSave({ ...profile, id: profile?.id ?? crypto.randomUUID(), name, ...(pregnancy ? { period } : { birth }), records: profile?.records ?? {} })
   }
 
   return (
@@ -223,7 +226,7 @@ export default function VaccinationWallet({ groups: calendar, storageKey, minMon
   }
 
   function remove() {
-    if (!window.confirm('Excluir ' + active.name + ' e todos os registros deste perfil?')) return
+    if (!window.confirm('Excluir ' + active.name + ', seus registros e lembretes?')) return
     const rest = profiles.filter(p => p.id !== active.id)
     persist(rest, rest[0]?.id ?? '', 'Perfil excluído.')
   }
@@ -279,6 +282,7 @@ export default function VaccinationWallet({ groups: calendar, storageKey, minMon
         )}
         <p role="status">{message}</p>
       </Card>
+      {active && !mode && <VaccinationReminders key={'reminders-' + active.id} profile={active} groups={groups} today={today} update={update} />}
       {active && !mode && <History key={'history-' + active.id} groups={groups} profile={active} today={today} save={record} />}
       <h2 className="text-2xl font-bold">{tracking === 'age' ? 'Calendário por idade' : 'Calendário de vacinação'}</h2>
       <p>Abra uma seção para consultar as vacinas do calendário nacional de 2026. Para dúvidas sobre o esquema ou condições especiais, procure a unidade de saúde.</p>

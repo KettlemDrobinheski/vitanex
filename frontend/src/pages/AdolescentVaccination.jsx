@@ -1,3 +1,4 @@
+import VaccinationSources from '../components/VaccinationSources'
 import Card from '../components/Card'
 import VaccinationWallet from '../components/VaccinationWallet'
 
@@ -78,14 +79,7 @@ export default function AdolescentVaccination({ data }) {
       </Card>
       <VaccinationWallet key={data.usuario} storageKey={'vitanex:adolescentes:v1:' + data.usuario}
         minMonths={120} maxMonths={240} person="adolescente" category="de adolescentes" groups={groups} />
-      <Card>
-        <h2 className="text-xl font-bold">Fontes do Ministério da Saúde</h2>
-        <p>Consulta em <time dateTime="2026-12-20">20/12/2026</time></p>
-        <ul>
-          <li><a className={link} href="https://www.gov.br/saude/pt-br/vacinacao/arquivos/calendario-nacional-de-vacinacao-adolescentes-jovens/%40%40download/file">Calendário nacional de adolescentes e jovens (PDF)</a></li>
-          <li><a className={link} href="https://www.gov.br/saude/pt-br/vacinacao/publicacoes/instrucao-normativa-que-instrui-o-calendario-nacional-de-vacinacao-2026.pdf">Instrução normativa de 2026 (PDF)</a></li>
-        </ul>
-      </Card>
+      <VaccinationSources category="adolescente" />
     </div>
   )
 }

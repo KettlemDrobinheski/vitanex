@@ -70,6 +70,12 @@ export function vaccinationHistory(groups, records) {
   )).sort((a, b) => b.date.localeCompare(a.date))
 }
 
+function validReminders(items = []) {
+  return Array.isArray(items) && items.every(item =>
+    typeof item?.id === 'string' && typeof item.vaccine === 'string' &&
+    validDay(item.date) && typeof item.done === 'boolean')
+}
+
 export function loadWallet(key, pregnancy = false) {
   try {
     const raw = localStorage.getItem(key)
@@ -78,7 +84,7 @@ export function loadWallet(key, pregnancy = false) {
     if (!Array.isArray(wallet.profiles) || !wallet.profiles.every(p =>
       typeof p.id === 'string' && typeof p.name === 'string' &&
       (pregnancy ? periods.includes(p.period) : validDay(p.birth)) &&
-      p.records && !Array.isArray(p.records) && typeof p.records === 'object' &&
+      validReminders(p.reminders) && p.records && !Array.isArray(p.records) && typeof p.records === 'object' &&
       Object.values(p.records).every(date => validDay(date) && (pregnancy || date >= p.birth)))) return null
     return wallet
   } catch {

@@ -1,3 +1,4 @@
+import VaccinationSources, { VaccinationCampaigns } from '../components/VaccinationSources'
 import Card from '../components/Card'
 
 const categories = [
@@ -61,6 +62,8 @@ export default function Vaccination() {
           </li>
         ))}
       </ul>
+      <VaccinationCampaigns />
+      <VaccinationSources />
     </section>
   )
 }
