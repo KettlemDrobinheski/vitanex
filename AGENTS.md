@@ -70,3 +70,11 @@ Consumir APIs externas exclusivamente pelo Node.js.
 - Execute `node frontend/planner.test.js`, os testes de integração com TEST_DATABASE_URL de demonstração, o lint do frontend, o build e `git diff --check`. Registre falhas e testes ignorados.
 - Use somente a origem pública da API em VITE_API_URL. DATABASE_URL fica no servidor. Não publique arquivos .env, cookies ou dados reais.
 - Diferencie o resultado local da confirmação em produção. Registre o domínio público e as verificações apenas depois de testar a integração publicada.
+
+## 9. Registro de homologação de 21/12/2026
+
+A Tech Lead autorizou esta conferência e a atualização documental do roadmap. A [matriz individual](docs/HOMOLOGACAO.md) registra a base `1daa97a` e distingue o histórico das caixas vigentes. A autorização desta revisão não altera a regra geral de manutenção do roadmap.
+
+- Nas etapas 01 a 11, 175 das 176 tarefas têm evidências locais. A confirmação do Neon segue pendente.
+- Na etapa 12, estão preparados os documentos, a [apresentação oral](docs/APRESENTACAO.md) e o [vídeo demonstrativo](docs/VITANEX-demo.mp4). As sete tarefas externas continuam abertas.
+- Aguarde autorização da Tech Lead antes de iniciar configuração externa, publicação ou envio oficial.

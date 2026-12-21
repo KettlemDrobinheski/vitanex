@@ -4,6 +4,19 @@
 
 **Revisão de 21/12/2026** — As marcações registram o escopo demonstrativo verificado. A validação local cobre o PostgreSQL. A integração com Neon e a publicação permanecem abertas na Etapa 12. Consulte as [evidências e limitações](ENTREGA.md#evidências-locais).
 
+**Homologação local das etapas 01 a 11 · 21/12/2026** — A conferência do commit `1daa97a` registrou 175 tarefas concluídas em 176. A única pendência é a confirmação do Neon. A [matriz de homologação](docs/HOMOLOGACAO.md) identifica a evidência de cada tarefa, a distribuição das 27 linhas iniciais e os seis critérios históricos da etapa 04. Estes últimos não têm caixas próprias na versão vigente e não entram novamente na soma.
+
+| Etapas do roadmap | Concluídas | Pendentes | Total |
+| --- | ---: | ---: | ---: |
+| Bloco histórico 01 a 08 | 34 | 1 | 35 |
+| 09 | 89 | 0 | 89 |
+| 10 | 32 | 0 | 32 |
+| 11 | 20 | 0 | 20 |
+| 12 | 6 | 7 | 13 |
+| **Total** | **181** | **8** | **189** |
+
+A conferência local preservou as marcações anteriores. A indicação histórica de conclusão do bloco inicial não atesta a conexão externa com o Neon.
+
 ## ETAPAS 01 A 08 — FUNCIONALIDADES CONCLUÍDAS
 
 - [x] Planejamento e definição do projeto.
@@ -251,6 +264,8 @@ Escopo local com sessões reais da demonstração. Teclado, contraste por amostr
 ---
 
 ## ETAPA 12 — Publicação e entrega
+
+Somente documentação e materiais estão concluídos. A [apresentação oral](docs/APRESENTACAO.md) acompanha as 19 cenas do vídeo. A publicação externa aguarda autorização da Tech Lead.
 
 Configuração local, documentação e roteiros preparados em [ENTREGA.md](ENTREGA.md). O [vídeo demonstrativo](docs/VITANEX-demo.mp4) foi reproduzido localmente. A validação pública e o envio ainda precisam ser realizados.
 
