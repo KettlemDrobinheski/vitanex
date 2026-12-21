@@ -1,3 +1,4 @@
+import SexualHealth, { HivAids, Syphilis } from './pages/SexualHealth'
 import { AdultVaccination, PregnancyVaccination, SeniorVaccination } from './pages/VaccinationSchedules'
 import AdolescentVaccination from './pages/AdolescentVaccination'
 import ChildVaccination from './pages/ChildVaccination'
@@ -76,6 +77,12 @@ export const groups = [
         path: 'M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5ZM8 12l3 3 5-6',
       },
       {
+        hash: '#/saude-sexual-e-ists',
+        label: 'Central de Saúde Sexual e ISTs',
+        Page: SexualHealth,
+        path: 'M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12ZM12 15l-3.5-3.5a2.5 2.5 0 0 1 3.5-3.6 2.5 2.5 0 0 1 3.5 3.6Z',
+      },
+      {
         hash: '#/saude-mental',
         label: 'Saúde mental',
         Page: MentalHealth,
@@ -93,6 +100,8 @@ export const groups = [
 ]
 
 const routes = [
+  { hash: '#/saude-sexual-e-ists/hiv-e-aids', label: 'HIV e AIDS', Page: HivAids },
+  { hash: '#/saude-sexual-e-ists/sifilis', label: 'Sífilis', Page: Syphilis },
   { hash: '#/central-de-vacinacao/adultos', label: 'Vacinação de jovens e adultos', Page: AdultVaccination, portal: true },
   { hash: '#/central-de-vacinacao/gestantes', label: 'Vacinação de gestantes', Page: PregnancyVaccination, portal: true },
   { hash: '#/central-de-vacinacao/idosos', label: 'Vacinação de idosos', Page: SeniorVaccination, portal: true },
