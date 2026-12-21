@@ -1,4 +1,4 @@
-import SexualHealth, { Chlamydia, Gonorrhea, HivAids, Hpv, Syphilis } from './pages/SexualHealth'
+import SexualHealth, { Chlamydia, GenitalHerpes, Gonorrhea, HivAids, Hpv, Syphilis, ViralHepatitis } from './pages/SexualHealth'
 import { AdultVaccination, PregnancyVaccination, SeniorVaccination } from './pages/VaccinationSchedules'
 import AdolescentVaccination from './pages/AdolescentVaccination'
 import ChildVaccination from './pages/ChildVaccination'
@@ -100,6 +100,8 @@ export const groups = [
 ]
 
 const routes = [
+  { hash: '#/saude-sexual-e-ists/herpes-genital', label: 'Herpes genital', Page: GenitalHerpes },
+  { hash: '#/saude-sexual-e-ists/hepatites-virais', label: 'Hepatites virais', Page: ViralHepatitis },
   { hash: '#/saude-sexual-e-ists/hpv', label: 'HPV', Page: Hpv },
   { hash: '#/saude-sexual-e-ists/gonorreia', label: 'Gonorreia', Page: Gonorrhea },
   { hash: '#/saude-sexual-e-ists/clamidia', label: 'Clamídia', Page: Chlamydia },

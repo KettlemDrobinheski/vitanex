@@ -14,6 +14,15 @@ const resources = {
   bacterial: ['Gonorreia e clamídia', ministry + 'ist/gonorreia-e-clamidia'],
   diagnosis: ['Diagnóstico de ISTs', ministry + 'ist/diagnostico'],
   tests: ['Testes de clamídia e gonorreia no SUS', ministry + 'noticias/2023/julho/testes-para-deteccao-de-clamidia-e-gonorreia-sao-ofertados-no-sus'],
+  herpes: ['Herpes genital e outras causas de feridas', ministry + 'ist/ulceras-genitais'],
+  simplex: ['Herpes simples', 'https://bvsms.saude.gov.br/herpes-simples/'],
+  condoms: ['Preservativos internos e externos', ministry + 'prevencao-combinada/usar-preservativos-externos-internos-e-gel-lubrificante'],
+  hepatitis: ['Hepatites virais', ministry + 'hepatites-virais'],
+  hepA: ['Hepatite A', ministry + 'hepatites-virais/hepatite-a'],
+  hepB: ['Hepatite B', ministry + 'hepatites-virais/hepatite-b'],
+  hepC: ['Hepatite C', ministry + 'hepatites-virais/hepatite-c'],
+  hepD: ['Hepatite D', ministry + 'hepatites-virais/hepatite-d'],
+  hepE: ['Hepatite E', ministry + 'hepatites-virais/hepatite-e'],
   congenital: ['Sífilis congênita', 'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/sifilis/congenita'],
 }
 
@@ -76,36 +85,23 @@ export default function SexualHealth() {
             ['HPV', 'hpv', 'Vacinação, prevenção e rastreamento'],
             ['Gonorreia', 'gonorreia', 'Sinais, diagnóstico e tratamento pelo SUS'],
             ['Clamídia', 'clamidia', 'Testagem e cuidados mesmo sem sintomas'],
-            ['Herpes genital'], ['Hepatites virais'],
+            ['Herpes genital', 'herpes-genital', 'Sinais, recorrências e cuidados'],
+            ['Hepatites virais', 'hepatites-virais', 'Tipos, transmissão, vacinação e testes'],
           ].map(([title, path, subtitle], index) => (
             <li key={title} className={index >= 2 && index <= 4 ? 'xl:col-span-2' : 'xl:col-span-3'}>
-              {path ? (
-                <a href={home + '/' + path} className="group block h-full rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
-                  <Card className="h-full space-y-2 motion-safe:transition-colors group-hover:border-brand">
-                    <h3 className="text-2xl font-bold">{title}</h3>
-                    <p>{subtitle}</p>
-                    <span className="inline-block font-semibold text-brand">Ler orientações →</span>
-                  </Card>
-                </a>
-              ) : (
-                <Card className="h-full">
-                  <h3 className="text-lg font-bold">{title}</h3>
-                  <p className="text-sm text-ink/75">Conteúdo em preparação</p>
+              <a href={home + '/' + path} className="group block h-full rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
+                <Card className="h-full space-y-2 motion-safe:transition-colors group-hover:border-brand">
+                  <h3 className="text-2xl font-bold">{title}</h3>
+                  <p>{subtitle}</p>
+                  <span className="inline-block font-semibold text-brand">Ler orientações →</span>
                 </Card>
-              )}
+              </a>
             </li>
           ))}
         </ul>
       </section>
-      <div className={grid}>
-        <Info title="Prevenção no dia a dia">
-          <p>Preservativos internos ou externos ajudam a reduzir o risco de ISTs nas relações sexuais. Use um de cada vez. A equipe da unidade de saúde pode orientar sobre outras formas de prevenção, como vacinação contra HPV e hepatite B.</p>
-        </Info>
-        <Info title="Testagem gratuita pelo SUS">
-          <p>Mesmo sem sintomas, é possível ter uma IST. Procure uma Unidade Básica de Saúde (UBS) ou um Centro de Testagem e Aconselhamento (CTA) e pergunte pelos testes de HIV e sífilis. A equipe orienta sobre o momento do teste e se é preciso repeti-lo.</p>
-        </Info>
-      </div>
-      <Sources topics={['overview', 'prevention', 'testing', 'syphilis']} />
+      <CombinedPrevention />
+      <Sources topics={['overview', 'prevention', 'condoms', 'testing', 'syphilis', 'hepatitis', 'prep', 'pep']} />
     </div>
   )
 }
@@ -240,5 +236,104 @@ export function Chlamydia() {
         <p>O SUS oferece diagnóstico e tratamento gratuitos. Converse com a equipe sobre os resultados dos exames e a necessidade de retorno.</p>
       </Info>
     </BacterialInfection>
+  )
+}
+
+function PreventionTopic({ title, children }) {
+  return (
+    <details className="border-t border-highlight/20">
+      <summary className="cursor-pointer rounded-lg py-4 font-semibold text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand">
+        {title}
+      </summary>
+      <div className="space-y-2 pb-4">{children}</div>
+    </details>
+  )
+}
+
+function CombinedPrevention() {
+  return (
+    <Card>
+      <h2 className="text-2xl font-bold">Prevenção combinada</h2>
+      <p className="my-4">Você pode combinar diferentes formas de proteção. Abra os temas para conhecer as opções e conversar com a equipe de saúde sobre o que faz sentido para você.</p>
+      <PreventionTopic title="Preservativo interno ou externo?">
+        <p>O externo cobre o pênis. O interno fica dentro da vagina, com o anel externo para fora. Use um novo a cada relação, desde o início. Escolha apenas um por vez, pois o atrito entre os dois pode causar rompimento.</p>
+        <p>As unidades de saúde do SUS distribuem preservativos gratuitamente.</p>
+      </PreventionTopic>
+      <PreventionTopic title="Onde fazer testes de HIV e outras ISTs?">
+        <p>Mesmo sem sintomas, procure uma Unidade Básica de Saúde (UBS) ou um Centro de Testagem e Aconselhamento (CTA). Pergunte pelos testes gratuitos de HIV, sífilis e hepatites B e C. A equipe orienta sobre quando testar, se é necessário repetir e quais outros exames podem ser indicados.</p>
+      </PreventionTopic>
+      <PreventionTopic title="PrEP e PEP para prevenção do HIV">
+        <p>A PrEP é usada antes de uma possível exposição ao HIV, com avaliação e acompanhamento pelo SUS. Ela não protege contra outras ISTs.</p>
+        <p>Se a exposição já aconteceu, procure imediatamente um serviço de urgência para avaliar a PEP. Quando indicada, precisa começar em até 72 horas, de preferência o quanto antes.</p>
+        <a className={link} href={home + '/hiv-e-aids'}>Conhecer a prevenção do HIV →</a>
+      </PreventionTopic>
+      <PreventionTopic title="Quais vacinas ajudam na prevenção?">
+        <p>Há vacinas contra HPV e hepatite B. Leve sua caderneta à UBS para verificar as doses indicadas e conversar sobre a vacinação contra hepatite A quando aplicável.</p>
+        <a className={link} href="#/central-de-vacinacao">Consultar a Central de Vacinação →</a>
+      </PreventionTopic>
+      <PreventionTopic title="Como apoiar alguém sem julgamentos?">
+        <p>Escute sem pressionar por detalhes. Respeite a privacidade da pessoa e ofereça companhia para buscar atendimento se ela quiser. Toda pessoa merece cuidado sem discriminação, independentemente de identidade de gênero, orientação sexual ou diagnóstico.</p>
+      </PreventionTopic>
+    </Card>
+  )
+}
+
+export function GenitalHerpes() {
+  return (
+    <div className="space-y-5 leading-relaxed wrap-anywhere">
+      <Back />
+      <Info title="Como ocorre a transmissão?">
+        <p>O vírus do herpes simples pode passar pelo contato direto da pele ou das mucosas durante o sexo oral, vaginal ou anal. A transmissão pode ocorrer mesmo sem feridas visíveis.</p>
+      </Info>
+      <div className={grid}>
+        <Info title="O que pode aparecer?">
+          <p>Muitas pessoas nunca percebem sintomas. Outras podem sentir coceira ou queimação e notar pequenas bolhas dolorosas que se abrem e formam feridas. Também pode haver febre ou ardor ao urinar.</p>
+        </Info>
+        <Info title="Uma nova crise significa uma nova infecção?">
+          <p>Não necessariamente. O vírus pode ficar inativo e voltar a causar sintomas. Uma crise não comprova infidelidade nem permite saber quando ocorreu a transmissão. Converse com suas parcerias sem atribuir culpa.</p>
+        </Info>
+        <Info title="Como reduzir o risco">
+          <p>Preservativos ajudam a reduzir o risco, mas algumas áreas da pele ficam descobertas. Evite relações sexuais enquanto houver lesões, até a cicatrização. Lave as mãos após tocar a região.</p>
+        </Info>
+        <Info title="Acompanhamento pelo SUS">
+          <p>Procure uma UBS se surgirem feridas ou se as crises voltarem. Outras infecções podem causar lesões parecidas. A equipe avalia a causa e pode indicar tratamento antiviral para aliviar os sintomas e controlar as recorrências.</p>
+          <p>Durante a gestação, informe a equipe do pré-natal sobre lesões ou episódios anteriores.</p>
+        </Info>
+      </div>
+      <Sources topics={['herpes', 'simplex', 'diagnosis', 'condoms']} />
+    </div>
+  )
+}
+
+export function ViralHepatitis() {
+  return (
+    <div className="space-y-5 leading-relaxed wrap-anywhere">
+      <Back />
+      <Info title="Cinco vírus, diferentes formas de transmissão">
+        <p>As hepatites virais causam inflamação no fígado e podem passar despercebidas. As formas de prevenção variam conforme o vírus.</p>
+      </Info>
+      <div className={grid}>
+        <Info title="Hepatites A e E">
+          <p>Ambas podem ser transmitidas pela ingestão de água ou alimentos contaminados por fezes. A hepatite A também pode passar pelo contato oral com a região anal.</p>
+          <p>Lave as mãos com água e sabão, consuma água potável e higienize os alimentos.</p>
+        </Info>
+        <Info title="Hepatites B e D">
+          <p>A hepatite B pode passar pelo contato com sangue, por relações sexuais sem proteção e da pessoa gestante para o bebê, especialmente no parto.</p>
+          <p>O vírus D só causa infecção na presença do vírus B. Pode ser adquirido ao mesmo tempo ou depois, por vias semelhantes.</p>
+        </Info>
+        <Info title="Hepatite C">
+          <p>A principal via é o contato com sangue contaminado. A transmissão sexual também é possível, embora menos frequente. Não há vacina contra a hepatite C.</p>
+          <p>Para reduzir o risco de hepatites B, C e D, use preservativo e evite compartilhar agulhas, seringas, lâminas ou alicates.</p>
+        </Info>
+        <Info title="Vacinação pelo SUS">
+          <p>A vacina contra a hepatite B também previne a hepatite D ao evitar a infecção pelo vírus B. A vacina contra a hepatite A faz parte do calendário infantil e também tem indicações especiais. Confira sua caderneta com a equipe da UBS.</p>
+          <a className={link} href="#/central-de-vacinacao">Consultar a Central de Vacinação →</a>
+        </Info>
+      </div>
+      <Info title="Testagem e acompanhamento">
+        <p>Procure uma Unidade Básica de Saúde (UBS) para saber sobre os testes rápidos gratuitos de hepatites B e C, mesmo sem sintomas. Se o resultado for reagente, a equipe orienta os exames complementares, o acompanhamento e o tratamento pelo SUS conforme o tipo de hepatite.</p>
+      </Info>
+      <Sources topics={['hepatitis', 'hepA', 'hepB', 'hepC', 'hepD', 'hepE']} />
+    </div>
   )
 }
